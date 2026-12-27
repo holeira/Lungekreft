@@ -41,6 +41,13 @@ textarea{width:100%;padding:10px;resize:vertical;font-size:.95rem;margin-bottom:
 #pri{padding:10px 12px;border-radius:8px;margin:0 0 12px;background:var(--accent-soft)}#pri.haste{background:var(--red-bg);color:var(--red);font-weight:600}#mis{margin:0 0 14px;padding:0 0 0 20px}
 .n{font-size:.88rem;color:var(--muted);margin:8px 0 0}
 @media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}.controls{position:static}}
+.tre{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;align-items:stretch}.tre fieldset{margin-top:14px;margin-bottom:0}
+.rad{display:grid;grid-template-columns:minmax(0,1fr) auto 6.5em 6.5em;gap:4px 12px;align-items:center;border-top:1px solid var(--line);padding:5px 0}.rad.hd{font-size:.85rem;font-weight:700;color:var(--muted);border:0}
+.gr0{font-weight:700;font-size:.9rem;color:var(--accent);margin:12px 0 2px}.rad .q{font-size:.97rem}.rad .q input{width:100%;margin-top:4px}
+.sv{display:flex}.sv label{position:relative;font-size:.9rem}.sv input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.sv span{display:block;border:1px solid var(--muted);padding:8px 11px;margin-left:-1px;white-space:nowrap}.sv label:first-child span{border-radius:6px 0 0 6px}.sv label:last-child span{border-radius:0 6px 6px 0}
+.sv input:checked+span{background:var(--accent);color:var(--card);font-weight:700}.sv input:focus-visible+span{outline:3px solid var(--amber);outline-offset:1px}
+.rad>input{width:100%}details.card>summary{cursor:pointer;font-weight:700;color:var(--accent)}[hidden]{display:none!important}
+@media(max-width:700px){.rad.hd{display:none}.rad{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:10px 0}.rad .q,.rad .sv{grid-column:1/-1}}
 @media print{.controls,.sitenav{display:none}}
 </style>
 </head>
@@ -74,25 +81,32 @@ textarea{width:100%;padding:10px;resize:vertical;font-size:.95rem;margin-bottom:
 <div class="controls"><nav aria-label="På siden"><a href="#kartlegging">Kartlegging</a><a href="#samme-time">Ved rød: samme time</a><a href="#hastesaker">Hastesaker</a><a href="#henvisning">Lag henvisningstekst</a><a href="#skjema">Skjemaer i Word</a><a href="#kilder">Kilder</a></nav></div>
 
 <section id="kartlegging"><h2>1. Kartlegging</h2>
-<p>Spør alle pasienter med lungekreft. Røyking er aldri grunn til å la være å henvise. Legg sammen årene i samme gruppe, og bruk det høyeste nivået som passer.</p>
-<div class="tblwrap"><table><thead><tr><th>Gruppe</th><th>Arbeid</th></tr></thead><tbody>
-<tr><td><b>A</b></td><td>Isolering av rør, kjeler eller bygg. Riving av eldre bygg eller anlegg, eller fjerning av asbest.</td></tr>
-<tr><td><b>B</b></td><td>Skipsverft eller maskinrom på skip. Rørlegger, elektriker, tømrer, taktekker eller annet håndverk i eldre bygg eller industri. Reparasjon av bremser, clutch, kjeler eller ovner. Gruve, tunnel, steinarbeid, sandblåsing, sliping eller boring i betong. Smelteverk, støperi, aluminiumsverk, nikkelverk, koksverk eller forkromming. Tjære, bek, sot eller gummiindustri.</td></tr>
-<tr><td><b>C</b></td><td>Sveising eller skjærebrenning. Daglig dieseleksos. Maler eller lakkerer. Servering i røykfylte lokaler før 2004. Annet med mye støv, røyk eller kjemikalier.</td></tr></tbody></table></div>
-<div class="card" id="kalk"><h3 style="margin-top:0">Finn nivå</h3><div class="g">
-<label>År i gruppe A<input id="k-a" type="number" min="0" max="70" placeholder="0 hvis ingen"></label>
-<label>År i gruppe B<input id="k-b" type="number" min="0" max="70" placeholder="0 hvis ingen"></label>
-<label>År i gruppe C<input id="k-c" type="number" min="0" max="70" placeholder="0 hvis ingen"></label>
-<label>Asbest i arbeid<select id="k-as"><option value="">Velg</option><option value="j">Jevnlig</option><option value="f">Noen få ganger</option><option value="n">Nei</option><option value="v">Vet ikke</option></select></label>
-<label>Minst 10 år siden arbeidet begynte<select id="k-l"><option value="">Velg</option><option value="j">Ja</option><option value="n">Nei eller usikkert</option></select></label>
-<label>Pakkeår<input id="k-p" type="number" min="0" max="300"></label></div>
-<div class="c"><label><input type="checkbox" id="k-ct">Pleuraplakk, bilateral diffus pleurafortykkelse, asbestose eller silikose</label><label><input type="checkbox" id="k-v">«Vet ikke» på noe som kan ha betydning</label></div>
-<p class="lv" id="k-ut" role="status"></p><p style="margin:12px 0 0"><button type="button" id="k-t">Tøm</button></p></div>
+<p>Dette er punkt 1–3 fra pasientskjemaet. Spør alle pasienter med lungekreft. Omtrentlige årstall er godt nok. Svarene gir nivå med en gang og fyller ut <a href="#henvisning">henvisningsteksten</a>. <b>Ikke skriv navn eller fødselsnummer.</b> Ingenting lagres eller sendes, og alt forsvinner når siden lukkes.</p>
+<fieldset><legend>Arbeid</legend>
+<p class="n" style="margin:0 0 6px">Ta med sommerjobber, militærtjeneste og eget firma. Ta også med renhold, kontor eller kantine inne i slike lokaler.</p>
+<div id="rader"></div>
+<p style="margin:12px 0 0"><button type="button" id="nei">Nei på resten</button></p></fieldset>
+<div class="tre"><fieldset><legend>Asbest</legend><div class="g">
+<label>Håndtert asbest i arbeid, eller arbeidet rett ved<select id="as"><option value="">Velg</option><option value="j">Ja, jevnlig</option><option value="f">Ja, noen få ganger</option><option value="n">Nei</option><option value="v">Vet ikke</option></select></label>
+<label>Første gang (årstall)<input id="as0" type="number" min="1930" max="2030"></label>
+<label>Asbest hjemme eller i fritiden<select id="fri"><option value="">Velg</option><option value="j">Ja</option><option value="n">Nei</option><option value="v">Vet ikke</option></select></label></div></fieldset>
+<fieldset><legend>Røyking og pakkeår</legend><div class="g">
+<label>Røyking<select id="rok"><option value="">Velg</option><option value="aldri">Aldri</option><option value="tidligere">Har sluttet</option><option value="na">Røyker nå</option></select></label>
+<label>Sluttet (årstall)<input id="re" type="number" min="1930" max="2030"></label>
+<label>Sigaretter per dag<input id="rd" type="number" min="0" max="100"></label><label>Antall år<input id="ra" type="number" min="0" max="90"></label>
+<label>Periode 2: sigaretter per dag<input id="rd2" type="number" min="0" max="100"></label><label>Periode 2: antall år<input id="ra2" type="number" min="0" max="90"></label></div>
+<p id="py" role="status" style="margin:12px 0 0;font-size:1.15rem;font-weight:700"></p><p class="n" style="margin-top:2px">Sigaretter per dag ÷ 20 × antall år. Bruk periode 2 hvis mengden har endret seg.</p></fieldset>
+<fieldset><legend>CT eller histologi</legend><div class="c" id="ct" style="margin-top:0">
+<label><input type="checkbox" value="pleuraplakk">Pleuraplakk</label><label><input type="checkbox" value="bilateral diffus pleurafortykkelse">Bilateral diffus pleurafortykkelse</label><label><input type="checkbox" value="asbestose">Asbestose</label><label><input type="checkbox" value="silikose">Silikose</label><label><input type="checkbox" id="ctno">Ingen av disse</label></div></fieldset></div>
+<p class="lv" id="niva" role="status"></p>
+<p style="margin:12px 0 0"><button type="button" id="ex">Vis eksempel</button> <button type="button" id="clr">Tøm alt</button></p>
+<details class="card"><summary>Slik settes nivået</summary>
 <div class="tblwrap"><table><thead><tr><th>Nivå</th><th>Kriterium (ett er nok)</th><th>Tiltak</th></tr></thead><tbody>
 <tr><td class="r">Rød</td><td>Pleuraplakk, bilateral diffus pleurafortykkelse, asbestose eller silikose<br>Jevnlig asbest i arbeid<br>Gruppe A i minst 1 år<br>Gruppe B i minst 5 år<br>Gruppe C i minst 10 år og under 10 pakkeår<br><span class="src">For asbest og gruppene må det være minst 10 år siden arbeidet begynte. Ellers gul.</span></td><td><b>Henvis</b> til Arbeidsmedisinsk avdeling. Se <a href="#samme-time">punkt 2</a>.</td></tr>
 <tr><td class="y">Gul</td><td>Gruppe A eller B under grensen for rød<br>Asbest i arbeid noen få ganger<br>Gruppe C i minst 10 år og 10 pakkeår eller mer<br>«Vet ikke» på noe som kan ha betydning</td><td>Ta full yrkeshistorie og slå opp yrket på <a href="https://stopcarcinogensatwork.eu/no" target="_blank" rel="noopener">stopcarcinogensatwork.eu</a>. <b>Henvis hvis du fortsatt er i tvil.</b></td></tr>
 <tr><td class="gr">Grønn</td><td>Ingen av punktene over</td><td>Ingen henvisning. Journalfør at yrke er kartlagt.</td></tr></tbody></table></div>
 <p class="src">Grensene for asbest bygger på Helsinkikriteriene [6]. Grensene for de andre stoffene i gruppe B og for gruppe C er skjønn [Forslag]. Asbest hjemme eller i fritiden gir ikke rød, men skal med i henvisningen.</p>
+</details>
 <p><b>Mesoteliom</b> følger ikke denne kartleggingen. Se <a href="../mesoteliom/#yrke">Mesoteliom, yrkessykdom</a>.</p></section>
 
 <section id="samme-time"><h2>2. Ved rød: gjør dette i samme time</h2><div class="card"><ol>
@@ -110,7 +124,7 @@ textarea{width:100%;padding:10px;resize:vertical;font-size:.95rem;margin-bottom:
 <li><b>Bare yrkesskadedekket arbeid teller.</b> Skriv derfor om pasienten var ansatt eller selvstendig, og om selvstendige hadde frivillig yrkesskadetrygd [4].</li></ul></div></section>
 
 <section id="henvisning"><h2>4. Lag henvisningstekst</h2>
-<p>Fyll ut det du vet. Teksten lages fortløpende og kan limes inn i henvisningen og epikrisen. <b>Ikke skriv navn eller fødselsnummer.</b> Ingenting lagres eller sendes, og alt forsvinner når siden lukkes.</p>
+<p>Arbeid, asbest, røyking og CT-funn hentes fra <a href="#kartlegging">kartleggingen</a>. Her fyller du ut resten.</p>
 <div class="tool"><form id="f" onsubmit="return false" autocomplete="off">
 <fieldset><legend>1. Kreftsykdommen</legend><div class="g">
 <label>Histologi<select id="hist"><option value="">Velg</option><option>adenokarsinom</option><option>plateepitelkarsinom</option><option>småcellet lungekreft</option><option>storcellet nevroendokrint karsinom</option><option>ikke-småcellet lungekreft, uspesifisert</option><option>lungekreft uten histologisk bekreftelse</option></select></label>
@@ -121,21 +135,15 @@ textarea{width:100%;padding:10px;resize:vertical;font-size:.95rem;margin-bottom:
 <label>Hvor er metastasene?<input id="metsted" placeholder="f.eks. skjelett og lever"></label>
 <label>Behandling<select id="beh"><option value="">Velg</option><option value="kurativ">Kurativ</option><option value="palliativ">Palliativ</option><option value="uavklart">Ikke avklart</option></select></label>
 <label>ECOG<select id="ecog"><option value="">Velg</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div></fieldset>
-<fieldset><legend>2. Funn som tyder på eksponering</legend><div class="c" id="ct">
-<label><input type="checkbox" value="pleuraplakk">Pleuraplakk</label><label><input type="checkbox" value="bilateral diffus pleurafortykkelse">Bilateral diffus pleurafortykkelse</label><label><input type="checkbox" value="asbestose eller lungefibrose">Asbestose/lungefibrose</label><label><input type="checkbox" value="silikose">Silikose</label><label><input type="checkbox" id="ctno">Ingen av disse</label></div></fieldset>
-<fieldset><legend>3. Arbeid med mulig eksponering</legend><div id="jobs"></div><p style="margin:12px 0 0"><button type="button" id="add">Legg til en jobb</button></p>
-<p class="n">Ta med de jobbene som betyr mest. Arbeidsmedisiner tar full yrkeshistorie.</p></fieldset>
-<fieldset><legend>4. Røyking og annet</legend><div class="g">
-<label>Røyking<select id="rok"><option value="">Velg</option><option value="aldri">Aldri</option><option value="tidligere">Har sluttet</option><option value="na">Røyker nå</option></select></label>
-<label>Startet (år)<input id="rs" type="number" min="1930" max="2030"></label><label>Sluttet (år)<input id="re" type="number" min="1930" max="2030"></label><label>Sigaretter per dag<input id="rd" type="number" min="0" max="100"></label></div>
-<div class="c"><label><input type="checkbox" id="fri">Asbest hjemme eller i fritiden</label><label><input type="checkbox" id="kol">Kolleger med lungekreft eller asbestsykdom</label></div></fieldset>
-<fieldset><legend>5. Rettigheter og praktisk</legend><div class="g">
+<fieldset><legend>2. Om arbeidet</legend><p class="n" id="ingen" style="margin:0">Svar «Ja» på et arbeid i kartleggingen, så kommer det opp her.</p><div id="jobs"></div><p style="margin:12px 0 0"><button type="button" id="add">Legg til en jobb</button></p>
+<p class="n">Ta med de jobbene som betyr mest. Jobber du legger til her, teller ikke i nivået.</p>
+<div class="c"><label><input type="checkbox" id="kol">Kolleger med lungekreft eller asbestsykdom</label></div></fieldset>
+<fieldset><legend>3. Rettigheter og praktisk</legend><div class="g">
 <label>Krav til Nav<select id="nav"><option value="">Velg</option><option value="sendt">Sendt av pasienten</option><option value="ikke">Ikke sendt</option></select></label>
 <label>154 B til Arbeidstilsynet<select id="b154"><option value="">Velg</option><option value="sendt">Sendt</option><option value="ikke">Ikke sendt</option></select></label>
 <label>Krav til forsikringsselskap<select id="fors"><option value="">Velg</option><option value="sendt">Sendt</option><option value="ikke">Ikke sendt</option></select></label>
 <label>Kan vurderes ved<select id="form"><option value="">Velg</option><option value="oppmøte">Oppmøte</option><option value="telefon eller video">Telefon eller video</option><option value="skjema og journal, uten konsultasjon">Skjema og journal</option></select></label></div>
-<div class="c"><label><input type="checkbox" id="sam">Pasienten er informert og ønsker henvisning</label><label><input type="checkbox" id="par">Pårørende kan gi opplysninger</label><label><input type="checkbox" id="tolk">Trenger tolk</label><label><input type="checkbox" id="vl">Epikrise, CT-svar og patologisvar følger med</label></div>
-<p style="margin:14px 0 0"><button type="button" id="ex">Vis eksempel</button> <button type="button" id="clr">Tøm skjemaet</button></p></fieldset>
+<div class="c"><label><input type="checkbox" id="sam">Pasienten er informert og ønsker henvisning</label><label><input type="checkbox" id="par">Pårørende kan gi opplysninger</label><label><input type="checkbox" id="tolk">Trenger tolk</label><label><input type="checkbox" id="vl">Epikrise, CT-svar og patologisvar følger med</label></div></fieldset>
 </form>
 <aside aria-label="Ferdig tekst"><p id="pri" role="status"></p>
 <div id="mw"><h2>Mangler</h2><ul id="mis"></ul></div>
@@ -158,64 +166,92 @@ textarea{width:100%;padding:10px;resize:vertical;font-size:.95rem;margin-bottom:
 <p class="src">Lest 27. desember 2026. Ny yrkessykdomsliste er utsatt til før sommeren 2027, og siden må gjennomgås da (<a href="https://www.regjeringen.no/no/aktuelt/ny-yrkessjukdomsliste-blir-forsenka/id3195111/" target="_blank" rel="noopener">Regjeringen</a>).</p></div></section>
 </main>
 <script>
-(()=>{const e=i=>document.getElementById('k-'+i),ids=['a','b','c','as','l','p','ct','v'];
-function vis(){const n=i=>e(i).value===''?null:+e(i).value,A=n('a'),B=n('b'),C=n('c'),p=n('p'),as=e('as').value,l=e('l').value,red=[],yel=[],ut=e('ut');
-const lat=(t)=>l=='j'?red.push(t):yel.push(t+(l=='n'?', men ikke sikkert 10 år siden arbeidet begynte':', men oppgi om det er minst 10 år siden arbeidet begynte'));
-if(e('ct').checked)red.push('funn på bildediagnostikk eller histologi');
-if(as=='j')lat('jevnlig asbest i arbeid');if(as=='f')yel.push('asbest noen få ganger');if(as=='v')yel.push('usikker asbesteksponering');
-if(A>=1)lat('gruppe A i minst 1 år');else if(A>0)yel.push('gruppe A under 1 år');
-if(B>=5)lat('gruppe B i minst 5 år');else if(B>0)yel.push('gruppe B under 5 år');
-if(C>=10){if(p===null)yel.push('gruppe C i minst 10 år, men pakkeår mangler');else if(p<10)lat('gruppe C i minst 10 år og under 10 pakkeår');else yel.push('gruppe C i minst 10 år og 10 pakkeår eller mer')}
-if(e('v').checked)yel.push('«vet ikke» på noe som kan ha betydning');
-const full=A!==null&&B!==null&&C!==null&&as;
-const [k,t,s]=red.length?['r','Rød: henvis','Fordi: '+red.join('; ')+'.']:yel.length?['y','Gul: ta full yrkeshistorie, og henvis hvis du fortsatt er i tvil','Fordi: '+yel.join('; ')+'.']:full?['gr','Grønn: ingen henvisning','Journalfør at yrke er kartlagt.']:['','Fyll ut feltene','Skriv 0 i gruppene der pasienten ikke har arbeidet.'];
-ut.className='lv '+k;const b=document.createElement('b'),q=document.createElement('span');b.textContent=t;q.textContent=s;ut.replaceChildren(b,q)}
-document.getElementById('kalk').addEventListener('input',vis);e('t').onclick=()=>{ids.forEach(i=>{const x=e(i);x.type=='checkbox'?x.checked=false:x.value=''});vis()};vis()})();
-
-const $=i=>document.getElementById(i),v=i=>$(i).value.trim();
+const $=i=>document.getElementById(i),v=i=>$(i).value.trim(),NOW=new Date().getFullYear();
+const og=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' og '+a[a.length-1],cap=s=>s?s[0].toUpperCase()+s.slice(1):s,dt=s=>s?s.split('-').reverse().join('.'):'';
 const EXP=['asbest','kvarts','sveiserøyk','dieseleksos','PAH, tjære eller sot','nikkel eller krom','passiv røyking','radon'];
-function job(o={}){const d=document.createElement('div');d.className='job';d.innerHTML=`<div class="g"><label>Yrke<input data-k="yrke"></label><label>Arbeidsplass og sted<input data-k="sted"></label><label>Fra (år)<input data-k="fra" type="number" min="1930" max="2030"></label><label>Til (år)<input data-k="til" type="number" min="1930" max="2030"></label><label class="w">Hva gjorde pasienten?<input data-k="opp" placeholder="f.eks. rev rørisolasjon i maskinrom"></label><label>Hvor ofte eksponert<select data-k="ofte"><option value="">Velg</option><option>daglig</option><option>ukentlig</option><option>sjeldnere</option></select></label><label>Åndedrettsvern<select data-k="vern"><option value="">Velg</option><option value="alltid">Alltid</option><option value="av og til">Av og til</option><option value="aldri">Aldri</option><option value="ukjent">Vet ikke</option></select></label><label>Ansettelse<select data-k="ans"><option value="">Velg</option><option value="ansatt">Ansatt</option><option value="Selvstendig næringsdrivende med frivillig yrkesskadetrygd.">Selvstendig med frivillig yrkesskadetrygd</option><option value="Selvstendig næringsdrivende uten frivillig yrkesskadetrygd.">Selvstendig uten slik trygd</option><option value="Selvstendig næringsdrivende, frivillig yrkesskadetrygd ikke avklart.">Selvstendig, trygd ikke avklart</option><option value="Vernepliktig.">Vernepliktig</option></select></label></div><div class="c">${EXP.map(e=>`<label><input type="checkbox" value="${e}">${e[0].toUpperCase()+e.slice(1)}</label>`).join('')}</div><p style="margin:8px 0 0"><button type="button" class="rm">Fjern jobben</button></p>`;
-for(const k in o)if(k!='exp')d.querySelector(`[data-k=${k}]`).value=o[k];(o.exp||[]).forEach(e=>d.querySelector(`[value="${e}"]`).checked=true);
-d.querySelector('.rm').onclick=()=>{d.remove();if(!$('jobs').children.length)job();make()};$('jobs').append(d)}
-const jobs=()=>[...document.querySelectorAll('.job')].map(d=>{const o={};d.querySelectorAll('[data-k]').forEach(e=>o[e.dataset.k]=e.value.trim());o.exp=[...d.querySelectorAll(':checked')].filter(e=>e.type=='checkbox').map(e=>e.value);return o}).filter(o=>o.yrke||o.sted||o.opp||o.exp.length);
-const dt=s=>s?s.split('-').reverse().join('.'):'',cap=s=>s?s[0].toUpperCase()+s.slice(1):s,og=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' og '+a[a.length-1];
-function make(){const m=[],need=(c,t)=>{if(!c)m.push(t)};
-const met=v('met'),beh=v('beh'),ec=v('ecog'),st=v('st'),J=jobs();
+// gruppe, spørsmål, eksponering som krysses av på forhånd
+const RAD=[['A','Isolering av rør, kjeler eller bygg',['asbest']],['A','Riving av eldre bygg eller anlegg, eller fjerning av asbest',['asbest']],
+['B','Skipsverft, eller maskinrom på skip',[]],['B','Rørlegger, elektriker, tømrer, taktekker eller annet håndverk i eldre bygg eller industri',[]],['B','Reparasjon av bremser, clutch, kjeler eller ovner',['asbest']],['B','Gruve, tunnel, steinbrudd, steinarbeid, sandblåsing, sliping eller boring i betong',['kvarts']],['B','Smelteverk, støperi, aluminiumsverk, nikkelverk, koksverk eller forkromming',[]],['B','Tjære, bek eller sot (for eksempel feier) eller gummiindustri',[]],
+['C','Sveising eller skjærebrenning',['sveiserøyk']],['C','Dieseleksos daglig (verksted, anleggsmaskin, terminal, ferje, jernbane)',['dieseleksos']],['C','Maler eller lakkerer',[]],['C','Servering i røykfylte lokaler (før røykeforbudet i 2004)',['passiv røyking']],['C','Annet med mye støv, røyk eller kjemikalier',[]]];
+let h='<div class="rad hd"><span>Arbeid</span><span></span><span>År til sammen</span><span>Begynte (år)</span></div>',g0='';
+RAD.forEach(([g,t],i)=>{if(g!=g0){h+=`<p class="gr0">Gruppe ${g}</p>`;g0=g}
+h+=`<div class="rad" role="group" aria-label="${t}"><span class="q">${t}${i==12?'<input id="annet" aria-label="Hva slags arbeid" placeholder="Hva?">':''}</span><span class="sv">${[['j','Ja'],['n','Nei'],['v','Vet ikke']].map(([k,l])=>`<label><input type="radio" name="r${i}" value="${k}"><span>${l}</span></label>`).join('')}</span><input id="y${i}" type="number" min="0" max="70" aria-label="År til sammen" placeholder="År"><input id="s${i}" type="number" min="1930" max="2030" aria-label="Begynte, årstall" placeholder="Årstall"></div>`});
+$('rader').innerHTML=h;
+const sv=i=>document.querySelector(`[name=r${i}]:checked`)?.value||'',sett=(i,k)=>{document.querySelector(`[name=r${i}][value=${k}]`).checked=true};
+const navn=i=>i==12&&v('annet')?v('annet'):RAD[i][1];
+const rader=()=>RAD.map(([g],i)=>({i,g,svar:sv(i),ar:v('y'+i)===''?null:+v('y'+i),fra:+v('s'+i)||0}));
+
+function kort(id,o={}){const d=document.createElement('div');d.className='job';if(id!==null)d.dataset.rad=id;
+d.innerHTML=`<p class="jh" style="margin:0 0 8px;font-weight:700"></p><div class="g"><label>Yrke<input data-k="yrke"></label><label>Arbeidsplass og sted<input data-k="sted"></label>${id===null?'<label>Fra (år)<input data-k="fra" type="number" min="1930" max="2030"></label><label>Til (år)<input data-k="til" type="number" min="1930" max="2030"></label>':''}<label class="w">Hva gjorde pasienten?<input data-k="opp" placeholder="f.eks. rev rørisolasjon i maskinrom"></label><label>Hvor ofte eksponert<select data-k="ofte"><option value="">Velg</option><option>daglig</option><option>ukentlig</option><option>sjeldnere</option></select></label><label>Åndedrettsvern<select data-k="vern"><option value="">Velg</option><option value="alltid">Alltid</option><option value="av og til">Av og til</option><option value="aldri">Aldri</option><option value="ukjent">Vet ikke</option></select></label><label>Ansettelse<select data-k="ans"><option value="">Velg</option><option value="ansatt">Ansatt</option><option value="Selvstendig næringsdrivende med frivillig yrkesskadetrygd.">Selvstendig med frivillig yrkesskadetrygd</option><option value="Selvstendig næringsdrivende uten frivillig yrkesskadetrygd.">Selvstendig uten slik trygd</option><option value="Selvstendig næringsdrivende, frivillig yrkesskadetrygd ikke avklart.">Selvstendig, trygd ikke avklart</option><option value="Vernepliktig.">Vernepliktig</option></select></label></div><div class="c">${EXP.map(e=>`<label><input type="checkbox" value="${e}">${e[0].toUpperCase()+e.slice(1)}</label>`).join('')}</div>${id===null?'<p style="margin:8px 0 0"><button type="button" class="rm">Fjern jobben</button></p>':''}`;
+(o.exp||[]).forEach(e=>d.querySelector(`[value="${e}"]`).checked=true);for(const k in o)if(k!='exp')d.querySelector(`[data-k=${k}]`).value=o[k];
+if(id===null){d.querySelector('.jh').remove();d.querySelector('.rm').onclick=()=>{d.remove();oppdater()}}
+$('jobs').append(d);return d}
+function synk(R){for(const r of R){let d=document.querySelector(`.job[data-rad="${r.i}"]`);if(r.svar=='j'){d=d||kort(r.i,{exp:RAD[r.i][2]});d.hidden=false;d.querySelector('.jh').textContent=navn(r.i)}else if(d)d.hidden=true}
+$('ingen').hidden=!!document.querySelector('.job:not([hidden])')}
+const jobber=R=>[...document.querySelectorAll('.job:not([hidden])')].map(d=>{const o={};d.querySelectorAll('[data-k]').forEach(e=>o[e.dataset.k]=e.value.trim());o.exp=[...d.querySelectorAll('input:checked')].map(e=>e.value);
+if(d.dataset.rad!==undefined){const r=R[+d.dataset.rad];o.rad=navn(r.i);o.tid=[r.fra&&`fra ${r.fra}`,r.ar!==null&&`${r.ar} år til sammen`].filter(Boolean).join(', ');o.tidok=r.fra&&r.ar!==null}else{o.tid=o.fra||o.til?`${o.fra||'?'}–${o.til||'?'}`:'';o.tidok=o.fra&&o.til}return o}).filter(o=>o.rad||o.yrke||o.sted||o.opp||o.exp.length);
+
+const PER=[['rd','ra'],['rd2','ra2']],per=()=>PER.filter(([d,a])=>v(d)!==''&&v(a)!=='');
+const halv=()=>PER.some(([d,a])=>(v(d)==='')!=(v(a)===''));
+function pakkear(){if(v('rok')=='aldri')return 0;const p=per();return p.length&&!halv()?p.reduce((s,[d,a])=>s+v(d)/20*v(a),0):null}
+const tall=x=>(Math.round(x*10)/10).toLocaleString('nb-NO');
+const funn=()=>[...$('ct').querySelectorAll('input:checked')].filter(e=>e.id!='ctno').map(e=>e.value);
+function niva(R){const red=[],gul=[],mang=[],py=pakkear(),as=v('as'),ja=R.filter(r=>r.svar=='j');
+const lat=(t,fra)=>!fra?gul.push(t+', men startår mangler'):NOW-fra>=10?red.push(t):gul.push(t+', men under 10 år siden arbeidet begynte');
+const f=funn();if(f.length)red.push(og(f));
+if(as=='j')lat('jevnlig asbest i arbeid',+v('as0')||Math.min(...ja.filter(r=>r.fra).map(r=>r.fra),9999)%9999);if(as=='f')gul.push('asbest noen få ganger');if(as=='v')gul.push('usikker asbesteksponering');
+for(const [g,gr] of [['A',1],['B',5],['C',10]]){const x=ja.filter(r=>r.g==g);if(!x.length)continue;
+const sum=x.reduce((a,r)=>a+(r.ar||0),0),fra=Math.min(...x.filter(r=>r.fra).map(r=>r.fra),9999)%9999,uten=x.some(r=>r.ar===null);
+if(sum>=gr){if(g!='C')lat(`gruppe ${g} i ${sum} år`,fra);else if(py===null)gul.push(`gruppe C i ${sum} år, men pakkeår mangler`);else if(py<10)lat(`gruppe C i ${sum} år og under 10 pakkeår`,fra);else gul.push(`gruppe C i ${sum} år og ${tall(py)} pakkeår`)}
+else if(uten)gul.push(`gruppe ${g}, men antall år mangler`);else if(g!='C')gul.push(`gruppe ${g} i ${sum} år, under grensen på ${gr} år`)}
+const vet=R.filter(r=>r.svar=='v').map(r=>r.i);if(vet.length)gul.push(`«vet ikke» på ${vet.length} type${vet.length>1?'r':''} arbeid`);
+if(R.some(r=>!r.svar))mang.push('arbeid');if(!as)mang.push('asbest');if(!f.length&&!$('ctno').checked)mang.push('CT eller histologi');
+const [k,t,s]=red.length?['r','Rød: henvis','Fordi: '+red.join('; ')+'.']:gul.length?['y','Gul: ta full yrkeshistorie, og henvis hvis du fortsatt er i tvil','Fordi: '+gul.join('; ')+'.'+(mang.length?` Ikke ferdig utfylt: ${og(mang)}.`:'')]:!mang.length?['gr','Grønn: ingen henvisning','Journalfør at yrke er kartlagt.']:['','Nivået vises når du fyller ut',`Mangler: ${og(mang)}.`];
+const b=document.createElement('b'),q=document.createElement('span');b.textContent=t;q.textContent=s;$('py').textContent=py===null?'Pakkeår: –':`Pakkeår: ${tall(py)}`;$('niva').className='lv '+k;$('niva').replaceChildren(b,q)}
+
+function tekst(R){const m=[],need=(c,t)=>{if(!c)m.push(t)};
+const met=v('met'),beh=v('beh'),ec=v('ecog'),st=v('st'),J=jobber(R),f=funn(),as=v('as'),py=pakkear(),r=v('rok');
 const haste=met=='ja'||st=='IV'||beh=='palliativ'||+ec>=2;
 const hg=og([met=='ja'?'påviste metastaser':st=='IV'&&'stadium IV',beh=='palliativ'&&'palliativ behandling',+ec>=2&&`ECOG ${ec}`].filter(Boolean));
-const ct=[...$('ct').querySelectorAll(':checked')].filter(e=>e.id!='ctno').map(e=>e.value);
-let ro='',py=null;const r=v('rok'),rs=+v('rs'),re=r=='na'?new Date().getFullYear():+v('re'),rd=+v('rd');
-if(r&&r!='aldri'&&rs&&re>=rs&&rd)py=Math.round(rd/20*(re-rs));
-if(r=='aldri')ro='Har aldri røykt.';else if(r)ro=(r=='na'?'Røyker':'Har sluttet å røyke')+(rs?`, startet ${rs}`:'')+(r!='na'&&v('re')?`, sluttet ${v('re')}`:'')+(py!==null?`, ca. ${py} pakkeår`:'')+'.';
-need(v('hist'),'Histologi');need(v('dato'),'Diagnosedato');need(st,'Stadium');need(met,'Om det er metastaser');need(beh,'Om behandlingen er kurativ eller palliativ');need(ec!=='','ECOG');need(ct.length||$('ctno').checked,'Funn på CT');need(J.length,'Minst én jobb');
-J.forEach((j,i)=>{const n=j.yrke||`jobb ${i+1}`;need(j.fra&&j.til,`Årstall for ${n}`);need(j.opp,`Arbeidsoppgaver for ${n}`);need(j.exp.length,`Mistenkt eksponering for ${n}`)});
-need(r,'Røyking');if(r&&r!='aldri')need(py!==null,'Årstall og antall sigaretter (til pakkeår)');need(v('nav'),'Om krav er sendt til Nav');need($('vl').checked,'Vedlegg: epikrise, CT-svar og patologisvar');need($('sam').checked,'Bekreft at pasienten er informert og ønsker henvisning');
-if(met=='nei'&&st=='IV')m.unshift('Stadium IV, men «ingen metastaser». Kontroller.');if(met=='ja'&&st&&st!='IV')m.unshift(`Metastaser, men stadium ${st}. Kontroller.`);
-J.forEach(j=>{if(j.fra&&j.til&&+j.til<+j.fra)m.unshift(`Årstallene for ${j.yrke||'en jobb'} stemmer ikke`)});if(v('re')&&rs&&+v('re')<rs)m.unshift('Årstallene for røyking stemmer ikke');
+const ro=!r?'':r=='aldri'?'Har aldri røykt.':(r=='na'?'Røyker.':`Har sluttet å røyke${v('re')?` (${v('re')})`:''}.`)+(py!==null?` ${cap(og(per().map(([d,a])=>`${v(d)} sigaretter per dag i ${v(a)} år`)))}, til sammen ${tall(py)} pakkeår.`:'');
+const at=as=='j'||as=='f'?`Asbest i arbeid: ${as=='j'?'jevnlig':'noen få ganger'}${v('as0')?`, første gang ${v('as0')}`:''}.`:as=='n'?'Asbest i arbeid: nei.':as=='v'?'Asbest i arbeid: usikkert.':'';
+need(v('hist'),'Histologi');need(v('dato'),'Diagnosedato');need(st,'Stadium');need(met,'Om det er metastaser');need(beh,'Om behandlingen er kurativ eller palliativ');need(ec!=='','ECOG');need(f.length||$('ctno').checked,'Funn på CT (kartleggingen)');need(J.length,'Minst ett arbeid (kartleggingen)');need(as,'Asbest i arbeid (kartleggingen)');
+J.forEach((j,i)=>{const n=`«${j.yrke||j.rad||`jobb ${i+1}`}»`;need(j.tidok,`Årstall og varighet for ${n}`);need(j.opp,`Arbeidsoppgaver for ${n}`);need(j.exp.length,`Mistenkt eksponering for ${n}`)});
+need(r,'Røyking (kartleggingen)');if(r)need(py!==null,'Antall år og sigaretter per dag');need(v('nav'),'Om krav er sendt til Nav');need($('vl').checked,'Vedlegg: epikrise, CT-svar og patologisvar');need($('sam').checked,'Bekreft at pasienten er informert og ønsker henvisning');
+if(v('re')&&+v('re')>NOW)m.unshift('Årstallet for røykeslutt stemmer ikke');if(met=='nei'&&st=='IV')m.unshift('Stadium IV, men «ingen metastaser». Kontroller.');if(met=='ja'&&st&&st!='IV')m.unshift(`Metastaser, men stadium ${st}. Kontroller.`);
+J.forEach(j=>{if(j.fra&&j.til&&+j.til<+j.fra)m.unshift(`Årstallene for ${j.yrke||'en jobb'} stemmer ikke`)});R.forEach(x=>{if(x.svar=='j'&&x.fra&&(x.fra>NOW||x.fra+(x.ar||0)>NOW+1))m.unshift(`Startår og antall år stemmer ikke for «${navn(x.i)}»`)});
 $('pri').className=haste?'haste':'';$('pri').textContent=haste?`Hastesak: ${hg}. `+(v('nav')=='sendt'?'Kravet til Nav er sendt.':'Hjelp pasienten å sende krav til Nav nå, ikke vent på vurderingen.'):'Vanlig henvisning ut fra det som er fylt ut så langt.';
 $('mis').replaceChildren(...m.map(t=>{const l=document.createElement('li');l.textContent=t;return l}));$('mw').hidden=!m.length;
 const dx=[v('hist')?cap(v('hist')):'Lungekreft',st&&`stadium ${st}`,v('dato')&&`diagnose ${dt(v('dato'))}`].filter(Boolean).join(', ')+'.';
 const mt=met=='ja'?`Det er påvist metastaser${v('metsted')?' til '+v('metsted'):''}.`:met=='nei'?'Det er ikke påvist metastaser.':'';
 const bt=beh=='palliativ'?'Behandlingen er palliativ.':beh=='kurativ'?'Behandlingen er kurativt rettet.':beh=='uavklart'?'Behandlingen er ikke avklart.':'';
-const jt=J.map(j=>'– '+[(j.fra||j.til)&&`${j.fra||'?'}–${j.til||'?'}:`,[j.yrke||'yrke ikke oppgitt',j.sted].filter(Boolean).join(', ')+'.',j.opp&&cap(j.opp)+'.',j.exp.length&&`Mistenkt eksponering: ${og(j.exp)}${j.ofte?`, ${j.ofte}`:''}.`,j.vern&&`Åndedrettsvern: ${j.vern}.`,j.ans&&j.ans!='ansatt'&&j.ans].filter(Boolean).join(' ')).join('\n');
-let q='Ber om vurdering av om lungekreften skyldes eksponering i arbeid (folketrygdloven § 13-4), med erklæring til bruk overfor Nav og forsikringsselskap.';
-let inv=met=='ja'?'Invaliditet: Metastasene fremgår av epikrisen. Etter Navs rundskriv til § 13-17 trengs det da ikke egen spesialistuttalelse om varig medisinsk invaliditet. Vi ber derfor bare om vurdering av årsakssammenheng.':beh=='palliativ'?'Invaliditet: Behandlingen er palliativ. Etter Navs rundskriv til § 13-17 gir det gruppe 8 (85–100 %) hvis lungekreften godkjennes. Vi ber om at årsakssammenhengen prioriteres.':beh=='kurativ'?'Invaliditet: Kan vurderes når behandlingen er avsluttet og tilstanden er stabil. Vurderingen av årsakssammenheng trenger ikke vente på dette.':'';
+const jt=J.map(j=>'– '+[(j.rad||j.yrke||'Yrke ikke oppgitt')+(j.tid?` (${j.tid})`:'')+'.',[j.rad&&j.yrke&&cap(j.yrke),j.sted&&(j.rad&&j.yrke?j.sted:cap(j.sted))].filter(Boolean).join(', ').replace(/(.)$/,'$1.'),j.opp&&cap(j.opp)+'.',j.exp.length&&`Mistenkt eksponering: ${og(j.exp)}${j.ofte?`, ${j.ofte}`:''}.`,j.vern&&`Åndedrettsvern: ${j.vern}.`,j.ans&&j.ans!='ansatt'&&j.ans].filter(Boolean).join(' ')).join('\n');
+const vet=R.filter(x=>x.svar=='v').map(x=>navn(x.i)),fri=v('fri');
+const inv=met=='ja'?'Invaliditet: Metastasene fremgår av epikrisen. Etter Navs rundskriv til § 13-17 trengs det da ikke egen spesialistuttalelse om varig medisinsk invaliditet. Vi ber derfor bare om vurdering av årsakssammenheng.':beh=='palliativ'?'Invaliditet: Behandlingen er palliativ. Etter Navs rundskriv til § 13-17 gir det gruppe 8 (85–100 %) hvis lungekreften godkjennes. Vi ber om at årsakssammenhengen prioriteres.':beh=='kurativ'?'Invaliditet: Kan vurderes når behandlingen er avsluttet og tilstanden er stabil. Vurderingen av årsakssammenheng trenger ikke vente på dette.':'';
 const s=x=>x=='sendt'?'sendt':'ikke sendt';
 const rt=[v('nav')&&`Krav til Nav: ${s(v('nav'))}.`,v('b154')&&`154 B til Arbeidstilsynet: ${s(v('b154'))}.`,v('fors')&&`Krav til forsikringsselskap: ${s(v('fors'))}.`].filter(Boolean).join(' ');
 const pr=[$('sam').checked&&'Pasienten er informert og ønsker henvisning.',v('form')&&`Kan vurderes ved ${v('form')}.`,$('par').checked&&'Pårørende kan gi opplysninger.',$('tolk').checked&&'Trenger tolk.',$('vl').checked&&'Vedlegg: epikrise, CT-svar og patologisvar.'].filter(Boolean).join(' ');
-$('ref').value=[(haste?`HASTESAK: ${hg}.\n`:'')+q,
+$('ref').value=[(haste?`HASTESAK: ${hg}.\n`:'')+'Ber om vurdering av om lungekreften skyldes eksponering i arbeid (folketrygdloven § 13-4), med erklæring til bruk overfor Nav og forsikringsselskap.',
 'Sykdom: '+[dx,mt,bt,ec!==''&&`ECOG ${ec}.`,v('lege')&&`Første legekontakt: ${v('lege')}.`].filter(Boolean).join(' '),
-ct.length?`Funn som tyder på eksponering: ${og(ct)}.`:$('ctno').checked?'CT: Ikke pleuraplakk, diffus pleurafortykkelse, asbestose eller silikose.':'',
-jt&&'Arbeid:\n'+jt,ro&&'Røyking: '+ro,[$('fri').checked&&'Har også hatt kontakt med asbest hjemme eller i fritiden.',$('kol').checked&&'Kjenner til kolleger med lungekreft eller asbestsykdom.'].filter(Boolean).join(' '),inv,rt,pr].filter(Boolean).join('\n\n');
-const arb=J.map(j=>[(j.yrke||'arbeid')+((j.fra||j.til)?` ${j.fra||'?'}–${j.til||'?'}`:''),j.exp.length&&`(${og(j.exp)})`].filter(Boolean).join(' '));
-$('epi').value=[[dx,mt,bt].filter(Boolean).join(' '),ct.length?`CT viser ${og(ct)}.`:'',arb.length?`Mulig yrkeseksponering: ${arb.join('; ')}.`:'',ro,'Sykdommen mistenkes å være arbeidsrelatert. Pasienten henvises til Arbeidsmedisinsk avdeling'+(v('nav')=='sendt'?' og har sendt krav til Nav.':'.')].filter(Boolean).join(' ')}
-$('f').addEventListener('input',e=>{if(e.target.id=='ctno'&&e.target.checked)$('ct').querySelectorAll('input:not(#ctno)').forEach(x=>x.checked=false);else if(e.target.closest('#ct')&&e.target.checked)$('ctno').checked=false;make()});
-$('add').onclick=()=>{job();make();$('jobs').lastChild.querySelector('input').focus()};
-$('clr').onclick=()=>{$('f').reset();$('jobs').replaceChildren();job();make()};
-$('ex').onclick=()=>{$('f').reset();$('jobs').replaceChildren();const o={hist:'adenokarsinom',dato:'2026-12-10',lege:'oktober 2026',st:'IV',met:'ja',metsted:'skjelett og lever',beh:'palliativ',ecog:'1',rok:'tidligere',rs:1970,re:2005,rd:15,nav:'sendt',b154:'sendt',fors:'ikke',form:'telefon eller video'};for(const k in o)$(k).value=o[k];$('ct').querySelector('[value=pleuraplakk]').checked=true;$('sam').checked=$('par').checked=$('vl').checked=true;
-job({yrke:'rørlegger',sted:'skipsverft i Trondheim',fra:1972,til:1985,opp:'rev og la rørisolasjon i maskinrom',ofte:'daglig',vern:'aldri',ans:'ansatt',exp:['asbest','sveiserøyk']});job({yrke:'rørlegger',sted:'eget firma',fra:1985,til:2008,opp:'rehabilitering av eldre bygg',ofte:'ukentlig',vern:'av og til',ans:'Selvstendig næringsdrivende, frivillig yrkesskadetrygd ikke avklart.',exp:['asbest']});make()};
+f.length?`Funn som tyder på eksponering: ${og(f)}.`:$('ctno').checked?'CT: Ikke pleuraplakk, diffus pleurafortykkelse, asbestose eller silikose.':'',
+[jt&&'Arbeid:\n'+jt,vet.length&&'Pasienten er usikker på: '+vet.join('; ')+'.',at].filter(Boolean).join('\n'),ro&&'Røyking: '+ro,
+[fri=='j'&&'Har også hatt kontakt med asbest hjemme eller i fritiden.',fri=='v'&&'Usikkert om asbest hjemme eller i fritiden.',$('kol').checked&&'Kjenner til kolleger med lungekreft eller asbestsykdom.'].filter(Boolean).join(' '),inv,rt,pr].filter(Boolean).join('\n\n');
+const arb=J.map(j=>(j.yrke||j.rad||'arbeid')+([j.tid,j.exp.length&&og(j.exp)].filter(Boolean).length?` (${[j.tid,j.exp.length&&og(j.exp)].filter(Boolean).join('; ')})`:''));
+$('epi').value=[dx,mt,bt,f.length&&`Funn: ${og(f)}.`,arb.length&&`Mulig yrkeseksponering: ${arb.join('; ')}.`,at,ro,'Sykdommen mistenkes å være arbeidsrelatert. Pasienten henvises til Arbeidsmedisinsk avdeling'+(v('nav')=='sendt'?' og har sendt krav til Nav.':'.')].filter(Boolean).join(' ')}
+
+function oppdater(){const R=rader();synk(R);niva(R);tekst(R)}
+document.querySelector('main').addEventListener('input',e=>{const t=e.target;if(t.id=='ref'||t.id=='epi')return;
+if(/^[ys]\d+$/.test(t.id)&&t.value)sett(t.id.slice(1),'j');if(t.id=='annet'&&t.value)sett(12,'j');if(t.id=='rok'&&t.value=='aldri')['rd','ra','rd2','ra2','re'].forEach(i=>$(i).value='');if(/^r[da]2?$|^re$/.test(t.id)&&t.value&&v('rok')=='aldri')$('rok').value='';
+if(t.id=='ctno'&&t.checked)$('ct').querySelectorAll('input:not(#ctno)').forEach(x=>x.checked=false);else if(t.closest('#ct')&&t.checked)$('ctno').checked=false;oppdater()});
+$('nei').onclick=()=>{RAD.forEach((_,i)=>{if(!sv(i))sett(i,'n')});oppdater()};
+$('add').onclick=()=>{const d=kort(null);oppdater();d.querySelector('input').focus()};
+function tom(){document.querySelectorAll('main input,main select').forEach(e=>{if(/checkbox|radio/.test(e.type))e.checked=false;else e.value=''});$('jobs').replaceChildren()}
+$('clr').onclick=()=>{tom();oppdater()};
+$('ex').onclick=()=>{tom();const o={y2:13,s2:1972,y3:23,s3:1985,as:'j',as0:1972,fri:'n',rok:'tidligere',ra:35,rd:15,re:2005,hist:'adenokarsinom',dato:'2026-12-10',lege:'oktober 2026',st:'IV',met:'ja',metsted:'skjelett og lever',beh:'palliativ',ecog:'1',nav:'sendt',b154:'sendt',fors:'ikke',form:'telefon eller video'};for(const k in o)$(k).value=o[k];
+RAD.forEach((_,i)=>sett(i,i==2||i==3?'j':'n'));$('ct').querySelector('[value=pleuraplakk]').checked=true;$('sam').checked=$('par').checked=$('vl').checked=true;
+kort(2,{yrke:'rørlegger',sted:'skipsverft i Trondheim',opp:'rev og la rørisolasjon i maskinrom',ofte:'daglig',vern:'aldri',ans:'ansatt',exp:['asbest','sveiserøyk']});kort(3,{yrke:'rørlegger',sted:'eget firma',opp:'rehabilitering av eldre bygg',ofte:'ukentlig',vern:'av og til',ans:'Selvstendig næringsdrivende, frivillig yrkesskadetrygd ikke avklart.',exp:['asbest']});oppdater()};
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{const t=$(b.dataset.c);try{await navigator.clipboard.writeText(t.value)}catch{t.select();document.execCommand('copy')}b.textContent='Kopiert';setTimeout(()=>b.textContent='Kopier',1500)});
-job();make();
+oppdater();
 </script>
 </body>
 </html>
