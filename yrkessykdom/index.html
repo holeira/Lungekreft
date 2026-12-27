@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yrkessykdom ved lungekreft</title>
+<style>
+:root{ color-scheme:light dark;
+  --bg:#f6f7f9; --card:#fff; --ink:#1c2430; --muted:#5b6675; --line:#e2e6ec;
+  --accent:#0b5c8a; --accent-soft:#e6f0f7;
+  --red:#9b2c2c; --red-bg:#f9e6e6; --amber:#9a6400; --amber-bg:#fdf3dc; --green:#1f7a4d; --green-bg:#e5f4ec;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#12161c; --card:#1b2129; --ink:#e7ebf0; --muted:#9aa5b4; --line:#2c343f;
+    --accent:#6fb4e0; --accent-soft:#1d2d3a; --red:#f08a8a; --red-bg:#3a1d1d; --amber:#f0c060; --amber-bg:#3a2f15; --green:#6fd19d; --green-bg:#173226; }
+}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;font-size:16px}
+a{color:var(--accent)}header{padding:28px 20px 6px;max-width:1180px;margin:0 auto}h1{margin:0 0 4px;font-size:1.7rem}header .sub{color:var(--muted);margin:0}
+main{max-width:1180px;margin:0 auto;padding:0 20px 48px}
+.warn{background:var(--red-bg);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:10px;padding:10px 16px;margin:12px 0 0;font-size:.95rem}
+.controls{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);margin-top:12px}
+.controls nav{display:flex;flex-wrap:wrap;gap:4px}.controls a{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:5px 11px;border-radius:999px;font-size:.9rem;text-decoration:none}.controls a:hover{border-color:var(--accent);color:var(--accent)}
+section{margin-top:26px}section>h2{font-size:1.25rem;margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid var(--accent)}h3{font-size:1.06rem;margin:14px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin:10px 0}.card ul,.card ol{margin:2px 0;padding-left:20px}.card li{margin:4px 0}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:10px 0}table{border-collapse:collapse;width:100%;font-size:.92rem}th{background:var(--accent-soft);text-align:left;padding:7px 9px}td{padding:7px 9px;border-top:1px solid var(--line);vertical-align:top}
+td.r,.lv.r{background:var(--red-bg);color:var(--red)}td.y,.lv.y{background:var(--amber-bg);color:var(--amber)}td.gr,.lv.gr{background:var(--green-bg);color:var(--green)}td.r,td.y,td.gr{font-weight:700}
+.lv{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:14px 0 0}.lv b{display:block}.lv span{color:var(--ink)}
+.src{color:var(--muted);font-size:.88rem}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:14px}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:10px;margin:0 0 14px;padding:10px 14px 14px;min-width:0}legend{font-weight:700;padding:0 6px;color:var(--accent)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}label{display:block;font-size:.9rem}label>input:not([type=checkbox]),label>select{display:block;width:100%;margin-top:3px}
+input,select,textarea,button{font:inherit;color:inherit}input:not([type=checkbox]),select,textarea{border:1px solid var(--muted);border-radius:6px;background:var(--bg)}input:not([type=checkbox]),select{padding:7px 8px;min-height:40px}
+.c{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}.c label{display:flex;gap:7px;align-items:center;font-size:.95rem;min-height:28px}
+.job{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}.job:first-child{border:0;margin:0;padding:0}.w{grid-column:1/-1}
+button{padding:8px 14px;border:1px solid var(--accent);background:var(--card);color:var(--accent);border-radius:6px;cursor:pointer;min-height:40px}button.p{background:var(--accent);color:var(--card)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+aside{position:sticky;top:66px;max-height:calc(100vh - 78px);overflow:auto}aside h2{font-size:1.05rem;margin:0}.h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 6px}
+textarea{width:100%;padding:10px;resize:vertical;font-size:.95rem;margin-bottom:14px}
+#pri{padding:10px 12px;border-radius:8px;margin:0 0 12px;background:var(--accent-soft)}#pri.haste{background:var(--red-bg);color:var(--red);font-weight:600}#mis{margin:0 0 14px;padding:0 0 0 20px}
+.n{font-size:.88rem;color:var(--muted);margin:8px 0 0}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}.controls{position:static}}
+@media print{.controls,.sitenav{display:none}}
+</style>
+</head>
+<body>
+<nav class="gn" aria-label="Fagressurser"><style>
+.gn{background:#0f2535;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1}
+.gn ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1180px;display:flex;flex-wrap:wrap;align-items:stretch;gap:0}
+.gn li{margin:0;display:flex;align-items:stretch}
+.gn a{display:flex;align-items:center;padding:9px 13px;color:#9bb8cc;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.gn a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.gn a[aria-current="page"]{color:#fff;font-weight:700;border-bottom-color:#7fb6dd;background:rgba(255,255,255,.04)}
+.gn a[aria-current="section"]{color:#dce9f2;font-weight:600;border-bottom-color:#4a90c4}
+.gn .sep{display:flex;align-items:center;padding:0 2px;color:#2a4a60;font-size:18px;user-select:none}
+.gn .sub{font-size:13px;padding:9px 11px}
+.gn a[aria-current="page"].sub{color:#fff;background:#1a3a5c;border-bottom-color:#7fb6dd;border-radius:4px 4px 0 0}
+@media print{.gn{display:none}}
+</style><ul><li><a href="https://holeira.github.io/Fagressurser/" >Fagressurser</a></li><li><a href="https://holeira.github.io/Lungekreft/" aria-current="section">Lungekreft</a></li><li class="sep" aria-hidden="true">›</li><li><a href="https://holeira.github.io/Lungekreft/biomarkorer/" class="sub" >Biomarkører</a></li><li><a href="https://holeira.github.io/Lungekreft/immunterapi/" class="sub" >Immunterapibivirkninger</a></li><li><a href="https://holeira.github.io/Lungekreft/medikamenter/" class="sub" >Medikamentell behandling</a></li><li><a href="https://holeira.github.io/Lungekreft/bivirkninger/" class="sub">Bivirkninger</a></li><li><a href="https://holeira.github.io/Lungekreft/studier/" class="sub" >Lungekreftstudier</a></li><li><a href="https://holeira.github.io/Lungekreft/mesoteliom/" class="sub">Mesoteliom</a></li><li><a href="https://holeira.github.io/Lungekreft/yrkessykdom/" class="sub" aria-current="page">Yrkessykdom</a></li><li><a href="https://holeira.github.io/Lungeinfeksjoner/" >Lungeinfeksjoner</a></li><li><a href="https://holeira.github.io/ILD/" >ILD</a></li><li><a href="https://holeira.github.io/Lungeemboli/">Lungeemboli</a></li><li><a href="https://holeira.github.io/Gass-og-CBRNE/">Gass og CBRNE</a></li><li><a href="https://holeira.github.io/Pleura/">Pleura</a></li></ul></nav>
+<nav aria-label="Sider" class="sitenav"><style>
+.sitenav{background:#16384f;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.3}
+.sitenav ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1180px;display:flex;flex-wrap:wrap;gap:2px}
+.sitenav li{margin:0}
+.sitenav a{display:block;padding:10px 14px;color:#dce9f2;text-decoration:none;border-bottom:3px solid transparent}
+.sitenav a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.sitenav a[aria-current="page"]{color:#fff;font-weight:600;border-bottom-color:#7fb6dd}
+.sitenav a:focus-visible{outline:2px solid #7fb6dd;outline-offset:-2px}
+@media print{.sitenav{display:none}}
+</style><ul><li><a data-sn="portal" href="https://holeira.github.io/Lungekreft/">Arbeidsportal</a></li><li><a data-sn="biomarkorer" href="https://holeira.github.io/Lungekreft/biomarkorer/">Biomarkører og målrettet behandling</a></li><li><a data-sn="immunterapi" href="https://holeira.github.io/Lungekreft/immunterapi/">Immunterapibivirkninger</a></li><li><a data-sn="medikamenter" href="https://holeira.github.io/Lungekreft/medikamenter/">Medikamentell behandling</a></li><li><a data-sn="bivirkninger" href="https://holeira.github.io/Lungekreft/bivirkninger/">Bivirkninger og komplikasjoner</a></li><li><a data-sn="studier" href="https://holeira.github.io/Lungekreft/studier/">Lungekreftstudier</a></li><li><a data-sn="mesoteliom" href="https://holeira.github.io/Lungekreft/mesoteliom/">Mesoteliom</a></li><li><a aria-current="page" data-sn="yrkessykdom" href="https://holeira.github.io/Lungekreft/yrkessykdom/">Yrkessykdom</a></li></ul></nav>
+<header><h1>Yrkessykdom ved lungekreft</h1><p class="ki-varsel" role="note" style="color:#b42318;background:#fef3f2;border-left:4px solid #d92d20;border-radius:4px;padding:6px 10px;margin:6px 0 10px;font-size:14px;font-weight:600">⚠ Laget med hjelp av KI. Vurder kvaliteten og påliteligheten til innholdet før du bruker det. Kontroller ved å sjekke kildene.</p><p class="sub">Kartlegging i avslutningstimen og henvisning til arbeidsmedisin · Håkon Olav Leira, Lungemedisinsk avdeling, St. Olavs hospital</p></header>
+<main>
+<div class="warn"><b>Førsteutkast 27.12.2026. Ikke faglig kontrollert.</b> Grensene i kartleggingen er ikke validert. De og henvisningsteksten må godkjennes av Arbeidsmedisinsk avdeling før bruk.</div>
+<div class="controls"><nav aria-label="På siden"><a href="#kartlegging">Kartlegging</a><a href="#samme-time">Ved rød: samme time</a><a href="#hastesaker">Hastesaker</a><a href="#henvisning">Lag henvisningstekst</a><a href="#skjema">Skjemaer i Word</a><a href="#kilder">Kilder</a></nav></div>
+
+<section id="kartlegging"><h2>1. Kartlegging</h2>
+<p>Spør alle pasienter med lungekreft. Røyking er aldri grunn til å la være å henvise. Legg sammen årene i samme gruppe, og bruk det høyeste nivået som passer.</p>
+<div class="tblwrap"><table><thead><tr><th>Gruppe</th><th>Arbeid</th></tr></thead><tbody>
+<tr><td><b>A</b></td><td>Isolering av rør, kjeler eller bygg. Riving av eldre bygg eller anlegg, eller fjerning av asbest.</td></tr>
+<tr><td><b>B</b></td><td>Skipsverft eller maskinrom på skip. Rørlegger, elektriker, tømrer, taktekker eller annet håndverk i eldre bygg eller industri. Reparasjon av bremser, clutch, kjeler eller ovner. Gruve, tunnel, steinarbeid, sandblåsing, sliping eller boring i betong. Smelteverk, støperi, aluminiumsverk, nikkelverk, koksverk eller forkromming. Tjære, bek, sot eller gummiindustri.</td></tr>
+<tr><td><b>C</b></td><td>Sveising eller skjærebrenning. Daglig dieseleksos. Maler eller lakkerer. Servering i røykfylte lokaler før 2004. Annet med mye støv, røyk eller kjemikalier.</td></tr></tbody></table></div>
+<div class="card" id="kalk"><h3 style="margin-top:0">Finn nivå</h3><div class="g">
+<label>År i gruppe A<input id="k-a" type="number" min="0" max="70" placeholder="0 hvis ingen"></label>
+<label>År i gruppe B<input id="k-b" type="number" min="0" max="70" placeholder="0 hvis ingen"></label>
+<label>År i gruppe C<input id="k-c" type="number" min="0" max="70" placeholder="0 hvis ingen"></label>
+<label>Asbest i arbeid<select id="k-as"><option value="">Velg</option><option value="j">Jevnlig</option><option value="f">Noen få ganger</option><option value="n">Nei</option><option value="v">Vet ikke</option></select></label>
+<label>Minst 10 år siden arbeidet begynte<select id="k-l"><option value="">Velg</option><option value="j">Ja</option><option value="n">Nei eller usikkert</option></select></label>
+<label>Pakkeår<input id="k-p" type="number" min="0" max="300"></label></div>
+<div class="c"><label><input type="checkbox" id="k-ct">Pleuraplakk, bilateral diffus pleurafortykkelse, asbestose eller silikose</label><label><input type="checkbox" id="k-v">«Vet ikke» på noe som kan ha betydning</label></div>
+<p class="lv" id="k-ut" role="status"></p><p style="margin:12px 0 0"><button type="button" id="k-t">Tøm</button></p></div>
+<div class="tblwrap"><table><thead><tr><th>Nivå</th><th>Kriterium (ett er nok)</th><th>Tiltak</th></tr></thead><tbody>
+<tr><td class="r">Rød</td><td>Pleuraplakk, bilateral diffus pleurafortykkelse, asbestose eller silikose<br>Jevnlig asbest i arbeid<br>Gruppe A i minst 1 år<br>Gruppe B i minst 5 år<br>Gruppe C i minst 10 år og under 10 pakkeår<br><span class="src">For asbest og gruppene må det være minst 10 år siden arbeidet begynte. Ellers gul.</span></td><td><b>Henvis</b> til Arbeidsmedisinsk avdeling. Se <a href="#samme-time">punkt 2</a>.</td></tr>
+<tr><td class="y">Gul</td><td>Gruppe A eller B under grensen for rød<br>Asbest i arbeid noen få ganger<br>Gruppe C i minst 10 år og 10 pakkeår eller mer<br>«Vet ikke» på noe som kan ha betydning</td><td>Ta full yrkeshistorie og slå opp yrket på <a href="https://stopcarcinogensatwork.eu/no" target="_blank" rel="noopener">stopcarcinogensatwork.eu</a>. <b>Henvis hvis du fortsatt er i tvil.</b></td></tr>
+<tr><td class="gr">Grønn</td><td>Ingen av punktene over</td><td>Ingen henvisning. Journalfør at yrke er kartlagt.</td></tr></tbody></table></div>
+<p class="src">Grensene for asbest bygger på Helsinkikriteriene [6]. Grensene for de andre stoffene i gruppe B og for gruppe C er skjønn [Forslag]. Asbest hjemme eller i fritiden gir ikke rød, men skal med i henvisningen.</p>
+<p><b>Mesoteliom</b> følger ikke denne kartleggingen. Se <a href="../mesoteliom/#yrke">Mesoteliom, yrkessykdom</a>.</p></section>
+
+<section id="samme-time"><h2>2. Ved rød: gjør dette i samme time</h2><div class="card"><ol>
+<li><b>Pasienten melder til Nav selv</b> på <a href="https://www.nav.no/yrkesskade" target="_blank" rel="noopener">nav.no/yrkesskade</a>. Krav om menerstatning settes fram med skjema NAV 13-17-05. Menerstatningen faller bort hvis pasienten dør før Nav har fastsatt invaliditeten, og etterlatte kan ikke søke om den [1].</li>
+<li><b>Send henvisning</b> til Arbeidsmedisinsk avdeling. Merk den som hastesak ved metastaser, stadium IV, palliativ behandling eller ECOG 2 eller høyere. Ved alvorlig prognose går Nav-krav og henvisning parallelt [2].</li>
+<li><b>Send blankett 154 B</b> til Arbeidstilsynet. Legen har meldeplikt når sykdommen antas å skyldes arbeidet [2]. Meldingen utløser ingen erstatning.</li>
+<li><b>Skriv i epikrisen</b> diagnose, histologi, påviste metastaser eller palliativ behandling, yrke, eksponering og årstall.</li>
+<li><b>Informer om forsikring.</b> Pasienten må sende eget krav til arbeidsgivers yrkesskadeforsikring. <a href="https://kreftforeningen.no/rad-og-rettigheter/dine-rettigheter-som-pasient/erstatning/" target="_blank" rel="noopener">Kreftforeningen</a> har gratis rettshjelp.</li></ol></div></section>
+
+<section id="hastesaker"><h2>3. Hastesaker</h2><div class="card"><ul>
+<li><b>Påviste metastaser:</b> Når metastasene fremgår av epikrisen, trengs ikke egen spesialistuttalelse om invaliditet. Praksis er 85–100 % (gruppe 8) [3].</li>
+<li><b>Palliativ behandling</b> av den godkjente lungekreften gir også gruppe 8 [3].</li>
+<li><b>Skriv «påvist metastaser» eller «palliativ behandling»,</b> ikke bare «inoperabel». Eldre versjoner av rundskrivet likestilte palliativ med inoperabel. Det gjør ikke dagens versjon.</li>
+<li><b>Dette avklarer bare invaliditeten.</b> Om kreften skyldes arbeidet, må fortsatt vurderes etter folketrygdloven § 13-4 [4].</li>
+<li><b>Bare yrkesskadedekket arbeid teller.</b> Skriv derfor om pasienten var ansatt eller selvstendig, og om selvstendige hadde frivillig yrkesskadetrygd [4].</li></ul></div></section>
+
+<section id="henvisning"><h2>4. Lag henvisningstekst</h2>
+<p>Fyll ut det du vet. Teksten lages fortløpende og kan limes inn i henvisningen og epikrisen. <b>Ikke skriv navn eller fødselsnummer.</b> Ingenting lagres eller sendes, og alt forsvinner når siden lukkes.</p>
+<div class="tool"><form id="f" onsubmit="return false" autocomplete="off">
+<fieldset><legend>1. Kreftsykdommen</legend><div class="g">
+<label>Histologi<select id="hist"><option value="">Velg</option><option>adenokarsinom</option><option>plateepitelkarsinom</option><option>småcellet lungekreft</option><option>storcellet nevroendokrint karsinom</option><option>ikke-småcellet lungekreft, uspesifisert</option><option>lungekreft uten histologisk bekreftelse</option></select></label>
+<label>Diagnosedato<input id="dato" type="date"></label>
+<label>Første legekontakt for sykdommen<input id="lege" placeholder="f.eks. oktober 2026"></label>
+<label>Stadium<select id="st"><option value="">Velg</option><option>I</option><option>II</option><option>III</option><option>IV</option></select></label>
+<label>Metastaser<select id="met"><option value="">Velg</option><option value="ja">Ja, påvist</option><option value="nei">Nei</option></select></label>
+<label>Hvor er metastasene?<input id="metsted" placeholder="f.eks. skjelett og lever"></label>
+<label>Behandling<select id="beh"><option value="">Velg</option><option value="kurativ">Kurativ</option><option value="palliativ">Palliativ</option><option value="uavklart">Ikke avklart</option></select></label>
+<label>ECOG<select id="ecog"><option value="">Velg</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div></fieldset>
+<fieldset><legend>2. Funn som tyder på eksponering</legend><div class="c" id="ct">
+<label><input type="checkbox" value="pleuraplakk">Pleuraplakk</label><label><input type="checkbox" value="bilateral diffus pleurafortykkelse">Bilateral diffus pleurafortykkelse</label><label><input type="checkbox" value="asbestose eller lungefibrose">Asbestose/lungefibrose</label><label><input type="checkbox" value="silikose">Silikose</label><label><input type="checkbox" id="ctno">Ingen av disse</label></div></fieldset>
+<fieldset><legend>3. Arbeid med mulig eksponering</legend><div id="jobs"></div><p style="margin:12px 0 0"><button type="button" id="add">Legg til en jobb</button></p>
+<p class="n">Ta med de jobbene som betyr mest. Arbeidsmedisiner tar full yrkeshistorie.</p></fieldset>
+<fieldset><legend>4. Røyking og annet</legend><div class="g">
+<label>Røyking<select id="rok"><option value="">Velg</option><option value="aldri">Aldri</option><option value="tidligere">Har sluttet</option><option value="na">Røyker nå</option></select></label>
+<label>Startet (år)<input id="rs" type="number" min="1930" max="2030"></label><label>Sluttet (år)<input id="re" type="number" min="1930" max="2030"></label><label>Sigaretter per dag<input id="rd" type="number" min="0" max="100"></label></div>
+<div class="c"><label><input type="checkbox" id="fri">Asbest hjemme eller i fritiden</label><label><input type="checkbox" id="kol">Kolleger med lungekreft eller asbestsykdom</label></div></fieldset>
+<fieldset><legend>5. Rettigheter og praktisk</legend><div class="g">
+<label>Krav til Nav<select id="nav"><option value="">Velg</option><option value="sendt">Sendt av pasienten</option><option value="ikke">Ikke sendt</option></select></label>
+<label>154 B til Arbeidstilsynet<select id="b154"><option value="">Velg</option><option value="sendt">Sendt</option><option value="ikke">Ikke sendt</option></select></label>
+<label>Krav til forsikringsselskap<select id="fors"><option value="">Velg</option><option value="sendt">Sendt</option><option value="ikke">Ikke sendt</option></select></label>
+<label>Kan vurderes ved<select id="form"><option value="">Velg</option><option value="oppmøte">Oppmøte</option><option value="telefon eller video">Telefon eller video</option><option value="skjema og journal, uten konsultasjon">Skjema og journal</option></select></label></div>
+<div class="c"><label><input type="checkbox" id="sam">Pasienten er informert og ønsker henvisning</label><label><input type="checkbox" id="par">Pårørende kan gi opplysninger</label><label><input type="checkbox" id="tolk">Trenger tolk</label><label><input type="checkbox" id="vl">Epikrise, CT-svar og patologisvar følger med</label></div>
+<p style="margin:14px 0 0"><button type="button" id="ex">Vis eksempel</button> <button type="button" id="clr">Tøm skjemaet</button></p></fieldset>
+</form>
+<aside aria-label="Ferdig tekst"><p id="pri" role="status"></p>
+<div id="mw"><h2>Mangler</h2><ul id="mis"></ul></div>
+<div class="h"><h2 id="t1">Tekst til henvisningen</h2><button type="button" class="p" data-c="ref">Kopier</button></div><textarea id="ref" rows="19" aria-labelledby="t1"></textarea>
+<div class="h"><h2 id="t2">Tekst til epikrisen</h2><button type="button" class="p" data-c="epi">Kopier</button></div><textarea id="epi" rows="7" aria-labelledby="t2"></textarea>
+<p class="n">Kontroller teksten før du sender den. Endringer du gjør i teksten, overskrives hvis du endrer skjemaet etterpå.</p></aside></div></section>
+
+<section id="skjema"><h2>5. Skjemaer i Word</h2><div class="card"><ul>
+<li><a href="kartleggingsskjema.docx" download>Kartleggingsskjema</a>: én side til pasienten og én side til legen.</li>
+<li><a href="henvisningsmal.docx" download>Tekstmal for henvisning og epikrise</a>: samme tekst som verktøyet, med klammer.</li></ul></div></section>
+
+<section id="kilder"><h2>6. Kilder</h2><div class="card"><ol>
+<li><a href="https://www.nav.no/menerstatning" target="_blank" rel="noopener">Nav: Menerstatning</a></li>
+<li><a href="https://www.helsedirektoratet.no/retningslinjer/lungekreft-mesoteliom-og-thymom-handlingsprogram/diagnostikk-og-utredning/vurdering-av-pasienten" target="_blank" rel="noopener">Handlingsprogrammet: Vurdering av pasienten</a></li>
+<li><a href="https://lovdata.no/nav/rundskriv/r13-00#KAPITTEL_2-17" target="_blank" rel="noopener">Navs rundskriv til folketrygdloven § 13-17</a></li>
+<li><a href="https://lovdata.no/nav/rundskriv/r13-00#KAPITTEL_2-4" target="_blank" rel="noopener">Navs rundskriv til folketrygdloven § 13-4</a></li>
+<li><a href="https://www.helsedirektoratet.no/veiledere/henvisningsveileder/innholdet-i-henvisningen" target="_blank" rel="noopener">Helsedirektoratets henvisningsveileder</a></li>
+<li><a href="https://www.sjweh.fi/article/3462" target="_blank" rel="noopener">Wolff m.fl. Helsinkikriteriene 2014. Scand J Work Environ Health 2015;41:5–15</a>, og <a href="https://link.springer.com/content/pdf/10.1186/s40557-015-0080-1.pdf" target="_blank" rel="noopener">gjengivelse i Ann Occup Environ Med 2015</a></li>
+<li><a href="https://cdn2.splf.fr/wp-content/uploads/2019/06/Dossier-sante-travail2.pdf" target="_blank" rel="noopener">SPLF: fransk spørreskjema om yrkeseksponering, 2018</a> (modell for kartleggingen)</li></ol>
+<p class="src">Lest 27. desember 2026. Ny yrkessykdomsliste er utsatt til før sommeren 2027, og siden må gjennomgås da (<a href="https://www.regjeringen.no/no/aktuelt/ny-yrkessjukdomsliste-blir-forsenka/id3195111/" target="_blank" rel="noopener">Regjeringen</a>).</p></div></section>
+</main>
+<script>
+(()=>{const e=i=>document.getElementById('k-'+i),ids=['a','b','c','as','l','p','ct','v'];
+function vis(){const n=i=>e(i).value===''?null:+e(i).value,A=n('a'),B=n('b'),C=n('c'),p=n('p'),as=e('as').value,l=e('l').value,red=[],yel=[],ut=e('ut');
+const lat=(t)=>l=='j'?red.push(t):yel.push(t+(l=='n'?', men ikke sikkert 10 år siden arbeidet begynte':', men oppgi om det er minst 10 år siden arbeidet begynte'));
+if(e('ct').checked)red.push('funn på bildediagnostikk eller histologi');
+if(as=='j')lat('jevnlig asbest i arbeid');if(as=='f')yel.push('asbest noen få ganger');if(as=='v')yel.push('usikker asbesteksponering');
+if(A>=1)lat('gruppe A i minst 1 år');else if(A>0)yel.push('gruppe A under 1 år');
+if(B>=5)lat('gruppe B i minst 5 år');else if(B>0)yel.push('gruppe B under 5 år');
+if(C>=10){if(p===null)yel.push('gruppe C i minst 10 år, men pakkeår mangler');else if(p<10)lat('gruppe C i minst 10 år og under 10 pakkeår');else yel.push('gruppe C i minst 10 år og 10 pakkeår eller mer')}
+if(e('v').checked)yel.push('«vet ikke» på noe som kan ha betydning');
+const full=A!==null&&B!==null&&C!==null&&as;
+const [k,t,s]=red.length?['r','Rød: henvis','Fordi: '+red.join('; ')+'.']:yel.length?['y','Gul: ta full yrkeshistorie, og henvis hvis du fortsatt er i tvil','Fordi: '+yel.join('; ')+'.']:full?['gr','Grønn: ingen henvisning','Journalfør at yrke er kartlagt.']:['','Fyll ut feltene','Skriv 0 i gruppene der pasienten ikke har arbeidet.'];
+ut.className='lv '+k;const b=document.createElement('b'),q=document.createElement('span');b.textContent=t;q.textContent=s;ut.replaceChildren(b,q)}
+document.getElementById('kalk').addEventListener('input',vis);e('t').onclick=()=>{ids.forEach(i=>{const x=e(i);x.type=='checkbox'?x.checked=false:x.value=''});vis()};vis()})();
+
+const $=i=>document.getElementById(i),v=i=>$(i).value.trim();
+const EXP=['asbest','kvarts','sveiserøyk','dieseleksos','PAH, tjære eller sot','nikkel eller krom','passiv røyking','radon'];
+function job(o={}){const d=document.createElement('div');d.className='job';d.innerHTML=`<div class="g"><label>Yrke<input data-k="yrke"></label><label>Arbeidsplass og sted<input data-k="sted"></label><label>Fra (år)<input data-k="fra" type="number" min="1930" max="2030"></label><label>Til (år)<input data-k="til" type="number" min="1930" max="2030"></label><label class="w">Hva gjorde pasienten?<input data-k="opp" placeholder="f.eks. rev rørisolasjon i maskinrom"></label><label>Hvor ofte eksponert<select data-k="ofte"><option value="">Velg</option><option>daglig</option><option>ukentlig</option><option>sjeldnere</option></select></label><label>Åndedrettsvern<select data-k="vern"><option value="">Velg</option><option value="alltid">Alltid</option><option value="av og til">Av og til</option><option value="aldri">Aldri</option><option value="ukjent">Vet ikke</option></select></label><label>Ansettelse<select data-k="ans"><option value="">Velg</option><option value="ansatt">Ansatt</option><option value="Selvstendig næringsdrivende med frivillig yrkesskadetrygd.">Selvstendig med frivillig yrkesskadetrygd</option><option value="Selvstendig næringsdrivende uten frivillig yrkesskadetrygd.">Selvstendig uten slik trygd</option><option value="Selvstendig næringsdrivende, frivillig yrkesskadetrygd ikke avklart.">Selvstendig, trygd ikke avklart</option><option value="Vernepliktig.">Vernepliktig</option></select></label></div><div class="c">${EXP.map(e=>`<label><input type="checkbox" value="${e}">${e[0].toUpperCase()+e.slice(1)}</label>`).join('')}</div><p style="margin:8px 0 0"><button type="button" class="rm">Fjern jobben</button></p>`;
+for(const k in o)if(k!='exp')d.querySelector(`[data-k=${k}]`).value=o[k];(o.exp||[]).forEach(e=>d.querySelector(`[value="${e}"]`).checked=true);
+d.querySelector('.rm').onclick=()=>{d.remove();if(!$('jobs').children.length)job();make()};$('jobs').append(d)}
+const jobs=()=>[...document.querySelectorAll('.job')].map(d=>{const o={};d.querySelectorAll('[data-k]').forEach(e=>o[e.dataset.k]=e.value.trim());o.exp=[...d.querySelectorAll(':checked')].filter(e=>e.type=='checkbox').map(e=>e.value);return o}).filter(o=>o.yrke||o.sted||o.opp||o.exp.length);
+const dt=s=>s?s.split('-').reverse().join('.'):'',cap=s=>s?s[0].toUpperCase()+s.slice(1):s,og=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' og '+a[a.length-1];
+function make(){const m=[],need=(c,t)=>{if(!c)m.push(t)};
+const met=v('met'),beh=v('beh'),ec=v('ecog'),st=v('st'),J=jobs();
+const haste=met=='ja'||st=='IV'||beh=='palliativ'||+ec>=2;
+const hg=og([met=='ja'?'påviste metastaser':st=='IV'&&'stadium IV',beh=='palliativ'&&'palliativ behandling',+ec>=2&&`ECOG ${ec}`].filter(Boolean));
+const ct=[...$('ct').querySelectorAll(':checked')].filter(e=>e.id!='ctno').map(e=>e.value);
+let ro='',py=null;const r=v('rok'),rs=+v('rs'),re=r=='na'?new Date().getFullYear():+v('re'),rd=+v('rd');
+if(r&&r!='aldri'&&rs&&re>=rs&&rd)py=Math.round(rd/20*(re-rs));
+if(r=='aldri')ro='Har aldri røykt.';else if(r)ro=(r=='na'?'Røyker':'Har sluttet å røyke')+(rs?`, startet ${rs}`:'')+(r!='na'&&v('re')?`, sluttet ${v('re')}`:'')+(py!==null?`, ca. ${py} pakkeår`:'')+'.';
+need(v('hist'),'Histologi');need(v('dato'),'Diagnosedato');need(st,'Stadium');need(met,'Om det er metastaser');need(beh,'Om behandlingen er kurativ eller palliativ');need(ec!=='','ECOG');need(ct.length||$('ctno').checked,'Funn på CT');need(J.length,'Minst én jobb');
+J.forEach((j,i)=>{const n=j.yrke||`jobb ${i+1}`;need(j.fra&&j.til,`Årstall for ${n}`);need(j.opp,`Arbeidsoppgaver for ${n}`);need(j.exp.length,`Mistenkt eksponering for ${n}`)});
+need(r,'Røyking');if(r&&r!='aldri')need(py!==null,'Årstall og antall sigaretter (til pakkeår)');need(v('nav'),'Om krav er sendt til Nav');need($('vl').checked,'Vedlegg: epikrise, CT-svar og patologisvar');need($('sam').checked,'Bekreft at pasienten er informert og ønsker henvisning');
+if(met=='nei'&&st=='IV')m.unshift('Stadium IV, men «ingen metastaser». Kontroller.');if(met=='ja'&&st&&st!='IV')m.unshift(`Metastaser, men stadium ${st}. Kontroller.`);
+J.forEach(j=>{if(j.fra&&j.til&&+j.til<+j.fra)m.unshift(`Årstallene for ${j.yrke||'en jobb'} stemmer ikke`)});if(v('re')&&rs&&+v('re')<rs)m.unshift('Årstallene for røyking stemmer ikke');
+$('pri').className=haste?'haste':'';$('pri').textContent=haste?`Hastesak: ${hg}. `+(v('nav')=='sendt'?'Kravet til Nav er sendt.':'Hjelp pasienten å sende krav til Nav nå, ikke vent på vurderingen.'):'Vanlig henvisning ut fra det som er fylt ut så langt.';
+$('mis').replaceChildren(...m.map(t=>{const l=document.createElement('li');l.textContent=t;return l}));$('mw').hidden=!m.length;
+const dx=[v('hist')?cap(v('hist')):'Lungekreft',st&&`stadium ${st}`,v('dato')&&`diagnose ${dt(v('dato'))}`].filter(Boolean).join(', ')+'.';
+const mt=met=='ja'?`Det er påvist metastaser${v('metsted')?' til '+v('metsted'):''}.`:met=='nei'?'Det er ikke påvist metastaser.':'';
+const bt=beh=='palliativ'?'Behandlingen er palliativ.':beh=='kurativ'?'Behandlingen er kurativt rettet.':beh=='uavklart'?'Behandlingen er ikke avklart.':'';
+const jt=J.map(j=>'– '+[(j.fra||j.til)&&`${j.fra||'?'}–${j.til||'?'}:`,[j.yrke||'yrke ikke oppgitt',j.sted].filter(Boolean).join(', ')+'.',j.opp&&cap(j.opp)+'.',j.exp.length&&`Mistenkt eksponering: ${og(j.exp)}${j.ofte?`, ${j.ofte}`:''}.`,j.vern&&`Åndedrettsvern: ${j.vern}.`,j.ans&&j.ans!='ansatt'&&j.ans].filter(Boolean).join(' ')).join('\n');
+let q='Ber om vurdering av om lungekreften skyldes eksponering i arbeid (folketrygdloven § 13-4), med erklæring til bruk overfor Nav og forsikringsselskap.';
+let inv=met=='ja'?'Invaliditet: Metastasene fremgår av epikrisen. Etter Navs rundskriv til § 13-17 trengs det da ikke egen spesialistuttalelse om varig medisinsk invaliditet. Vi ber derfor bare om vurdering av årsakssammenheng.':beh=='palliativ'?'Invaliditet: Behandlingen er palliativ. Etter Navs rundskriv til § 13-17 gir det gruppe 8 (85–100 %) hvis lungekreften godkjennes. Vi ber om at årsakssammenhengen prioriteres.':beh=='kurativ'?'Invaliditet: Kan vurderes når behandlingen er avsluttet og tilstanden er stabil. Vurderingen av årsakssammenheng trenger ikke vente på dette.':'';
+const s=x=>x=='sendt'?'sendt':'ikke sendt';
+const rt=[v('nav')&&`Krav til Nav: ${s(v('nav'))}.`,v('b154')&&`154 B til Arbeidstilsynet: ${s(v('b154'))}.`,v('fors')&&`Krav til forsikringsselskap: ${s(v('fors'))}.`].filter(Boolean).join(' ');
+const pr=[$('sam').checked&&'Pasienten er informert og ønsker henvisning.',v('form')&&`Kan vurderes ved ${v('form')}.`,$('par').checked&&'Pårørende kan gi opplysninger.',$('tolk').checked&&'Trenger tolk.',$('vl').checked&&'Vedlegg: epikrise, CT-svar og patologisvar.'].filter(Boolean).join(' ');
+$('ref').value=[(haste?`HASTESAK: ${hg}.\n`:'')+q,
+'Sykdom: '+[dx,mt,bt,ec!==''&&`ECOG ${ec}.`,v('lege')&&`Første legekontakt: ${v('lege')}.`].filter(Boolean).join(' '),
+ct.length?`Funn som tyder på eksponering: ${og(ct)}.`:$('ctno').checked?'CT: Ikke pleuraplakk, diffus pleurafortykkelse, asbestose eller silikose.':'',
+jt&&'Arbeid:\n'+jt,ro&&'Røyking: '+ro,[$('fri').checked&&'Har også hatt kontakt med asbest hjemme eller i fritiden.',$('kol').checked&&'Kjenner til kolleger med lungekreft eller asbestsykdom.'].filter(Boolean).join(' '),inv,rt,pr].filter(Boolean).join('\n\n');
+const arb=J.map(j=>[(j.yrke||'arbeid')+((j.fra||j.til)?` ${j.fra||'?'}–${j.til||'?'}`:''),j.exp.length&&`(${og(j.exp)})`].filter(Boolean).join(' '));
+$('epi').value=[[dx,mt,bt].filter(Boolean).join(' '),ct.length?`CT viser ${og(ct)}.`:'',arb.length?`Mulig yrkeseksponering: ${arb.join('; ')}.`:'',ro,'Sykdommen mistenkes å være arbeidsrelatert. Pasienten henvises til Arbeidsmedisinsk avdeling'+(v('nav')=='sendt'?' og har sendt krav til Nav.':'.')].filter(Boolean).join(' ')}
+$('f').addEventListener('input',e=>{if(e.target.id=='ctno'&&e.target.checked)$('ct').querySelectorAll('input:not(#ctno)').forEach(x=>x.checked=false);else if(e.target.closest('#ct')&&e.target.checked)$('ctno').checked=false;make()});
+$('add').onclick=()=>{job();make();$('jobs').lastChild.querySelector('input').focus()};
+$('clr').onclick=()=>{$('f').reset();$('jobs').replaceChildren();job();make()};
+$('ex').onclick=()=>{$('f').reset();$('jobs').replaceChildren();const o={hist:'adenokarsinom',dato:'2026-12-10',lege:'oktober 2026',st:'IV',met:'ja',metsted:'skjelett og lever',beh:'palliativ',ecog:'1',rok:'tidligere',rs:1970,re:2005,rd:15,nav:'sendt',b154:'sendt',fors:'ikke',form:'telefon eller video'};for(const k in o)$(k).value=o[k];$('ct').querySelector('[value=pleuraplakk]').checked=true;$('sam').checked=$('par').checked=$('vl').checked=true;
+job({yrke:'rørlegger',sted:'skipsverft i Trondheim',fra:1972,til:1985,opp:'rev og la rørisolasjon i maskinrom',ofte:'daglig',vern:'aldri',ans:'ansatt',exp:['asbest','sveiserøyk']});job({yrke:'rørlegger',sted:'eget firma',fra:1985,til:2008,opp:'rehabilitering av eldre bygg',ofte:'ukentlig',vern:'av og til',ans:'Selvstendig næringsdrivende, frivillig yrkesskadetrygd ikke avklart.',exp:['asbest']});make()};
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{const t=$(b.dataset.c);try{await navigator.clipboard.writeText(t.value)}catch{t.select();document.execCommand('copy')}b.textContent='Kopiert';setTimeout(()=>b.textContent='Kopier',1500)});
+job();make();
+</script>
+</body>
+</html>
