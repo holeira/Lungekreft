@@ -78,7 +78,7 @@ textarea{width:100%;padding:10px;resize:vertical;font-size:.95rem;margin-bottom:
 <header><h1>Yrkessykdom ved lungekreft</h1><p class="ki-varsel" role="note" style="color:#b42318;background:#fef3f2;border-left:4px solid #d92d20;border-radius:4px;padding:6px 10px;margin:6px 0 10px;font-size:14px;font-weight:600">⚠ Laget med hjelp av KI. Vurder kvaliteten og påliteligheten til innholdet før du bruker det. Kontroller ved å sjekke kildene.</p><p class="sub">Kartlegging i avslutningstimen og henvisning til arbeidsmedisin · Håkon Olav Leira, Lungemedisinsk avdeling, St. Olavs hospital</p></header>
 <main>
 <div class="warn"><b>Utkast 29.12.2026. Ikke validert.</b> Kartleggingen skal fange opp flest mulig. Arbeidsmedisin vurderer eksponering og årsak. Reglene og henvisningsteksten må godkjennes av Arbeidsmedisinsk avdeling før bruk.</div>
-<div class="controls"><nav aria-label="På siden"><a href="#kartlegging">Kartlegging</a><a href="#samme-time">Ved henvisning</a><a href="#hastesaker">Hastesaker</a><a href="#henvisning">Lag henvisningstekst</a><a href="#b154b">Fyll ut 154 B</a><a href="#skjema">Skjemaer i Word</a><a href="#kilder">Kilder</a></nav></div>
+<div class="controls"><nav aria-label="På siden"><a href="#kartlegging">Kartlegging</a><a href="#samme-time">Ved henvisning</a><a href="#hastesaker">Hastesaker</a><a href="#henvisning">Lag henvisningstekst</a><a href="#b154b">Fyll ut 154 B</a><a href="#pasient">Til pasienten</a><a href="#skjema">Skjemaer i Word</a><a href="#kilder">Kilder</a></nav></div>
 
 <section id="kartlegging"><h2>1. Kartlegging</h2>
 <p>Dette er punkt 1–3 fra pasientskjemaet. Spør alle pasienter med lungekreft. Omtrentlige årstall er godt nok. <b>Ett «Ja» eller «Vet ikke» om arbeid er nok til å henvise.</b> Svarene fyller ut <a href="#henvisning">henvisningsteksten</a>. <b>Ikke skriv navn eller fødselsnummer.</b> Ingenting lagres eller sendes, og alt forsvinner når siden lukkes.</p>
@@ -115,7 +115,8 @@ textarea{width:100%;padding:10px;resize:vertical;font-size:.95rem;margin-bottom:
 <li><b>Send henvisning</b> til Arbeidsmedisinsk avdeling. Merk den som hastesak ved metastaser, stadium IV, palliativ behandling eller ECOG 2 eller høyere. Ved alvorlig prognose går Nav-krav og henvisning parallelt [2].</li>
 <li><b>Send blankett 154 B</b> til Arbeidstilsynet. <a href="#b154b">Fyll den ut her</a>. Legen har meldeplikt når sykdommen antas å skyldes arbeidet [2]. Meldingen utløser ingen erstatning.</li>
 <li><b>Skriv i epikrisen</b> diagnose, histologi, påviste metastaser eller palliativ behandling, yrke, eksponering og årstall.</li>
-<li><b>Informer om forsikring.</b> Pasienten må sende eget krav til arbeidsgivers yrkesskadeforsikring. <a href="https://kreftforeningen.no/rad-og-rettigheter/dine-rettigheter-som-pasient/erstatning/" target="_blank" rel="noopener">Kreftforeningen</a> har gratis rettshjelp.</li></ol></div>
+<li><b>Informer om forsikring.</b> Pasienten må sende eget krav til arbeidsgivers yrkesskadeforsikring. <a href="https://kreftforeningen.no/rad-og-rettigheter/dine-rettigheter-som-pasient/erstatning/" target="_blank" rel="noopener">Kreftforeningen</a> har gratis rettshjelp.</li>
+<li><b>Gi pasienten veilederen</b> på papir eller send teksten i HelsaMi. <a href="#pasient">Til pasienten</a>.</li></ol></div>
 <details class="card" id="navmelding"><summary>Melding og søknad til Nav: hva pasienten trenger å vite</summary>
 <p><b>Melding og krav er to forskjellige ting.</b> Meldingen gjør at Nav vurderer om sykdommen kan godkjennes som yrkessykdom. Pengene må pasienten søke om for seg.</p>
 <ul><li><b>Hvem melder?</b> Arbeidsgiveren har plikt til å melde. Pasienten kan melde selv når arbeidsgiveren ikke gjør det, eller når bedriften er nedlagt eller konkurs. Etterlatte kan også melde [10].</li>
@@ -193,11 +194,43 @@ textarea{width:100%;padding:10px;resize:vertical;font-size:.95rem;margin-bottom:
 <li>Send del 1 til tilsynet i post eller via <a href="https://www.arbeidstilsynet.no/kontakt-oss/post/" target="_blank" rel="noopener">eDialog</a> (Arbeidstilsynet). Bruk ikke e-post. Del 2 sendes til Nav hvis pasienten tillater det, del 3 får pasienten, og del 4 beholder du.</li></ol>
 <p class="n">Tom blankett: <a href="154b.pdf" download="154B.pdf">154 B</a>. Sjekk <a href="https://www.arbeidstilsynet.no/kontakt-oss/meldeplikta-til-legane/" target="_blank" rel="noopener">Arbeidstilsynet</a> for nyere utgave. Fullstendig utfylt skjema gir 150 kroner i honorar [9].</p></div></section>
 
-<section id="skjema"><h2>6. Skjemaer i Word</h2><div class="card"><ul>
+<section id="pasient"><h2>6. Til pasienten</h2><div class="card"><p><b><a href="pasient/" target="_blank" rel="noopener">Veileder til utskrift</a>:</b> hva som er gjort, hva legene gjør, og hva pasienten må gjøre selv. Kryss av sammen med pasienten for det som faktisk er gjort, og skriv på telefonnummeret deres.</p></div>
+<div class="h"><h3 id="t3">Tekst til HelsaMi</h3><button type="button" class="p" data-c="hmi">Kopier</button></div><textarea id="hmi" rows="16" aria-labelledby="t3">Hei!
+
+Vi har henvist deg til Arbeidsmedisinsk avdeling. De skal vurdere om lungekreften kan ha sammenheng med noe du pustet inn på jobb. Det er ikke sikkert at det er slik. Blir sykdommen godkjent som yrkessykdom, kan du ha rett til erstatning. Du kan ha rett til det selv om du har røykt.
+
+DETTE BØR DU GJØRE NÅ
+Du trenger ikke å vente på timen hos arbeidsmedisin.
+
+1. Meld yrkessykdom til Nav: https://www.nav.no/meldyrkesskade
+Fristen er ett år fra du ble klar over at jobben kan være årsaken. Skriv at du har lungekreft, og be om rask behandling.
+
+2. Søk Nav om menerstatning: https://www.nav.no/fyllut/nav131705
+Dette er en egen søknad. Send den gjerne samme dag. Vi sier dette til alle: Nav kan bare utbetale menerstatning hvis de har rukket å vurdere skaden mens du lever, og familien kan ikke søke om den senere.
+
+3. Send krav til yrkesskadeforsikringen til arbeidsgiveren din.
+Fristen er vanligvis tre år. Vet du ikke hvilket selskap det er, kan Kreftforeningen eller fagforeningen din hjelpe deg.
+
+Skriv gjerne ned hvor du har jobbet, omtrent når, og hva du kan ha pustet inn. Ta kopi av alt du sender. En pårørende kan gjerne hjelpe deg.
+
+DETTE GJØR LEGENE
+Vi skriver en epikrise med opplysningene Nav trenger om sykdommen. Arbeidsmedisinsk avdeling vurderer om jobben kan være årsaken, og tar kontakt hvis de trenger å snakke med deg. Legene melder også fra til Arbeidstilsynet hvis det er aktuelt. Den meldingen erstatter ikke det du selv sender til Nav.
+
+HER FÅR DU HJELP
+Kreftforeningens rettshjelp (gratis): 21 49 49 21, https://rettshjelp.kreftforeningen.no
+Nav: 55 55 33 33, hverdager 9-15
+
+Veileder til utskrift, med plass til å skrive ned jobbene dine:
+https://holeira.github.io/Lungekreft/yrkessykdom/pasient/
+
+Hilsen Lungemedisinsk avdeling, St. Olavs hospital</textarea>
+<p class="n">Teksten forutsetter at henvisningen er sendt. Ikke for mesoteliom. Kontroller den før du sender. Endringer du gjør her, lagres ikke.</p></section>
+
+<section id="skjema"><h2>7. Skjemaer i Word</h2><div class="card"><ul>
 <li><a href="kartleggingsskjema.docx" download>Kartleggingsskjema</a>: én side til pasienten og én side til legen.</li>
 <li><a href="henvisningsmal.docx" download>Tekstmal for henvisning og epikrise</a>: samme tekst som verktøyet, med klammer.</li></ul></div></section>
 
-<section id="kilder"><h2>7. Kilder</h2><div class="card"><ol>
+<section id="kilder"><h2>8. Kilder</h2><div class="card"><ol>
 <li><a href="https://www.nav.no/menerstatning" target="_blank" rel="noopener">Nav: Menerstatning</a></li>
 <li><a href="https://www.helsedirektoratet.no/retningslinjer/lungekreft-mesoteliom-og-thymom-handlingsprogram/diagnostikk-og-utredning/vurdering-av-pasienten" target="_blank" rel="noopener">Handlingsprogrammet: Vurdering av pasienten</a></li>
 <li><a href="https://lovdata.no/nav/rundskriv/r13-00#KAPITTEL_2-17" target="_blank" rel="noopener">Navs rundskriv til folketrygdloven § 13-17</a></li>
