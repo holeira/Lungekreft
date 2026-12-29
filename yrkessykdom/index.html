@@ -78,7 +78,7 @@ textarea{width:100%;padding:10px;resize:vertical;font-size:.95rem;margin-bottom:
 <header><h1>Yrkessykdom ved lungekreft</h1><p class="ki-varsel" role="note" style="color:#b42318;background:#fef3f2;border-left:4px solid #d92d20;border-radius:4px;padding:6px 10px;margin:6px 0 10px;font-size:14px;font-weight:600">⚠ Laget med hjelp av KI. Vurder kvaliteten og påliteligheten til innholdet før du bruker det. Kontroller ved å sjekke kildene.</p><p class="sub">Kartlegging i avslutningstimen og henvisning til arbeidsmedisin · Håkon Olav Leira, Lungemedisinsk avdeling, St. Olavs hospital</p></header>
 <main>
 <div class="warn"><b>Utkast 29.12.2026. Ikke validert.</b> Kartleggingen skal fange opp flest mulig. Arbeidsmedisin vurderer eksponering og årsak. Reglene og henvisningsteksten må godkjennes av Arbeidsmedisinsk avdeling før bruk.</div>
-<div class="controls"><nav aria-label="På siden"><a href="#kartlegging">Kartlegging</a><a href="#samme-time">Ved henvisning</a><a href="#hastesaker">Hastesaker</a><a href="#henvisning">Lag henvisningstekst</a><a href="#skjema">Skjemaer i Word</a><a href="#kilder">Kilder</a></nav></div>
+<div class="controls"><nav aria-label="På siden"><a href="#kartlegging">Kartlegging</a><a href="#samme-time">Ved henvisning</a><a href="#hastesaker">Hastesaker</a><a href="#henvisning">Lag henvisningstekst</a><a href="#b154b">Fyll ut 154 B</a><a href="#skjema">Skjemaer i Word</a><a href="#kilder">Kilder</a></nav></div>
 
 <section id="kartlegging"><h2>1. Kartlegging</h2>
 <p>Dette er punkt 1–3 fra pasientskjemaet. Spør alle pasienter med lungekreft. Omtrentlige årstall er godt nok. <b>Ett «Ja» eller «Vet ikke» om arbeid er nok til å henvise.</b> Svarene fyller ut <a href="#henvisning">henvisningsteksten</a>. <b>Ikke skriv navn eller fødselsnummer.</b> Ingenting lagres eller sendes, og alt forsvinner når siden lukkes.</p>
@@ -112,7 +112,7 @@ textarea{width:100%;padding:10px;resize:vertical;font-size:.95rem;margin-bottom:
 <section id="samme-time"><h2>2. Ved henvisning: gjør dette i samme time</h2><div class="card"><ol>
 <li><b>Pasienten melder til Nav selv</b> på <a href="https://www.nav.no/yrkesskade" target="_blank" rel="noopener">nav.no/yrkesskade</a>. Krav om menerstatning settes fram med skjema NAV 13-17-05. Menerstatningen faller bort hvis pasienten dør før Nav har fastsatt invaliditeten, og etterlatte kan ikke søke om den [1].</li>
 <li><b>Send henvisning</b> til Arbeidsmedisinsk avdeling. Merk den som hastesak ved metastaser, stadium IV, palliativ behandling eller ECOG 2 eller høyere. Ved alvorlig prognose går Nav-krav og henvisning parallelt [2].</li>
-<li><b>Send blankett 154 B</b> til Arbeidstilsynet. Legen har meldeplikt når sykdommen antas å skyldes arbeidet [2]. Meldingen utløser ingen erstatning.</li>
+<li><b>Send blankett 154 B</b> til Arbeidstilsynet. <a href="#b154b">Fyll den ut her</a>. Legen har meldeplikt når sykdommen antas å skyldes arbeidet [2]. Meldingen utløser ingen erstatning.</li>
 <li><b>Skriv i epikrisen</b> diagnose, histologi, påviste metastaser eller palliativ behandling, yrke, eksponering og årstall.</li>
 <li><b>Informer om forsikring.</b> Pasienten må sende eget krav til arbeidsgivers yrkesskadeforsikring. <a href="https://kreftforeningen.no/rad-og-rettigheter/dine-rettigheter-som-pasient/erstatning/" target="_blank" rel="noopener">Kreftforeningen</a> har gratis rettshjelp.</li></ol></div></section>
 
@@ -151,19 +151,51 @@ textarea{width:100%;padding:10px;resize:vertical;font-size:.95rem;margin-bottom:
 <div class="h"><h2 id="t2">Tekst til epikrisen</h2><button type="button" class="p" data-c="epi">Kopier</button></div><textarea id="epi" rows="7" aria-labelledby="t2"></textarea>
 <p class="n">Kontroller teksten før du sender den. Endringer du gjør i teksten, overskrives hvis du endrer skjemaet etterpå.</p></aside></div></section>
 
-<section id="skjema"><h2>5. Skjemaer i Word</h2><div class="card"><ul>
+<section id="b154b"><h2>5. Fyll ut 154 B</h2>
+<p>Her fyller du ut Arbeidstilsynets egen blankett, «Melding om arbeidsrelatert sykdom» (AT-0154B, januar 2024). Meldingen skal gis på denne blanketten [9]. Feltene får forslag fra kartleggingen og henvisningsteksten. Rett dem etter behov.</p>
+<div class="warn"><b>Ikke skriv navn, fødselsnummer eller adresse til pasienten her.</b> Det fyller du inn i PDF-en etterpå, på sykehusets PC. Ingenting du skriver her, sendes eller lagres.</div>
+<form id="m" onsubmit="return false" autocomplete="off" style="margin-top:14px">
+<fieldset><legend>A. Tilsynsmyndighet</legend><label>Meldingen gjelder<select id="m_a"><option value="PktACheck Box1">Arbeid på land (Arbeidstilsynet)</option><option value="PktACheck Box2">Kontinentalsokkelen (Havindustritilsynet)</option><option value="PktACheck Box3">Flygende personell (Luftfartstilsynet)</option></select></label></fieldset>
+<fieldset><legend>C. Yrke og arbeidsgiver ved eksponeringen</legend><div class="g">
+<label class="w">Yrke<input id="Text7" ></label><label class="w">Arbeidsgiver (den siste hvis flere)<input id="Text8" ></label>
+<label>Arbeidsgivers adresse<input id="Text9" ></label><label>Postnummer<input id="Text10" inputmode="numeric" maxlength="4"></label><label>Sted<input id="Text11" ></label>
+<label>Arbeider fortsatt i virksomheten<select id="PktCcheck Box1"><option value="">Velg</option><option value="Ja">Ja</option><option value="Nei">Nei</option></select></label><label>Fortsatt utsatt for påvirkningen<select id="Check Box1"><option value="">Velg</option><option value="Ja">Ja</option><option value="Nei">Nei</option></select></label>
+<label class="w">Kommentar, for eksempel hva som er gjort med eksponeringen<input id="Text13" ></label></div></fieldset>
+<fieldset><legend>D. Diagnose og årsak</legend><div class="g">
+<label class="w">Hoveddiagnose og kode<input id="Text14" ></label><label class="w">Bidiagnose med samme årsak<input id="Text15" ></label>
+<label>Arbeidsmiljøfaktor 1<input id="Text16" ></label><label>Faktor 2<input id="Text17" ></label><label>Faktor 3<input id="Text18" ></label><label>Faktor 4<input id="Text19" ></label>
+<label>Når oppstod sykdommen? (forslag: diagnosedato)<input id="PunktDText31" ></label><label>Hvor lenge varte påvirkningen?<input id="Text31" ></label>
+<label>Årsakssammenheng<select id="m_d"><option value="">Velg</option><option value="Check Box2">Sikker</option><option value="Check Box3">Sannsynlig</option><option value="Check Box4">Mulig</option></select></label>
+<label class="w">Sykdomsforløp og hvordan sykdommen oppstod<textarea id="Text32" rows="5" style="margin:3px 0 0"></textarea></label></div>
+<p class="n">Mistanke er nok. Årsakssammenhengen trenger ikke å være bekreftet.</p></fieldset>
+<fieldset><legend>E. Oppfølging</legend><div class="g">
+<label>Behov for at tilsynet følger opp arbeidsgiver<select id="Check Box5"><option value="">Velg</option><option value="Ja">Ja</option><option value="Usikker">Usikker</option><option value="Nei">Nei</option></select></label>
+<label>Begrunnelse (også ved «Nei» og «Usikker»)<input id="Text21" ></label>
+<label>Ønsker pasienten at tilsynet følger opp<select id="PktEpasient"><option value="">Velg</option><option value="Ja">Ja</option><option value="Nei">Nei</option></select></label><label>Sendes kopi (del 2) til Nav? Krever pasientens tillatelse<select id="Check Box6"><option value="">Velg</option><option value="Ja">Ja</option><option value="Nei">Nei</option></select></label></div>
+<div class="c"><span>Saken er kjent for:</span><label><input type="checkbox" id="Check Box7">Arbeidsgiver</label><label><input type="checkbox" id="Check Box8">Bedriftshelsetjeneste</label><label><input type="checkbox" id="Check Box9">Forsikringsselskap</label></div></fieldset>
+<fieldset><legend>F. Legens stilling</legend><label>Stilling<select id="m_f"><option value="Check Box12">Sykehuslege</option><option value="Check Box10">Bedriftslege</option><option value="Check Box11">Kommunelege</option><option value="Check Box13">Allmennpraktiserende spesialist i allmennmedisin</option><option value="Check Box14">Annen privatpraktiserende spesialist</option><option value="Check Box15">Annen legestilling</option></select></label></fieldset>
+</form>
+<p style="margin:0"><button type="button" class="p" id="m_ok">Last ned utfylt 154 B</button></p><p id="m_st" role="status" style="font-weight:600"></p>
+<div class="card"><b>Etter nedlasting</b><ol><li>Åpne PDF-en på sykehusets PC. Fyll inn del B (pasienten) og resten av del F (navn, HPR-nummer, organisasjonsnummer, dato, telefon og kontonummer). Det du skriver på del 1, kommer på alle fire delene.</li>
+<li>Skriv ut og signer, eller følg avdelingens rutine for signering.</li>
+<li>Send del 1 til tilsynet i post eller via <a href="https://www.arbeidstilsynet.no/kontakt-oss/post/" target="_blank" rel="noopener">eDialog</a> (Arbeidstilsynet). Bruk ikke e-post. Del 2 sendes til Nav hvis pasienten tillater det, del 3 får pasienten, og del 4 beholder du.</li></ol>
+<p class="n">Tom blankett: <a href="154b.pdf" download="154B.pdf">154 B</a>. Sjekk <a href="https://www.arbeidstilsynet.no/kontakt-oss/meldeplikta-til-legane/" target="_blank" rel="noopener">Arbeidstilsynet</a> for nyere utgave. Fullstendig utfylt skjema gir 150 kroner i honorar [9].</p></div></section>
+
+<section id="skjema"><h2>6. Skjemaer i Word</h2><div class="card"><ul>
 <li><a href="kartleggingsskjema.docx" download>Kartleggingsskjema</a>: én side til pasienten og én side til legen.</li>
 <li><a href="henvisningsmal.docx" download>Tekstmal for henvisning og epikrise</a>: samme tekst som verktøyet, med klammer.</li></ul></div></section>
 
-<section id="kilder"><h2>6. Kilder</h2><div class="card"><ol>
+<section id="kilder"><h2>7. Kilder</h2><div class="card"><ol>
 <li><a href="https://www.nav.no/menerstatning" target="_blank" rel="noopener">Nav: Menerstatning</a></li>
 <li><a href="https://www.helsedirektoratet.no/retningslinjer/lungekreft-mesoteliom-og-thymom-handlingsprogram/diagnostikk-og-utredning/vurdering-av-pasienten" target="_blank" rel="noopener">Handlingsprogrammet: Vurdering av pasienten</a></li>
 <li><a href="https://lovdata.no/nav/rundskriv/r13-00#KAPITTEL_2-17" target="_blank" rel="noopener">Navs rundskriv til folketrygdloven § 13-17</a></li>
 <li><a href="https://lovdata.no/nav/rundskriv/r13-00#KAPITTEL_2-4" target="_blank" rel="noopener">Navs rundskriv til folketrygdloven § 13-4</a></li>
 <li><a href="https://www.helsedirektoratet.no/veiledere/henvisningsveileder/innholdet-i-henvisningen" target="_blank" rel="noopener">Helsedirektoratets henvisningsveileder</a></li>
 <li><a href="https://www.sjweh.fi/article/3462" target="_blank" rel="noopener">Wolff m.fl. Helsinkikriteriene 2014. Scand J Work Environ Health 2015;41:5–15</a>, og <a href="https://link.springer.com/content/pdf/10.1186/s40557-015-0080-1.pdf" target="_blank" rel="noopener">gjengivelse i Ann Occup Environ Med 2015</a></li>
-<li><a href="https://cdn2.splf.fr/wp-content/uploads/2019/06/Dossier-sante-travail2.pdf" target="_blank" rel="noopener">SPLF: fransk spørreskjema om yrkeseksponering, 2018</a> (modell for kartleggingen)</li></ol>
-<p class="src">Lest 27. desember 2026. Ny yrkessykdomsliste er utsatt til før sommeren 2027, og siden må gjennomgås da (<a href="https://www.regjeringen.no/no/aktuelt/ny-yrkessjukdomsliste-blir-forsenka/id3195111/" target="_blank" rel="noopener">Regjeringen</a>).</p></div></section>
+<li><a href="https://cdn2.splf.fr/wp-content/uploads/2019/06/Dossier-sante-travail2.pdf" target="_blank" rel="noopener">SPLF: fransk spørreskjema om yrkeseksponering, 2018</a> (modell for kartleggingen)</li>
+<li><a href="https://lovdata.no/lov/2005-06-17-62/§5-3" target="_blank" rel="noopener">Arbeidsmiljøloven § 5-3, leges meldeplikt</a></li>
+<li><a href="https://www.arbeidstilsynet.no/kontakt-oss/meldeplikta-til-legane/" target="_blank" rel="noopener">Arbeidstilsynet: Meldeplikta til legane</a>, med gjeldende blankett</li></ol>
+<p class="src">Lest 27. desember 2026, kilde 8 og 9 lest 29. desember 2026. Ny yrkessykdomsliste er utsatt til før sommeren 2027, og siden må gjennomgås da (<a href="https://www.regjeringen.no/no/aktuelt/ny-yrkessjukdomsliste-blir-forsenka/id3195111/" target="_blank" rel="noopener">Regjeringen</a>).</p></div></section>
 </main>
 <script>
 const $=i=>document.getElementById(i),v=i=>$(i).value.trim(),NOW=new Date().getFullYear();
@@ -190,7 +222,7 @@ $('jobs').append(d);return d}
 function synk(R){for(const r of R){let d=document.querySelector(`.job[data-rad="${r.i}"]`);if(r.svar=='j'){d=d||kort(r.i,{exp:RAD[r.i][2]});d.hidden=false;d.querySelector('.jh').textContent=navn(r.i)}else if(d)d.hidden=true}
 $('ingen').hidden=!!document.querySelector('.job:not([hidden])')}
 const jobber=R=>[...document.querySelectorAll('.job:not([hidden])')].map(d=>{const o={};d.querySelectorAll('[data-k]').forEach(e=>o[e.dataset.k]=e.value.trim());o.exp=[...d.querySelectorAll('input:checked')].map(e=>e.value);
-if(d.dataset.rad!==undefined){const r=R[+d.dataset.rad];o.rad=navn(r.i);o.tid=[r.fra&&`fra ${r.fra}`,r.ar!==null&&`${r.ar} år til sammen`].filter(Boolean).join(', ');o.tidok=r.fra&&r.ar!==null}else{o.tid=o.fra||o.til?`${o.fra||'?'}–${o.til||'?'}`:'';o.tidok=o.fra&&o.til}return o}).filter(o=>o.rad||o.yrke||o.sted||o.opp||o.exp.length);
+if(d.dataset.rad!==undefined){const r=R[+d.dataset.rad];o.rad=navn(r.i);o.tid=[r.fra&&`fra ${r.fra}`,r.ar!==null&&`${r.ar} år til sammen`].filter(Boolean).join(', ');o.tidok=r.fra&&r.ar!==null;o.start=r.fra;o.antall=r.ar}else{o.tid=o.fra||o.til?`${o.fra||'?'}–${o.til||'?'}`:'';o.tidok=o.fra&&o.til;o.start=+o.fra||0;o.antall=o.tidok&&+o.til>=+o.fra?o.til-o.fra:null}return o}).filter(o=>o.rad||o.yrke||o.sted||o.opp||o.exp.length);
 
 const PER=[['rd','ra'],['rd2','ra2']],per=()=>PER.filter(([d,a])=>v(d)!==''&&v(a)!=='');
 const halv=()=>PER.some(([d,a])=>(v(d)==='')!=(v(a)===''));
@@ -236,13 +268,61 @@ f.length?`Funn som tyder på eksponering: ${og(f)}.`:$('ctno').checked?'CT: Ikke
 const arb=J.map(j=>(j.yrke||j.rad||'arbeid')+([j.tid,j.exp.length&&og(j.exp)].filter(Boolean).length?` (${[j.tid,j.exp.length&&og(j.exp)].filter(Boolean).join('; ')})`:''));
 $('epi').value=[dx,mt,bt,f.length&&`Funn: ${og(f)}.`,arb.length&&`Mulig yrkeseksponering: ${arb.join('; ')}.`,at,ro,'Sykdommen mistenkes å være arbeidsrelatert. Pasienten henvises til Arbeidsmedisinsk avdeling'+(v('nav')=='sendt'?' og har sendt krav til Nav.':'.')].filter(Boolean).join(' ')}
 
-function oppdater(){const R=rader();synk(R);niva(R);tekst(R)}
-document.querySelector('main').addEventListener('input',e=>{const t=e.target;if(t.id=='ref'||t.id=='epi')return;
+// 154 B: forslag i feltene. Felt som er endret for hånd, røres ikke.
+const rort=new Set(),STD={m_a:'PktACheck Box1',m_f:'Check Box12'};
+function forslag(R){const J=jobber(R),h=v('hist'),as=v('as'),f=funn(),r=v('rok'),py=pakkear(),met=v('met');
+const j=J.reduce((a,b)=>!a||(b.start||0)>=(a.start||0)?b:a,null),ex=[...new Set(J.flatMap(x=>x.exp))];if((as=='j'||as=='f')&&!ex.includes('asbest'))ex.unshift('asbest');
+const ar=J.map(x=>x.antall).filter(x=>x!==null&&x!==undefined);
+const o={...STD,Text7:j?cap(j.yrke||j.rad||''):'',Text8:j?cap(j.sted):'',Text14:h?`${cap(h)}${h.includes('lungekreft')?'':' i lunge'}, C34.9`:'',Text15:cap(og(f)),PunktDText31:dt(v('dato')),Text31:ar.length?ar.join(' + ')+' år':''};
+['Text16','Text17','Text18','Text19'].forEach((k,i)=>o[k]=cap(ex[i]||''));
+o.Text32=[h&&`${cap(h)}${v('st')?`, stadium ${v('st')}`:''}${v('dato')?`, diagnose ${dt(v('dato'))}`:''}.`,met=='ja'&&`Det er påvist metastaser${v('metsted')?' til '+v('metsted'):''}.`,f.length&&`Funn: ${og(f)}.`,
+...J.map(x=>`${cap(x.yrke||x.rad||'Arbeid')}${[x.sted,x.tid].filter(Boolean).length?` (${[x.sted,x.tid].filter(Boolean).join('; ')})`:''}: ${[x.opp,x.exp.length&&`mistenkt eksponering for ${og(x.exp)}${x.ofte?' '+x.ofte:''}`].filter(Boolean).join('. ')||'mulig eksponering'}.`.replace(/\. m/g,'. M')),
+as=='j'?'Jevnlig asbest i arbeid.':as=='f'?'Asbest i arbeid noen få ganger.':'',r=='aldri'?'Har aldri røykt.':py!==null&&r?`Røyking: ${tall(py)} pakkeår.`:''].filter(Boolean).join(' ');
+for(const k in o)if(!rort.has(k))$(k).value=o[k]}
+$('m').addEventListener('input',e=>rort.add(e.target.id));
+
+// Skriver svarene inn i originalblanketten som et tillegg bakerst i filen (vanlig skjemautfylling). Originalens innhold og beskyttelse endres ikke.
+const SPES={'–':133,'—':132,'“':141,'”':142,'‘':143,'’':144,'•':128,'…':131,'€':160},SPESW={133:500,132:1000,141:444,142:444,143:333,144:333,128:350,131:1000,160:500};
+const kode=t=>[...t.replace(/[\u00a0\t]/g,' ')].flatMap(c=>{if(SPES[c])return[SPES[c]];const n=c.charCodeAt(0);if(c=='\n'||n>31&&n<127||n>160&&n<256&&n!=173)return[n];const d=c.normalize('NFKD').replace(/[^ -~]/g,'');return d?[...d].map(x=>x.charCodeAt(0)):[63]});
+function plass(t,w,h,multi,W){const br=a=>a.reduce((s,c)=>s+(SPESW[c]||W[c-32]||500),0);
+for(const sz of[10,9,8,7]){const max=(w-5)*1000/sz,L=[];let ok=true;
+for(const p of multi?t.split('\n'):[t.replace(/\n/g,' ')]){let l=[];for(const o of multi?p.split(/ +/):[p]){const k=kode(o);if(br(k)>max)ok=false;const n=l.length?[...l,32,...k]:k;if(br(n)>max){L.push(l);l=k}else l=n}L.push(l)}
+if(ok&&L.length*sz*1.12<=h-(L.length>1?2:0))return{sz,L}}return null}
+async function fyll154(pdf,T,verdi){const te=s=>Uint8Array.from(s,c=>c.charCodeAt(0)),hex=a=>[...a].map(x=>x.toString(16).padStart(2,'0')).join('');
+const key=await crypto.subtle.importKey('raw',Uint8Array.from(T.key.match(/../g),x=>parseInt(x,16)),'AES-CBC',false,['encrypt']);
+const enc=async b=>{const iv=crypto.getRandomValues(new Uint8Array(16)),e=new Uint8Array(await crypto.subtle.encrypt({name:'AES-CBC',iv},key,b)),u=new Uint8Array(16+e.length);u.set(iv);u.set(e,16);return u};
+const ut=[pdf],pos=[];let n=pdf.length,ny=T.size;const add=b=>{if(typeof b=='string')b=te(b);ut.push(b);n+=b.length},obj=(i,s)=>{pos.push([i,n]);add(`${i} 0 obj\n${s}\nendobj\n`)};add('\n');
+for(const[navn,x]of Object.entries(verdi)){const F=T.F[navn];
+if(!F.da){const valgt=x===true?F.k:F.k.filter(k=>k.s=='/'+x);if(!valgt.length)throw Error(navn);
+obj(F.n,F.d+`/V ${valgt[0].s}>>`);for(const k of F.k)obj(k.n,k.d+`/AS ${valgt.includes(k)?k.s:'/Off'}>>`);continue}
+const{w,h}=F.k[0],p=plass(x,w,h,F.m,T.w),u=[254,255];for(let i=0;i<x.length;i++){const c=x.charCodeAt(i);u.push(c>>8,c&255)}
+const da=`/TiRo ${p.sz} Tf 0 g`,y0=F.m?h-1-p.sz*.92:(h-p.sz)/2+p.sz*.23;
+const ap=await enc(te(`/Tx BMC q 1 0 ${w-2} ${h} re W n BT ${da} ${(p.sz*1.12).toFixed(2)} TL 2 ${y0.toFixed(2)} Td ${p.L.map((l,i)=>(i?'T* ':'')+`<${hex(l)}> Tj`).join(' ')} ET Q EMC`));
+const a=ny++;pos.push([a,n]);add(`${a} 0 obj\n<</Type/XObject/Subtype/Form/BBox[0 0 ${w} ${h}]/Resources<</Font<</TiRo ${T.font}>>>>/Length ${ap.length}>>stream\n`);add(ap);add('\nendstream\nendobj\n');
+obj(F.n,F.d+`/V<${hex(await enc(new Uint8Array(u)))}>/DA<${hex(await enc(te(da)))}>>>`);for(const k of F.k)obj(k.n,k.d+`/AP<</N ${a} 0 R>>>>`)}
+const xr=ny++,start=n;pos.push([xr,n]);pos.sort((a,b)=>a[0]-b[0]);const d=new Uint8Array(pos.length*7);
+pos.forEach(([,o],i)=>d.set([1,o>>>24,o>>>16&255,o>>>8&255,o&255,0,0],i*7));
+add(`${xr} 0 obj\n<</Type/XRef/Size ${ny}/Prev ${T.prev}/Root ${T.root}/Info ${T.info}/Encrypt ${T.enc}/ID${T.id}/W[1 4 2]/Index[${pos.map(p=>p[0]+' 1').join(' ')}]/Length ${d.length}>>stream\n`);add(d);add(`\nendstream\nendobj\nstartxref\n${start}\n%%EOF\n`);
+return new Blob(ut,{type:'application/pdf'})}
+function verdier154(){const o={};$('m').querySelectorAll('input,select,textarea').forEach(e=>{const x=e.type=='checkbox'?e.checked:e.value.trim();if(!x)return;if(e.id.startsWith('m_'))o[x]=true;else o[e.id]=x});return o}
+$('m_ok').onclick=async()=>{const st=$('m_st'),b=$('m_ok');b.disabled=true;st.style.color='';st.textContent='Lager PDF …';
+try{const hent=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error(u+' '+r.status);return r};
+const[T,pdf]=await Promise.all([hent('154b.json').then(r=>r.json()),hent('154b.pdf').then(r=>r.arrayBuffer()).then(a=>new Uint8Array(a))]);
+if(pdf.length!=T.len)throw Error('Blankett og feltkart er ikke samme utgave');
+const V=verdier154(),lang=Object.keys(V).filter(k=>T.F[k].da&&!plass(V[k],T.F[k].k[0].w,T.F[k].k[0].h,T.F[k].m,T.w));
+if(lang.length){st.style.color='var(--red)';st.textContent='For lang tekst til blanketten: '+lang.map(k=>'«'+$(k).closest('label').firstChild.textContent.trim()+'»').join(', ')+'. Kort ned, eller legg resten i eget vedlegg.';$(lang[0]).focus();return}
+const a=document.createElement('a');a.href=URL.createObjectURL(await fyll154(pdf,T,V));a.download='154B-uten-pasientnavn.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+const mg=[...$('m').querySelectorAll('input:not([type=checkbox]),select,textarea')].filter(e=>!e.value.trim()&&!['Text13','Text15','Text17','Text18','Text19'].includes(e.id)).map(e=>e.closest('label').firstChild.textContent.trim());
+st.textContent='Lastet ned. Fyll inn pasient, lege og underskrift i PDF-en.'+(mg.length?' Ikke fylt ut her: '+mg.join('; ')+'.':'')}
+catch(e){console.error(e);st.style.color='var(--red)';st.textContent='Klarte ikke å lage PDF-en. Last ned den tomme blanketten under og fyll den ut direkte.'}finally{b.disabled=false}};
+
+function oppdater(){const R=rader();synk(R);niva(R);tekst(R);forslag(R)}
+document.querySelector('main').addEventListener('input',e=>{const t=e.target;if(t.id=='ref'||t.id=='epi'||t.closest('#m'))return;
 if(/^[ys]\d+$/.test(t.id)&&t.value)sett(t.id.slice(1),'j');if(t.id=='annet'&&t.value)sett(AN,'j');if(t.id=='rok'&&t.value=='aldri')['rd','ra','rd2','ra2','re'].forEach(i=>$(i).value='');if(/^r[da]2?$|^re$/.test(t.id)&&t.value&&v('rok')=='aldri')$('rok').value='';
 if(t.id=='ctno'&&t.checked)$('ct').querySelectorAll('input:not(#ctno)').forEach(x=>x.checked=false);else if(t.closest('#ct')&&t.checked)$('ctno').checked=false;oppdater()});
 $('nei').onclick=()=>{RAD.forEach((_,i)=>{if(!sv(i))sett(i,'n')});oppdater()};
 $('add').onclick=()=>{const d=kort(null);oppdater();d.querySelector('input').focus()};
-function tom(){document.querySelectorAll('main input,main select').forEach(e=>{if(/checkbox|radio/.test(e.type))e.checked=false;else e.value=''});$('jobs').replaceChildren()}
+function tom(){rort.clear();$('m_st').textContent='';document.querySelectorAll('main input,main select,#Text32').forEach(e=>{if(/checkbox|radio/.test(e.type))e.checked=false;else e.value=''});$('jobs').replaceChildren()}
 $('clr').onclick=()=>{tom();oppdater()};
 $('ex').onclick=()=>{tom();const o={y2:13,s2:1972,y3:23,s3:1985,as:'j',as0:1972,fri:'n',rok:'tidligere',ra:35,rd:15,re:2005,hist:'adenokarsinom',dato:'2026-12-10',lege:'oktober 2026',st:'IV',met:'ja',metsted:'skjelett og lever',beh:'palliativ',ecog:'1',nav:'sendt',b154:'sendt',fors:'ikke',form:'telefon eller video'};for(const k in o)$(k).value=o[k];
 RAD.forEach((_,i)=>sett(i,i==2||i==3?'j':'n'));$('ct').querySelector('[value=pleuraplakk]').checked=true;$('sam').checked=$('par').checked=$('vl').checked=true;
