@@ -110,11 +110,20 @@ textarea{width:100%;padding:10px;resize:vertical;font-size:.95rem;margin-bottom:
 <p><b>Mesoteliom</b> følger ikke denne kartleggingen. Se <a href="../mesoteliom/#yrke">Mesoteliom, yrkessykdom</a>.</p></section>
 
 <section id="samme-time"><h2>2. Ved henvisning: gjør dette i samme time</h2><div class="card"><ol>
-<li><b>Pasienten melder til Nav selv</b> på <a href="https://www.nav.no/yrkesskade" target="_blank" rel="noopener">nav.no/yrkesskade</a>. Krav om menerstatning settes fram med skjema NAV 13-17-05. Menerstatningen faller bort hvis pasienten dør før Nav har fastsatt invaliditeten, og etterlatte kan ikke søke om den [1].</li>
+<li><b>Pasienten melder yrkessykdommen til Nav</b> på <a href="https://www.nav.no/meldyrkesskade" target="_blank" rel="noopener">nav.no/meldyrkesskade</a>, digitalt med innlogging eller på papir (NAV 13-07.05). Fristen er ett år fra pasienten ble klar over årsaken [11]. <a href="#navmelding">Mer om meldingen</a>.</li>
+<li><b>Pasienten søker om menerstatning</b> på <a href="https://www.nav.no/menerstatning" target="_blank" rel="noopener">nav.no/menerstatning</a> (NAV 13-17.05). Dette er et eget krav og kan sendes samtidig med meldingen. Menerstatningen faller bort hvis pasienten dør før Nav har fastsatt invaliditeten, og etterlatte kan ikke søke om den [1].</li>
 <li><b>Send henvisning</b> til Arbeidsmedisinsk avdeling. Merk den som hastesak ved metastaser, stadium IV, palliativ behandling eller ECOG 2 eller høyere. Ved alvorlig prognose går Nav-krav og henvisning parallelt [2].</li>
 <li><b>Send blankett 154 B</b> til Arbeidstilsynet. <a href="#b154b">Fyll den ut her</a>. Legen har meldeplikt når sykdommen antas å skyldes arbeidet [2]. Meldingen utløser ingen erstatning.</li>
 <li><b>Skriv i epikrisen</b> diagnose, histologi, påviste metastaser eller palliativ behandling, yrke, eksponering og årstall.</li>
-<li><b>Informer om forsikring.</b> Pasienten må sende eget krav til arbeidsgivers yrkesskadeforsikring. <a href="https://kreftforeningen.no/rad-og-rettigheter/dine-rettigheter-som-pasient/erstatning/" target="_blank" rel="noopener">Kreftforeningen</a> har gratis rettshjelp.</li></ol></div></section>
+<li><b>Informer om forsikring.</b> Pasienten må sende eget krav til arbeidsgivers yrkesskadeforsikring. <a href="https://kreftforeningen.no/rad-og-rettigheter/dine-rettigheter-som-pasient/erstatning/" target="_blank" rel="noopener">Kreftforeningen</a> har gratis rettshjelp.</li></ol></div>
+<details class="card" id="navmelding"><summary>Melding til Nav: hva pasienten trenger å vite</summary>
+<p><b>Melding og krav er to forskjellige ting.</b> Meldingen gjør at Nav vurderer om sykdommen kan godkjennes som yrkessykdom. Pengene må pasienten søke om for seg.</p>
+<ul><li><b>Hvem melder?</b> Arbeidsgiveren har plikt til å melde. Pasienten kan melde selv når arbeidsgiveren ikke gjør det, eller når bedriften er nedlagt eller konkurs. Etterlatte kan også melde [10].</li>
+<li><b>Nav kontakter arbeidsgiveren</b> og ber om en rapport, hvis bedriften fortsatt finnes. Si dette til pasienten på forhånd.</li>
+<li><b>Ha dette klart:</b> diagnose og dato den ble påvist, hva pasienten ble utsatt for, fra og til når, hva arbeidet gikk ut på, og navn på arbeidsgiver. Alle perioder skal med.</li>
+<li><b>Nav oppgir 12 måneder</b> som forventet saksbehandlingstid for melding om yrkessykdom [10].</li>
+<li><b>Skip og fiske, og arbeid på sokkelen,</b> meldes på egne papirskjemaer: NAV 13-07.08 for skip og fiske, NAV 13-06.05 for sokkelen.</li>
+<li><b>154 B erstatter ikke meldingen.</b> En kopi av 154 B til Nav er heller ikke nok til å få penger.</li></ul></details></section>
 
 <section id="hastesaker"><h2>3. Hastesaker</h2><div class="card"><ul>
 <li><b>Påviste metastaser:</b> Når metastasene fremgår av epikrisen, trengs ikke egen spesialistuttalelse om invaliditet. Praksis er 85–100 % (gruppe 8) [3].</li>
@@ -139,7 +148,8 @@ textarea{width:100%;padding:10px;resize:vertical;font-size:.95rem;margin-bottom:
 <p class="n">Ta med de jobbene som betyr mest. Du kan legge til flere arbeidsgivere her.</p>
 <div class="c"><label><input type="checkbox" id="kol">Kolleger med lungekreft eller asbestsykdom</label></div></fieldset>
 <fieldset><legend>3. Rettigheter og praktisk</legend><div class="g">
-<label>Krav til Nav<select id="nav"><option value="">Velg</option><option value="sendt">Sendt av pasienten</option><option value="ikke">Ikke sendt</option></select></label>
+<label>Melding om yrkessykdom til Nav<select id="nav"><option value="">Velg</option><option value="sendt">Sendt</option><option value="ikke">Ikke sendt</option></select></label>
+<label>Krav om menerstatning til Nav<select id="men"><option value="">Velg</option><option value="sendt">Sendt av pasienten</option><option value="ikke">Ikke sendt</option></select></label>
 <label>154 B til Arbeidstilsynet<select id="b154"><option value="">Velg</option><option value="sendt">Sendt</option><option value="ikke">Ikke sendt</option></select></label>
 <label>Krav til forsikringsselskap<select id="fors"><option value="">Velg</option><option value="sendt">Sendt</option><option value="ikke">Ikke sendt</option></select></label>
 <label>Kan vurderes ved<select id="form"><option value="">Velg</option><option value="oppmøte">Oppmøte</option><option value="telefon eller video">Telefon eller video</option><option value="skjema og journal, uten konsultasjon">Skjema og journal</option></select></label></div>
@@ -194,8 +204,10 @@ textarea{width:100%;padding:10px;resize:vertical;font-size:.95rem;margin-bottom:
 <li><a href="https://www.sjweh.fi/article/3462" target="_blank" rel="noopener">Wolff m.fl. Helsinkikriteriene 2014. Scand J Work Environ Health 2015;41:5–15</a>, og <a href="https://link.springer.com/content/pdf/10.1186/s40557-015-0080-1.pdf" target="_blank" rel="noopener">gjengivelse i Ann Occup Environ Med 2015</a></li>
 <li><a href="https://cdn2.splf.fr/wp-content/uploads/2019/06/Dossier-sante-travail2.pdf" target="_blank" rel="noopener">SPLF: fransk spørreskjema om yrkeseksponering, 2018</a> (modell for kartleggingen)</li>
 <li><a href="https://lovdata.no/lov/2005-06-17-62/§5-3" target="_blank" rel="noopener">Arbeidsmiljøloven § 5-3, leges meldeplikt</a></li>
-<li><a href="https://www.arbeidstilsynet.no/kontakt-oss/meldeplikta-til-legane/" target="_blank" rel="noopener">Arbeidstilsynet: Meldeplikta til legane</a>, med gjeldende blankett</li></ol>
-<p class="src">Lest 27. desember 2026, kilde 8 og 9 lest 29. desember 2026. Ny yrkessykdomsliste er utsatt til før sommeren 2027, og siden må gjennomgås da (<a href="https://www.regjeringen.no/no/aktuelt/ny-yrkessjukdomsliste-blir-forsenka/id3195111/" target="_blank" rel="noopener">Regjeringen</a>).</p></div></section>
+<li><a href="https://www.arbeidstilsynet.no/kontakt-oss/meldeplikta-til-legane/" target="_blank" rel="noopener">Arbeidstilsynet: Meldeplikta til legane</a>, med gjeldende blankett</li>
+<li><a href="https://www.nav.no/meldyrkesskade" target="_blank" rel="noopener">Nav: Skademelding ved yrkesskade eller yrkessykdom</a></li>
+<li><a href="https://www.nav.no/yrkesskade" target="_blank" rel="noopener">Nav: Yrkesskade og yrkessykdom, dekning og meldefrist</a></li></ol>
+<p class="src">Lest 27. desember 2026, kilde 8–11 lest 29. desember 2026. Ny yrkessykdomsliste er utsatt til før sommeren 2027, og siden må gjennomgås da (<a href="https://www.regjeringen.no/no/aktuelt/ny-yrkessjukdomsliste-blir-forsenka/id3195111/" target="_blank" rel="noopener">Regjeringen</a>).</p></div></section>
 </main>
 <script>
 const $=i=>document.getElementById(i),v=i=>$(i).value.trim(),NOW=new Date().getFullYear();
@@ -246,10 +258,10 @@ const ro=!r?'':r=='aldri'?'Har aldri røykt.':(r=='na'?'Røyker.':`Har sluttet �
 const at=as=='j'||as=='f'?`Asbest i arbeid: ${as=='j'?'jevnlig':'noen få ganger'}${v('as0')?`, første gang ${v('as0')}`:''}.`:as=='n'?'Asbest i arbeid: nei.':as=='v'?'Asbest i arbeid: usikkert.':'';
 need(v('hist'),'Histologi');need(v('dato'),'Diagnosedato');need(st,'Stadium');need(met,'Om det er metastaser');need(beh,'Om behandlingen er kurativ eller palliativ');need(ec!=='','ECOG');need(f.length||$('ctno').checked,'Funn på CT (kartleggingen)');need(J.length,'Minst ett arbeid (kartleggingen)');need(as,'Asbest i arbeid (kartleggingen)');
 J.forEach((j,i)=>{const n=`«${j.yrke||j.rad||`jobb ${i+1}`}»`;need(j.tidok,`Årstall og varighet for ${n}`);need(j.opp,`Arbeidsoppgaver for ${n}`);need(j.exp.length,`Mistenkt eksponering for ${n}`)});
-need(r,'Røyking (kartleggingen)');if(r)need(py!==null,'Antall år og sigaretter per dag');need(v('nav'),'Om krav er sendt til Nav');need($('vl').checked,'Vedlegg: epikrise, CT-svar og patologisvar');need($('sam').checked,'Bekreft at pasienten er informert og ønsker henvisning');
+need(r,'Røyking (kartleggingen)');if(r)need(py!==null,'Antall år og sigaretter per dag');need(v('nav'),'Om yrkessykdommen er meldt til Nav');need(v('men'),'Om krav om menerstatning er sendt');need($('vl').checked,'Vedlegg: epikrise, CT-svar og patologisvar');need($('sam').checked,'Bekreft at pasienten er informert og ønsker henvisning');
 if(v('re')&&+v('re')>NOW)m.unshift('Årstallet for røykeslutt stemmer ikke');if(met=='nei'&&st=='IV')m.unshift('Stadium IV, men «ingen metastaser». Kontroller.');if(met=='ja'&&st&&st!='IV')m.unshift(`Metastaser, men stadium ${st}. Kontroller.`);
 J.forEach(j=>{if(j.fra&&j.til&&+j.til<+j.fra)m.unshift(`Årstallene for ${j.yrke||'en jobb'} stemmer ikke`)});R.forEach(x=>{if(x.svar=='j'&&x.fra&&(x.fra>NOW||x.fra+(x.ar||0)>NOW+1))m.unshift(`Startår og antall år stemmer ikke for «${navn(x.i)}»`)});
-$('pri').className=haste?'haste':'';$('pri').textContent=haste?`Hastesak: ${hg}. `+(v('nav')=='sendt'?'Kravet til Nav er sendt.':'Hjelp pasienten å sende krav til Nav nå, ikke vent på vurderingen.'):'Vanlig henvisning ut fra det som er fylt ut så langt.';
+$('pri').className=haste?'haste':'';$('pri').textContent=haste?`Hastesak: ${hg}. `+(v('nav')=='sendt'&&v('men')=='sendt'?'Melding og krav om menerstatning er sendt til Nav.':`Hjelp pasienten å sende ${og([v('nav')!='sendt'&&'melding',v('men')!='sendt'&&'krav om menerstatning'].filter(Boolean))} til Nav nå, ikke vent på vurderingen.`):'Vanlig henvisning ut fra det som er fylt ut så langt.';
 $('mis').replaceChildren(...m.map(t=>{const l=document.createElement('li');l.textContent=t;return l}));$('mw').hidden=!m.length;
 const dx=[v('hist')?cap(v('hist')):'Lungekreft',st&&`stadium ${st}`,v('dato')&&`diagnose ${dt(v('dato'))}`].filter(Boolean).join(', ')+'.';
 const mt=met=='ja'?`Det er påvist metastaser${v('metsted')?' til '+v('metsted'):''}.`:met=='nei'?'Det er ikke påvist metastaser.':'';
@@ -258,7 +270,7 @@ const jt=J.map(j=>'– '+[(j.rad||j.yrke||'Yrke ikke oppgitt')+(j.tid?` (${j.tid
 const vet=R.filter(x=>x.svar=='v').map(x=>navn(x.i)),fri=v('fri');
 const inv=met=='ja'?'Invaliditet: Metastasene fremgår av epikrisen. Etter Navs rundskriv til § 13-17 trengs det da ikke egen spesialistuttalelse om varig medisinsk invaliditet. Vi ber derfor bare om vurdering av årsakssammenheng.':beh=='palliativ'?'Invaliditet: Behandlingen er palliativ. Etter Navs rundskriv til § 13-17 gir det gruppe 8 (85–100 %) hvis lungekreften godkjennes. Vi ber om at årsakssammenhengen prioriteres.':beh=='kurativ'?'Invaliditet: Kan vurderes når behandlingen er avsluttet og tilstanden er stabil. Vurderingen av årsakssammenheng trenger ikke vente på dette.':'';
 const s=x=>x=='sendt'?'sendt':'ikke sendt';
-const rt=[v('nav')&&`Krav til Nav: ${s(v('nav'))}.`,v('b154')&&`154 B til Arbeidstilsynet: ${s(v('b154'))}.`,v('fors')&&`Krav til forsikringsselskap: ${s(v('fors'))}.`].filter(Boolean).join(' ');
+const rt=[v('nav')&&`Melding om yrkessykdom til Nav: ${s(v('nav'))}.`,v('men')&&`Krav om menerstatning til Nav: ${s(v('men'))}.`,v('b154')&&`154 B til Arbeidstilsynet: ${s(v('b154'))}.`,v('fors')&&`Krav til forsikringsselskap: ${s(v('fors'))}.`].filter(Boolean).join(' ');
 const pr=[$('sam').checked&&'Pasienten er informert og ønsker henvisning.',v('form')&&`Kan vurderes ved ${v('form')}.`,$('par').checked&&'Pårørende kan gi opplysninger.',$('tolk').checked&&'Trenger tolk.',$('vl').checked&&'Vedlegg: epikrise, CT-svar og patologisvar.'].filter(Boolean).join(' ');
 $('ref').value=[(haste?`HASTESAK: ${hg}.\n`:'')+'Ber om vurdering av om lungekreften skyldes eksponering i arbeid (folketrygdloven § 13-4), med erklæring til bruk overfor Nav og forsikringsselskap.',
 'Sykdom: '+[dx,mt,bt,ec!==''&&`ECOG ${ec}.`,v('lege')&&`Første legekontakt: ${v('lege')}.`].filter(Boolean).join(' '),
@@ -266,7 +278,7 @@ f.length?`Funn som tyder på eksponering: ${og(f)}.`:$('ctno').checked?'CT: Ikke
 [jt&&'Arbeid:\n'+jt,vet.length&&'Pasienten er usikker på: '+vet.join('; ')+'.',at].filter(Boolean).join('\n'),ro&&'Røyking: '+ro,
 [fri=='j'&&'Har også hatt kontakt med asbest hjemme eller i fritiden.',fri=='v'&&'Usikkert om asbest hjemme eller i fritiden.',$('kol').checked&&'Kjenner til kolleger med lungekreft eller asbestsykdom.'].filter(Boolean).join(' '),inv,rt,pr].filter(Boolean).join('\n\n');
 const arb=J.map(j=>(j.yrke||j.rad||'arbeid')+([j.tid,j.exp.length&&og(j.exp)].filter(Boolean).length?` (${[j.tid,j.exp.length&&og(j.exp)].filter(Boolean).join('; ')})`:''));
-$('epi').value=[dx,mt,bt,f.length&&`Funn: ${og(f)}.`,arb.length&&`Mulig yrkeseksponering: ${arb.join('; ')}.`,at,ro,'Sykdommen mistenkes å være arbeidsrelatert. Pasienten henvises til Arbeidsmedisinsk avdeling'+(v('nav')=='sendt'?' og har sendt krav til Nav.':'.')].filter(Boolean).join(' ')}
+$('epi').value=[dx,mt,bt,f.length&&`Funn: ${og(f)}.`,arb.length&&`Mulig yrkeseksponering: ${arb.join('; ')}.`,at,ro,'Sykdommen mistenkes å være arbeidsrelatert. Pasienten henvises til Arbeidsmedisinsk avdeling'+(v('nav')=='sendt'?'. Yrkessykdommen er meldt til Nav.':'.')].filter(Boolean).join(' ')}
 
 // 154 B: forslag i feltene. Felt som er endret for hånd, røres ikke.
 const rort=new Set(),STD={m_a:'PktACheck Box1',m_f:'Check Box12'};
@@ -324,10 +336,11 @@ $('nei').onclick=()=>{RAD.forEach((_,i)=>{if(!sv(i))sett(i,'n')});oppdater()};
 $('add').onclick=()=>{const d=kort(null);oppdater();d.querySelector('input').focus()};
 function tom(){rort.clear();$('m_st').textContent='';document.querySelectorAll('main input,main select,#Text32').forEach(e=>{if(/checkbox|radio/.test(e.type))e.checked=false;else e.value=''});$('jobs').replaceChildren()}
 $('clr').onclick=()=>{tom();oppdater()};
-$('ex').onclick=()=>{tom();const o={y2:13,s2:1972,y3:23,s3:1985,as:'j',as0:1972,fri:'n',rok:'tidligere',ra:35,rd:15,re:2005,hist:'adenokarsinom',dato:'2026-12-10',lege:'oktober 2026',st:'IV',met:'ja',metsted:'skjelett og lever',beh:'palliativ',ecog:'1',nav:'sendt',b154:'sendt',fors:'ikke',form:'telefon eller video'};for(const k in o)$(k).value=o[k];
+$('ex').onclick=()=>{tom();const o={y2:13,s2:1972,y3:23,s3:1985,as:'j',as0:1972,fri:'n',rok:'tidligere',ra:35,rd:15,re:2005,hist:'adenokarsinom',dato:'2026-12-10',lege:'oktober 2026',st:'IV',met:'ja',metsted:'skjelett og lever',beh:'palliativ',ecog:'1',nav:'sendt',men:'sendt',b154:'sendt',fors:'ikke',form:'telefon eller video'};for(const k in o)$(k).value=o[k];
 RAD.forEach((_,i)=>sett(i,i==2||i==3?'j':'n'));$('ct').querySelector('[value=pleuraplakk]').checked=true;$('sam').checked=$('par').checked=$('vl').checked=true;
 kort(2,{yrke:'rørlegger',sted:'skipsverft i Trondheim',opp:'rev og la rørisolasjon i maskinrom',ofte:'daglig',vern:'aldri',ans:'ansatt',exp:['asbest','sveiserøyk']});kort(3,{yrke:'rørlegger',sted:'eget firma',opp:'rehabilitering av eldre bygg',ofte:'ukentlig',vern:'av og til',ans:'Selvstendig næringsdrivende, frivillig yrkesskadetrygd ikke avklart.',exp:['asbest']});oppdater()};
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{const t=$(b.dataset.c);try{await navigator.clipboard.writeText(t.value)}catch{t.select();document.execCommand('copy')}b.textContent='Kopiert';setTimeout(()=>b.textContent='Kopier',1500)});
+document.querySelectorAll('a[href="#navmelding"]').forEach(l=>l.addEventListener('click',()=>$('navmelding').open=true));if(location.hash=='#navmelding')$('navmelding').open=true;
 oppdater();
 </script>
 </body>
