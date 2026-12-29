@@ -83,11 +83,11 @@ textarea{width:100%;padding:10px;resize:vertical;font-size:.95rem;margin-bottom:
 <section id="kartlegging"><h2>1. Kartlegging</h2>
 <p>Dette er punkt 1–3 fra pasientskjemaet. Spør alle pasienter med lungekreft. Omtrentlige årstall er godt nok. <b>Ett «Ja» eller «Vet ikke» om arbeid er nok til å henvise.</b> Svarene fyller ut <a href="#henvisning">henvisningsteksten</a>. <b>Ikke skriv navn eller fødselsnummer.</b> Ingenting lagres eller sendes, og alt forsvinner når siden lukkes.</p>
 <fieldset><legend>Arbeid</legend>
-<p class="n" style="margin:0 0 6px">Ta med sommerjobber, militærtjeneste og eget firma. Ta også med renhold, kontor eller kantine inne i slike lokaler.</p>
+<p class="n" style="margin:0 0 6px">Ta med sommerjobber, vikarbyrå, militærtjeneste og eget firma. Ta også med renhold, kontor eller kantine inne i slike lokaler.</p>
 <div id="rader"></div>
 <p style="margin:12px 0 0"><button type="button" id="nei">Nei på resten</button></p></fieldset>
 <div class="tre"><fieldset><legend>Asbest</legend><div class="g">
-<label>Håndtert asbest i arbeid, eller arbeidet rett ved<select id="as"><option value="">Velg</option><option value="j">Ja, jevnlig</option><option value="f">Ja, noen få ganger</option><option value="n">Nei</option><option value="v">Vet ikke</option></select></label>
+<label>Håndtert asbest i arbeid (også pakninger og varmevern), eller arbeidet rett ved<select id="as"><option value="">Velg</option><option value="j">Ja, jevnlig</option><option value="f">Ja, noen få ganger</option><option value="n">Nei</option><option value="v">Vet ikke</option></select></label>
 <label>Første gang (årstall)<input id="as0" type="number" min="1930" max="2030"></label>
 <label>Asbest hjemme eller i fritiden<select id="fri"><option value="">Velg</option><option value="j">Ja</option><option value="n">Nei</option><option value="v">Vet ikke</option></select></label></div></fieldset>
 <fieldset><legend>Røyking og pakkeår</legend><div class="g">
@@ -101,7 +101,7 @@ textarea{width:100%;padding:10px;resize:vertical;font-size:.95rem;margin-bottom:
 <p class="lv" id="niva" role="status"></p>
 <p style="margin:12px 0 0"><button type="button" id="ex">Vis eksempel</button> <button type="button" id="clr">Tøm alt</button></p>
 <details class="card"><summary>Når skal pasienten henvises?</summary>
-<ul><li><b>Henvis</b> ved «Ja» eller «Vet ikke» på minst ett arbeid, ved asbest i arbeid (også noen få ganger eller usikkert), eller ved pleuraplakk, bilateral diffus pleurafortykkelse, asbestose eller silikose.</li>
+<ul><li><b>Henvis</b> ved «Ja» eller «Vet ikke» på minst ett arbeid, ved asbest i arbeid (også noen få ganger eller usikkert), eller ved pleuraplakk, bilateral diffus pleurafortykkelse, asbestose eller silikose, på CT eller i histologi.</li>
 <li><b>Ikke henvis</b> bare når alt er besvart med «Nei» og CT ikke viser slike funn. Journalfør at yrke er kartlagt. Er yrket ikke på listen, slå det opp på <a href="https://stopcarcinogensatwork.eu/no" target="_blank" rel="noopener">stopcarcinogensatwork.eu</a>.</li>
 <li><b>Antall år, startår og pakkeår avgjør ikke om du henviser.</b> De står i henvisningen fordi arbeidsmedisin trenger dem.</li>
 <li>Helsinkikriteriene [6] har grenser for hvor mye asbest som dobler risikoen. De hører til i vurderingen av årsak, ikke i valget av hvem som skal vurderes.</li>
@@ -168,17 +168,18 @@ textarea{width:100%;padding:10px;resize:vertical;font-size:.95rem;margin-bottom:
 <script>
 const $=i=>document.getElementById(i),v=i=>$(i).value.trim(),NOW=new Date().getFullYear();
 const og=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' og '+a[a.length-1],cap=s=>s?s[0].toUpperCase()+s.slice(1):s,dt=s=>s?s.split('-').reverse().join('.'):'';
-const EXP=['asbest','kvarts','sveiserøyk','dieseleksos','PAH, tjære eller sot','nikkel eller krom','passiv røyking','radon'];
+const EXP=['asbest','kvarts','sveiserøyk','dieseleksos','PAH, tjære eller sot','nikkel eller krom','passiv røyking','radon','arsenikk','kobolt eller hardmetall','kadmium','radioaktive stoffer'];
 // gruppe (vises ikke), spørsmål, eksponering som krysses av på forhånd
 const RAD=[['A','Isolering av rør, kjeler eller bygg',['asbest']],['A','Riving av eldre bygg eller anlegg, eller fjerning av asbest',['asbest']],
-['B','Skipsverft, eller maskinrom på skip',[]],['B','Rørlegger, elektriker, tømrer, taktekker eller annet håndverk i eldre bygg eller industri',[]],['B','Reparasjon av bremser, clutch, kjeler eller ovner',['asbest']],['B','Gruve, tunnel, steinbrudd, steinarbeid, sandblåsing, sliping eller boring i betong',['kvarts']],['B','Smelteverk, støperi, aluminiumsverk, nikkelverk, koksverk eller forkromming',[]],['B','Tjære, bek eller sot (for eksempel feier) eller gummiindustri',[]],
+['B','Skipsverft, eller maskinrom på skip',[]],['B','Rørlegger, elektriker, tømrer, taktekker eller annet håndverk i eldre bygg eller industri',[]],['B','Reparasjon av bremser, clutch, kjeler eller ovner',['asbest']],['B','Raffineri, petrokjemi, kraftverk, fyrrom eller havn',[]],['B','Gruve, tunnel, steinbrudd, steinarbeid, sandblåsing, sliping eller boring i betong',['kvarts']],['B','Smelteverk, støperi, aluminiumsverk, nikkelverk, koksverk eller forkromming',[]],['B','Tjære, bek eller sot (for eksempel feier) eller gummiindustri',[]],['B','Trykkimpregnering, hardmetall, batterier eller radioaktive stoffer',[]],
 ['C','Sveising eller skjærebrenning',['sveiserøyk']],['C','Dieseleksos daglig (verksted, anleggsmaskin, terminal, ferje, jernbane)',['dieseleksos']],['C','Maler eller lakkerer',[]],['C','Servering i røykfylte lokaler (før røykeforbudet i 2004)',['passiv røyking']],['C','Annet med mye støv, røyk eller kjemikalier',[]]];
+const AN=RAD.length-1;
 let h='<div class="rad hd"><span>Arbeid</span><span></span><span>År til sammen</span><span>Begynte (år)</span></div>',g0='';
 RAD.forEach(([g,t],i)=>{if(g!=g0){g0=g}
-h+=`<div class="rad" role="group" aria-label="${t}"><span class="q">${t}${i==12?'<input id="annet" aria-label="Hva slags arbeid" placeholder="Hva?">':''}</span><span class="sv">${[['j','Ja'],['n','Nei'],['v','Vet ikke']].map(([k,l])=>`<label><input type="radio" name="r${i}" value="${k}"><span>${l}</span></label>`).join('')}</span><input id="y${i}" type="number" min="0" max="70" aria-label="År til sammen" placeholder="År"><input id="s${i}" type="number" min="1930" max="2030" aria-label="Begynte, årstall" placeholder="Årstall"></div>`});
+h+=`<div class="rad" role="group" aria-label="${t}"><span class="q">${t}${i==AN?'<input id="annet" aria-label="Hva slags arbeid" placeholder="Hva?">':''}</span><span class="sv">${[['j','Ja'],['n','Nei'],['v','Vet ikke']].map(([k,l])=>`<label><input type="radio" name="r${i}" value="${k}"><span>${l}</span></label>`).join('')}</span><input id="y${i}" type="number" min="0" max="70" aria-label="År til sammen" placeholder="År"><input id="s${i}" type="number" min="1930" max="2030" aria-label="Begynte, årstall" placeholder="Årstall"></div>`});
 $('rader').innerHTML=h;
 const sv=i=>document.querySelector(`[name=r${i}]:checked`)?.value||'',sett=(i,k)=>{document.querySelector(`[name=r${i}][value=${k}]`).checked=true};
-const navn=i=>i==12&&v('annet')?v('annet'):RAD[i][1];
+const navn=i=>i==AN&&v('annet')?v('annet'):RAD[i][1];
 const rader=()=>RAD.map(([g],i)=>({i,g,svar:sv(i),ar:v('y'+i)===''?null:+v('y'+i),fra:+v('s'+i)||0}));
 
 function kort(id,o={}){const d=document.createElement('div');d.className='job';if(id!==null)d.dataset.rad=id;
@@ -237,7 +238,7 @@ $('epi').value=[dx,mt,bt,f.length&&`Funn: ${og(f)}.`,arb.length&&`Mulig yrkeseks
 
 function oppdater(){const R=rader();synk(R);niva(R);tekst(R)}
 document.querySelector('main').addEventListener('input',e=>{const t=e.target;if(t.id=='ref'||t.id=='epi')return;
-if(/^[ys]\d+$/.test(t.id)&&t.value)sett(t.id.slice(1),'j');if(t.id=='annet'&&t.value)sett(12,'j');if(t.id=='rok'&&t.value=='aldri')['rd','ra','rd2','ra2','re'].forEach(i=>$(i).value='');if(/^r[da]2?$|^re$/.test(t.id)&&t.value&&v('rok')=='aldri')$('rok').value='';
+if(/^[ys]\d+$/.test(t.id)&&t.value)sett(t.id.slice(1),'j');if(t.id=='annet'&&t.value)sett(AN,'j');if(t.id=='rok'&&t.value=='aldri')['rd','ra','rd2','ra2','re'].forEach(i=>$(i).value='');if(/^r[da]2?$|^re$/.test(t.id)&&t.value&&v('rok')=='aldri')$('rok').value='';
 if(t.id=='ctno'&&t.checked)$('ct').querySelectorAll('input:not(#ctno)').forEach(x=>x.checked=false);else if(t.closest('#ct')&&t.checked)$('ctno').checked=false;oppdater()});
 $('nei').onclick=()=>{RAD.forEach((_,i)=>{if(!sv(i))sett(i,'n')});oppdater()};
 $('add').onclick=()=>{const d=kort(null);oppdater();d.querySelector('input').focus()};
