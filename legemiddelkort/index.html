@@ -69,9 +69,9 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
 .kort .dose .tid:empty,.kort .dose .mg:empty{display:none}.kort .dose:hover .tid:empty,.kort .dose:hover .mg:empty,.kort .dose:focus-within .tid:empty,.kort .dose:focus-within .mg:empty{display:inline-block;min-width:2.2em;min-height:1.2em;border-bottom:1px dotted var(--line)}
 .dose.feil{background:var(--redbg)}.dose.feil::after{content:"Går ikke opp med styrken";font-size:.8rem;color:var(--red)}
 .samlet .gv{display:none}
-.plan .p1{width:15.5%}.plan .p2{width:5.8%}.plan .px{width:5.45%}
+.plan .p1{width:15%}.plan .p2{width:5.3%}.plan .px{width:5.6%}.kast{font-size:.85rem}.slik{margin-top:10px}.slik ul{margin:2px 0;padding-left:18px;columns:2;column-gap:24px}.slik li{break-inside:avoid}
 .kort .plan .ds{border-left:2px solid #6f8ba0}.kort .plan .d{padding-left:1px;padding-right:1px}.plan thead tr+tr th{font-weight:600}
-.plan .d .tid{font-size:.8rem;font-weight:500;line-height:1.2;min-width:0;min-height:0}.plan .d .tab{font-size:1.02rem}.b12{margin:4px 0 0}.plan .n .start{font-weight:500;font-size:.8rem;line-height:1.2}
+.plan .d .tid{font-size:.86rem;font-weight:500;line-height:1.2;min-width:0;min-height:0}.plan .d .tab{font-size:1.02rem}.b12{margin:4px 0 0}.plan .n .start{font-weight:500;font-size:.8rem;line-height:1.2}
 .kort .plan .d .tid:empty{display:none}.kort .plan .d:hover .tid:empty,.kort .plan .d:focus-within .tid:empty{display:inline-block;min-width:2.2em;min-height:1.2em;border-bottom:1px dotted var(--line)}
 
 
@@ -102,7 +102,7 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
  .kort{border:0;box-shadow:none;min-width:0;padding:0}.inn{padding:0}
  .topp{padding:4pt 12pt;border-radius:0}.topp h2{font-size:18pt}.topp .avd{font-size:13pt}
  .felt{margin:7pt 0 2pt;gap:4pt 12pt}.kort h3{margin:6pt 0 2pt;break-after:avoid}.kort th,.kort td{padding:1.5pt 5pt}.boks h3{margin:0 0 1pt}
- .kort table{font-size:10pt}.kort th,.liten,.fot{font-size:8.8pt}.kort .plan .d .tab{font-size:11pt;min-height:0;line-height:1.1}.kort .plan .d .tid,.kort .plan .d .mg,.plan .n .start{font-size:8.5pt}.kort .plan .d .tid:empty,.kort .plan .d .mg:empty{display:none!important}.dose .tid:empty,.dose .mg:empty{display:none!important}.grp{break-after:avoid}.kort .grp td{padding:1.5pt 5pt}
+ .kort table{font-size:10pt}.kort th,.liten,.fot{font-size:8.8pt}.kort .plan .d .tab{font-size:11pt;min-height:0;line-height:1.1}.kort .plan .d .tid{font-size:9.5pt;line-height:1.05}.kort .plan .d .mg,.plan .n .start{font-size:8.5pt}.kort .plan .d .tid:empty,.kort .plan .d .mg:empty{display:none!important}.dose .tid:empty,.dose .mg:empty{display:none!important}.grp{break-after:avoid}.kort .grp td{padding:1.5pt 5pt}
  .bunn{margin-top:5pt}.boks{padding:3pt 9pt}.fot{margin-top:3pt}.beskjed{margin-top:5pt;padding:3pt 9pt}
  tr,.boks,.bunn,.beskjed{break-inside:avoid}thead{display:table-header-group}
  .mangler{background:#fff}[contenteditable]{outline:0!important;background:none!important}
@@ -163,10 +163,10 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
 
 <div class="rull"><article class="kort" aria-label="Kortet som skrives ut">
 <header class="topp"><div class="avs"><div class="hus">St. Olavs hospital</div><div class="avd">Lungemedisinsk avdeling</div><div class="post">Dagposten</div></div>
-<div class="tit"><h2>Mitt legemiddelkort</h2><div class="und" id="undertittel"></div></div></header>
+<div class="tit"><h2>Mitt legemiddelkort</h2><div class="und" id="undertittel"></div><div class="kast">Kast eldre utgaver av dette kortet</div></div></header>
 <div class="inn">
 <div class="felt">
-<div><b>Navn</b><span contenteditable aria-label="Navn"></span></div><div><b>Født</b><span contenteditable aria-label="Fødselsdato"></span></div><div><b>Allergier / CAVE</b><span contenteditable aria-label="Allergier"></span></div><div><b>Dato</b><span contenteditable aria-label="Dato for kortet" id="dato"></span></div>
+<div><b>Navn</b><span contenteditable aria-label="Navn"></span></div><div><b>Født</b><span contenteditable aria-label="Fødselsdato"></span></div><div><b>Allergier / CAVE</b><span contenteditable aria-label="Allergier"></span></div><div><b>Gjelder fra</b><span contenteditable aria-label="Kortet gjelder fra dato" id="dato"></span></div>
 <div data-kun="kur"><b>Kur</b><span contenteditable aria-label="Navn på kuren" id="kurnavn"></span></div><div data-kun="kur"><b>Kur nr.</b><span contenteditable aria-label="Kur nummer"></span></div>
 <div><b>Fylt ut av</b><span contenteditable aria-label="Fylt ut av"></span></div>
 </div>
@@ -192,6 +192,7 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
 <thead><tr><th>Medisin</th><th>Styrke</th><th>Slik tar du den</th><th>Høyst per døgn</th><th>Hvorfor</th><th class="gv">Godt å vite</th></tr></thead><tbody id="t-kbehov"></tbody></table>
 </div>
 
+<div class="slik" id="slik" hidden><h3>Slik tar du medisinene</h3><ul contenteditable="true" role="textbox" aria-multiline="true" aria-label="Slik tar du medisinene"></ul></div>
 <div class="beskjed"><b>Beskjed til deg:</b><span contenteditable aria-label="Beskjed til pasienten" id="beskjed"></span></div>
 <div class="bunn">
 <div class="boks"><h3>Ring oss med en gang hvis du</h3><ul>
@@ -202,7 +203,7 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
 <div class="boks b"><h3>Hvem ringer du?</h3>
 <div class="tlf">Dagposten, dagtid: <span contenteditable aria-label="Telefon til Dagposten" id="tlf"></span></div>
 <div>St. Olavs hospital, sentralbord: <b>72 57 30 00</b></div>
-<div>Legevakt: <b>116 117</b> &nbsp; Akutt fare for liv: <b>113</b></div></div>
+<div>Legevakt: <b>116 117</b> &nbsp; Akutt fare for liv: <b>113</b></div><div>Har pakningen et annet navn enn på kortet? Spør oss eller apoteket.</div></div>
 </div>
 <p class="fot">Kortet viser bare medisinene som står her. Det erstatter ikke legemiddellisten din. Fortsett med de andre medisinene dine hvis vi ikke har sagt noe annet, og vis kortet til fastlegen, hjemmesykepleien og apoteket.</p>
 </div></article></div>
@@ -285,7 +286,7 @@ const merk=(tr)=>{[...tr.children].forEach((td,i)=>{if(i>1&&i<14&&i%2===0||i===1
 function kurRad(m){const u=felt12(m.d);return merk(rad($('#t-kur'),[celle(m.n,'Medisin','n'),celle(m.s,'Styrke'),...SLOT.map((t,i)=>doseCelle(u[i],t,m.krav&&m.krav.includes(i))),celle(m.h,'Hvorfor')]))}
 // fast medisin i dagsplanen: middag vises under morgendosen, natt under kveldsdosen
 const kort=t=>t.replace(/\s*(tabl|kaps)\.?/i,'').trim();
-const par=(a,b,ord)=>a&&b?[a,'+'+kort(b)+'\u00a0'+ord]:b?[b,ord==='natt'?'til natten':'midt på dagen']:[a,''];
+const par=(a,b,ord)=>a&&b?[a,'+'+kort(b)+' '+ord]:b?[b,ord==='natt'?'til natten':'midt på dagen']:[a,''];
 function planCelle(v,navn){const td=celle(v[0],navn,'d fast');td.firstChild.className='tab';const e=document.createElement('div');e.contentEditable='true';e.className='tid';e.setAttribute('role','textbox');e.setAttribute('aria-label',navn+', tillegg');e.textContent=v[1];td.append(e);return td}
 function planRad(kilde){const t=i=>kilde.children[i].querySelector('[contenteditable]').textContent.trim(),M=par(t(2),t(3),'middag'),A=par(t(4),t(5),'natt'),tmp=document.createElement('tbody');
  const tr=merk(rad(tmp,[celle(t(0),'Medisin','n'),celle(t(1),'Styrke'),...SLOT.map((n,i)=>planCelle(kilde._avvik?.[i]||(i%2?A:M),n)),celle(t(6),'Hvorfor')]));
@@ -309,13 +310,13 @@ function antall(tr,fra){const st=tr.children[1].textContent.match(EN),s=st?tall(
 
 /* ---------- Kort 2 ---------- */
 const DEX='Deksametason',dKv='Kvalme',dHud='Kvalme og hudutslett',dAll='Allergi og kvalme';
-const dex=(d,h=dKv,krav)=>({n:DEX,s:'4 mg',d,h,krav}),FØR=', 1 time før';
-const ond16={n:'Ondansetron',s:'8 mg',d:['','16 mg'+FØR],h:dKv};
+const dex=(d,h=dKv,krav)=>({n:DEX,s:'4 mg',d,h,krav}),FØR=', 1 time før kuren';
+const ond16={n:'Ondansetron (Zofran)',s:'8 mg',d:['','16 mg'+FØR],h:dKv};
 const akyn={n:'Akynzeo kapsel',s:'',d:['','1 kapsel'+FØR],h:dKv};
 const afi={...alle.afi,id:''};
-const ondB=(dager)=>({n:'Ondansetron',s:'8 mg',b:['1 tablett morgen og kveld, '+dager,'2 tabletter'],h:dKv,m:'Kan gi forstoppelse.'});
+const ondB=(dager)=>({n:'Ondansetron (Zofran)',s:'8 mg',b:['1 tablett morgen og kveld, '+dager,'2 tabletter'],h:dKv,m:'Kan gi forstoppelse.'});
 const fol=(s,start)=>({s,t:'Start '+start+' før første kur, slutt 3 uker etter siste'});
-const pakl=(ondKveld)=>[dex(['20 mg kveld','20 mg morgen','','8 mg'],dAll),{n:'Pantoprazol',s:'40 mg',d:['40 mg kveld','40 mg morgen'],h:'Beskytter magen'},{n:'Cetirizin',s:'10 mg',d:['','10 mg morgen'],h:'Allergi'},{n:'Famotidin (Pepcid)',s:'10 mg',d:['','20 mg morgen'],h:'Allergi'},{n:'Ondansetron',s:'8 mg',d:['','8 mg morgen',ondKveld?'8 mg':''],h:dKv}];
+const pakl=(ondKveld)=>[dex(['20 mg kveld','20 mg morgen','','8 mg'],dAll),{n:'Pantoprazol (Somac)',s:'40 mg',d:['40 mg kveld','40 mg morgen'],h:'Beskytter magen'},{n:'Cetirizin (Zyrtec)',s:'10 mg',d:['','10 mg morgen'],h:'Allergi'},{n:'Famotidin (Pepcid)',s:'10 mg',d:['','20 mg morgen'],h:'Allergi'},{n:'Ondansetron (Zofran)',s:'8 mg',d:['','8 mg morgen',ondKveld?'8 mg':''],h:dKv}];
 const paklB='Infusjonen med paklitaksel inneholder alkohol. Ikke kjør bil de første 4 timene etter kuren.';
 const etop='Kapslene med etoposid (dag 2, 3 og 4) står ikke på dette kortet. Følg beskjeden du har fått om dem.';
 const pem8=['8 mg','8 mg'+FØR,'','8 mg','8 mg'];
@@ -335,7 +336,7 @@ const K={
  g8:{fast:[dex(['','8 mg'])],beh:[]},
  pak:{fast:pakl(1),beh:[afi],bes:paklB,f:[F_PD1,F_AKY]},
  cpa:{fast:pakl(0),beh:[afi],bes:paklB,f:[F_PD1,F_AKY]},
- npa:{fast:[dex(['','','','8 mg','8 mg'],dAll,[1,2]),{n:'Pantoprazol',s:'40 mg',d:['40 mg kveld','40 mg morgen'],h:'Beskytter magen'},{n:'Cetirizin',s:'10 mg',d:['','10 mg morgen'],h:'Allergi'},{n:'Famotidin (Pepcid)',s:'10 mg',d:['','20 mg morgen'],h:'Allergi'},akyn],beh:[ondB('dag 2 og 3'),afi],bes:paklB,
+ npa:{fast:[dex(['','','','8 mg','8 mg'],dAll,[1,2]),{n:'Pantoprazol (Somac)',s:'40 mg',d:['40 mg kveld','40 mg morgen'],h:'Beskytter magen'},{n:'Cetirizin (Zyrtec)',s:'10 mg',d:['','10 mg morgen'],h:'Allergi'},{n:'Famotidin (Pepcid)',s:'10 mg',d:['','20 mg morgen'],h:'Allergi'},akyn],beh:[ondB('dag 2 og 3'),afi],bes:paklB,
   f:['Kurdefinisjonen har to ulike deksametasondoser før paklitaksel: 12 mg kvelden før + 8 mg om morgenen (høyst 20 mg samlet, endret 13.12.24), og 20 mg + 20 mg. Med Akynzeo er høyeste dose 12 mg. Dosen står derfor tom til du velger.'],
   valg:[['Bruk 12 mg + 8 mg',['12 mg kveld','8 mg morgen'],1],['Bruk 20 mg + 20 mg, med ondansetron i stedet for Akynzeo',['20 mg kveld','20 mg morgen'],0]]},
  doc:{fast:[dex(['8 mg morgen og kveld','8 mg morgen','8 mg','8 mg morgen og kveld'],'Allergi og væske i kroppen')],beh:[],bes:'Kuren inneholder alkohol. Ikke kjør bil rett etter kuren.',f:['Kurdefinisjonen har ingen forbehandling og ingen kvalmemedisin. Deksametason 8 mg × 2 i tre dager er fra Felleskatalogen.']},
@@ -368,12 +369,20 @@ function velgKur(){const k=flat[$('#kurvalg').value],m=K[k[2]];
  const v=$('#v-kur');v.replaceChildren();const f=[...(m.f||[]),...(k[3]?[k[3]]:[])];
  if(f.length){const d=document.createElement('div');d.className='varsel';const b=document.createElement('b');b.textContent='Kontroller før utskrift';const u=document.createElement('ul');f.forEach(t=>{const l=document.createElement('li');l.textContent=t;u.append(l)});d.append(b,u);
   (m.valg||[]).forEach(([t,ds,ak])=>{const kn=document.createElement('button');kn.type='button';kn.className='knapp';kn.style.margin='8px 8px 0 0';kn.textContent=t;kn.onclick=()=>{const rs=[...$('#t-kur').children],dx=rs.find(r=>r.children[0].textContent.includes(DEX));if(!dx)return;ds.forEach((x,i)=>sett(dx.children[3+i],x.replace(/ (kveld|morgen)$/,'')));
-    rs.filter(r=>/Akynzeo|Ondansetron/.test(r.children[0].textContent)).forEach(r=>r.remove());kurRad(ak?akyn:{n:'Ondansetron',s:'8 mg',d:['','8 mg morgen'],h:dKv});oppdater()};d.append(kn)});v.append(d)}
+    rs.filter(r=>/Akynzeo|Ondansetron/.test(r.children[0].textContent)).forEach(r=>r.remove());kurRad(ak?akyn:{n:'Ondansetron (Zofran)',s:'8 mg',d:['','8 mg morgen'],h:dKv});oppdater()};d.append(kn)});v.append(d)}
  oppdater()}
 
 /* ---------- Felles ---------- */
 function tomRad(tb,n,t){const b=$(tb);if(!b.children.length){const tr=document.createElement('tr');tr.className='tom';const td=document.createElement('td');td.colSpan=n;td.dataset.n=n;td.textContent=t;tr.append(td);b.append(tr)}}
+// råd om mat, drikke og svelging, hentet fra «Godt å vite». Lages på nytt bare når medisinene på kortet endres.
+const MAT=[[/Pantoprazol/,'en time før mat. Svelges hel.'],[/Melatonin/,'etter mat, 1–2 timer før du legger deg. Svelges hel.'],[/depottablett \((OxyContin|Dolcontin)|Targiniq/,'svelges hel.'],[/Ibuprofen/,'med mat.'],[/Doksysyklin/,'med et stort glass vann, sittende eller stående.'],[/Makrogol/,'løses i et halvt glass vann. Drikk godt ellers også.'],[/Nystatin/,'ristes. Tas etter mat og drikke.'],[/Gaviscon/,'vent 2–3 timer mellom Gaviscon og andre medisiner.'],[/Zopiklon|Oksazepam/,'ikke sammen med alkohol.']];
+let matListe='';
+function slik(){const navn=[...new Set($$('#t-kur tr:not(.tom),#t-fast tr:not(.tom),#t-behov tr:not(.tom)').map(t=>t.children[0].querySelector('[contenteditable]').textContent.trim()))],l=[];
+ navn.forEach(n=>{const x=MAT.find(y=>y[0].test(n));if(x)l.push([n,x[1]])});
+ const ny=JSON.stringify(l);if(ny!==matListe){matListe=ny;$('#slik ul').replaceChildren(...l.map(([n,t])=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=n+': ';li.append(b,t);return li}))}
+ $('#slik').hidden=naa!=='samlet'||!l.length}
 function oppdater(fra){
+ slik();
  tomRad('#t-fast',8,'Ingen faste medisiner');tomRad('#t-behov',6,'Ingen medisiner ved behov');tomRad('#t-kur',15,'Ingen medisiner på faste dager');tomRad('#t-kbehov',6,'Ingen medisiner ved behov');
  $$('#t-kur tr:not(.tom)').forEach(t=>antall(t,fra));
  if(naa==='samlet'){const a=$('#t-kbehov'),b=$('#t-behov');[a,b].forEach(x=>{const t=x.querySelector('.tom');if(t)t.hidden=x===a||!a.querySelector('.tom')});$$('#t-behov .tom td,#t-kbehov .tom td').forEach(d=>d.colSpan=d.dataset.n-1)}else $$('.tom').forEach(t=>t.hidden=false);
