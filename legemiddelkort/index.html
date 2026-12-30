@@ -175,7 +175,7 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
 
 <div class="panel skjerm" id="p-stotte" role="tabpanel" aria-labelledby="f-stotte">
 <h2>Velg medisinene pasienten skal ha</h2>
-<p class="liten">Trykk på styrken for å legge medisinen på kortet. Du kan legge til samme medisin flere ganger, for eksempel oksykodon depot 10 mg og 5 mg, og samlet dose regnes ut. Alle medisiner får en vanlig dose som forvalg. Opioider med lang virketid får 1 tablett morgen og kveld i den styrken du velger. Legen må vurdere dosen for hver pasient. Rett den under «Fyll ut dosene», eller klikk på kortet og skriv. På det samlede kortet skriver du dosen under «Dagen før», så fylles resten av dagene ut. Endrer du en senere dag, gjelder det bare den dagen.</p>
+<p class="liten">Trykk på styrken for å legge medisinen på kortet. Du kan legge til samme medisin flere ganger, for eksempel oksykodon depot 10 mg og 5 mg, og samlet dose regnes ut. Alle medisiner får en vanlig dose som forvalg. Opioider med lang virketid får 1 tablett morgen og kveld i den styrken du velger. «1/6 av depotdosen» gir hurtigvirkende dose ut fra depotopioidene på kortet, rundet ned, og følger med når du endrer dem. Legen må vurdere dosen for hver pasient. Rett den under «Fyll ut dosene», eller klikk på kortet og skriv. På det samlede kortet skriver du dosen under «Dagen før», så fylles resten av dagene ut. Endrer du en senere dag, gjelder det bare den dagen.</p>
 <div class="valg" id="valg"></div>
 <div class="rad"><label>Høyeste døgndose av paracetamol <select id="pcmgrense"><option value="4000">4 g: over 50 kg</option><option value="3000">3 g: 40–50 kg</option><option value="2000">2 g: alvorlig leversykdom, cirrhose, kronisk underernæring eller alkoholmisbruk</option></select></label></div>
 <div class="doser" id="doser" hidden><h3>Fyll ut dosene</h3><p class="liten">Velg dosen her, så kommer den rett på kortet. Alt på kortet kan også rettes ved å klikke i det og skrive.</p><div id="dl"></div></div>
@@ -254,7 +254,7 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
 <li>Bilkjøring ved opioider: Helsedirektoratets <a href="https://www.helsedirektoratet.no/veiledere/forerkortveileder/midler-som-kan-pavirke-kjoreevnen-35-37">førerkortveileder, §§ 35–37</a>, lest 30. desember 2026. Se også <a href="https://holeira.github.io/Lungekreft/#forerkort">Førerkort</a> i portalen. Legen må vurdere hver pasient. Høyeste døgndose er 300 mg morfinekvivalenter for førerkortgruppe 1.</li>
 <li>Handelsnavnene er fra <a href="https://www.felleskatalogen.no/medisin/substansregister/oksykodon">virkestoffregisteret i Felleskatalogen</a>, lest 30. desember 2026. Registeret viser ikke alle preparater, og apotekene kan ha andre. Paralgin forte (400 mg paracetamol) og Pinex Forte (500 mg) er egne valg, fordi styrken er ulik.</li>
 <li>Grensene for paracetamol (4 g over 50 kg, 3 g ved 40–50 kg, 2 g ved alvorlig leversykdom, cirrhose, kronisk underernæring eller alkoholmisbruk): <a href="https://www.felleskatalogen.no/medisin/paracet-karo-pharma-562628">Paracet</a>. <a href="https://www.felleskatalogen.no/medisin/paralgin-forte-paralgin-major-karo-pharma-562631">Paralgin forte</a>: dosering. Lest i Felleskatalogen 30. desember 2026.</li>
-<li>Forvalgte doser, lest i Felleskatalogen 30. desember 2026: oksykodon depot, Targiniq og morfin depot hver 12. time. Hurtigvirkende oksykodon 5 mg hver 6. time ved start, morfintabletter 10–30 mg 4–6 ganger i døgnet. Pinex Forte og Paralgin forte 1–2 tabletter inntil 4 ganger, forvalget er 1. <a href="https://www.felleskatalogen.no/medisin/neurontin-viatris-561923">Gabapentin</a>, <a href="https://www.felleskatalogen.no/medisin/ibux-karo-pharma-559957">ibuprofen</a> (800–1200 mg i døgnet) og <a href="https://www.felleskatalogen.no/medisin/sobril-pfizer-563995">oksazepam</a>.</li>
+<li>Forvalgte doser, lest i Felleskatalogen 30. desember 2026: oksykodon depot, Targiniq og morfin depot hver 12. time. Hurtigvirkende oksykodon 5 mg hver 6. time ved start, og 1/8 til 1/6 av depotdosen i døgnet ved gjennombruddssmerter. Kortet bruker 1/6, rundet ned. Morfintabletter 10–30 mg 4–6 ganger i døgnet. Pinex Forte og Paralgin forte 1–2 tabletter inntil 4 ganger, forvalget er 1. <a href="https://www.felleskatalogen.no/medisin/neurontin-viatris-561923">Gabapentin</a>, <a href="https://www.felleskatalogen.no/medisin/ibux-karo-pharma-559957">ibuprofen</a> (800–1200 mg i døgnet) og <a href="https://www.felleskatalogen.no/medisin/sobril-pfizer-563995">oksazepam</a>.</li>
 <li>Ikke kontrollert mot kilde: rådet om glemt dose, styrkene for gabapentin og oksazepam, og rådene om når melatonin og doksysyklin tas.</li>
 <li>Ikke avklart: deksametasondosen før paklitaksel sammen med immunterapi, og forbehandlingen ved docetaksel. Se merknaden når du velger kuren.</li>
 </ul></section>
@@ -281,9 +281,9 @@ const MED=[
  {id:'pab',v:'Paralgin forte, ved behov',n:'Paracetamol og kodein',al:'Paralgin forte',st:['400 mg/30 mg'],b:['1–2 tabletter inntil 4 ganger, minst 6 timer mellom','8 tabletter'],h:'Smerter',m:'Inneholder paracetamol. Se ruten om paracetamol. Kan gi forstoppelse og døsighet. Spør oss før du kjører bil.',vs:'Paracetamol',op:1},
  {id:'okl',v:'Oksykodon depot (OxyContin)',n:'Oksykodon depottablett',st:['5 mg','10 mg','20 mg','30 mg','40 mg','60 mg','80 mg'],...LANG,vs:'Oksykodon',f:1.5},
  {id:'tar',v:'Targiniq',n:'Oksykodon og nalokson depottablett',st:['5 mg/2,5 mg','10 mg/5 mg','15 mg/7,5 mg','20 mg/10 mg','30 mg/15 mg'],...LANG,vs:'Oksykodon',f:1.5,tar:1},
- {id:'okk',v:'Oksykodon hurtigvirkende (OxyNorm)',n:'Oksykodon kapsel',st:['5 mg','10 mg','20 mg'],...KORT,b:['1 kapsel ved smerter, minst 6 timer mellom','4 kapsler'],vs:'Oksykodon'},
+ {id:'okk',v:'Oksykodon hurtigvirkende (OxyNorm)',n:'Oksykodon kapsel',st:['5 mg','10 mg','20 mg'],...KORT,b:['1 kapsel ved smerter, minst 6 timer mellom','4 kapsler'],vs:'Oksykodon',mf:1.5,hurtig:[[5,1],[10,1],[20,1],[20,2],[20,3]]},
  {id:'mol',v:'Morfin depot (Dolcontin)',n:'Morfin depottablett',st:['5 mg','10 mg','30 mg','60 mg','100 mg','200 mg'],...LANG,vs:'Morfin',f:1},
- {id:'mok',v:'Morfin tablett, hurtigvirkende',n:'Morfin tablett',st:['10 mg','30 mg'],...KORT,vs:'Morfin'},
+ {id:'mok',v:'Morfin tablett, hurtigvirkende',n:'Morfin tablett',st:['10 mg','30 mg'],...KORT,vs:'Morfin',mf:1,hurtig:[[10,1],[10,2],[30,1],[30,2],[30,3]]},
  {id:'gab',v:'Gabapentin',n:'Gabapentin kapsel',st:['100 mg','300 mg','400 mg'],d:['1 kaps.','1 kaps.','1 kaps.',''],fyll:[0,1,2],h:'Nervesmerter',m:'Kan gi svimmelhet og døsighet. Ikke slutt brått, snakk med oss først.',sov:1,vs:'Gabapentin'},
  {id:'ibu',v:'Ibuprofen',n:'Ibuprofen',st:['200 mg','400 mg'],b:['1 tablett ved smerter, minst 6 timer mellom','3 tabletter'],b2:{'200 mg':['2 tabletter ved smerter, minst 6 timer mellom','6 tabletter']},fyll:1,h:'Smerter, betennelse',m:'Tas med mat. Bare etter avtale med oss, fordi den kan skade nyrene og gi blødning.',ns:1}]],
 ['Forstoppelse og diaré',[
@@ -516,8 +516,12 @@ function enkel(){if(utg!=='enkel')return;const R=q=>$$(q).filter(t=>!t.matches('
 const side=document.head.appendChild(document.createElement('style'));
 $$('[name=utg]').forEach(x=>x.onchange=()=>{utg=x.value;const e=utg==='enkel';document.body.classList.toggle('enkelt',e);$('#enkel').hidden=$('#rett').hidden=$('#utghjelp').hidden=!e;side.textContent=e?'@page{size:A4 portrait;margin:7mm 11mm}':'';enkel()});
 document.addEventListener('input',e=>{const f=e.target.dataset?.f;if(f)$('.kort [aria-label="'+f+'"]').textContent=e.target.textContent});
+// hurtigvirkende opioid: 1/6 av depotdosen i døgnet, rundet ned til en dose som finnes, og aldri under laveste styrke
+const sjettedel=(m,mekv)=>mekv/m.mf/6,forslag=(m,mekv)=>m.hurtig.filter(([s,n])=>s*n<=sjettedel(m,mekv)+1e-9).pop()||m.hurtig[0];
+const behovTekst=tr=>[1,2,3].map(i=>cel(tr,i).textContent.trim()).join('|');
+function auto(mekv){$$('#t-behov tr[data-id]').forEach(tr=>{const m=alle[tr.dataset.id];if(!m?.hurtig||!tr._auto)return;if(tr._auto!==1&&tr._auto!==behovTekst(tr)){tr._auto=null;return}// rettet for hånd: følger ikke lenger depotdosen
+ const[s,n]=forslag(m,mekv),o=/kapsel/.test(m.n)?['kapsel','kapsler']:['tablett','tabletter'];cel(tr,1).textContent=s+' mg';cel(tr,2).textContent=n+' '+o[n>1?1:0]+' ved smerter, minst 6 timer mellom';cel(tr,3).textContent=4*n+' '+o[1];tr._auto=behovTekst(tr)})}
 function oppdater(fra){
- doser();
  tomRad('#t-fast',8,'Ingen faste medisiner');tomRad('#t-behov',6,'Ingen medisiner ved behov');tomRad('#t-kur',15,'Ingen medisiner på faste dager');tomRad('#t-kbehov',6,'Ingen medisiner ved behov');
  slik();
  $$('#t-kur tr:not(.tom)').forEach(t=>antall(t,fra));
@@ -531,18 +535,21 @@ function oppdater(fra){
  let delt=false,mekv=0;const grp={};
  $$('#t-fast tr[data-id]').forEach(tr=>{const m=alle[tr.dataset.id];if(!m||!m.vs)return;const st=mg(tr.children[1].textContent),d=[2,3,4,5].map(i=>{const t=tr.children[i].firstChild.textContent;if(m.depot&&/½|[.,]5/.test(t))delt=true;return stk(t)*st});
   const g=grp[m.id]??={m,d:[0,0,0,0],n:0};d.forEach((x,i)=>g.d[i]+=x);g.n++;const s=d.reduce((a,b)=>a+b);if(m.f)mekv+=s*m.f});
+ auto(mekv);doser();
  const P=paracetamol(mg,stk);
  const linje=g=>{const L=['morgen','middag','kveld','natt'],e=document.createElement('div'),b=document.createElement('b');b.textContent='Samlet dose '+g.m.n+': ';e.append(b,L.map((l,i)=>g.d[i]?l+' '+f1(g.d[i])+' mg':'').filter(Boolean).join(', ')+' ('+f1(g.d.reduce((a,b)=>a+b))+' mg i døgnet)');return e};
  const G=Object.values(grp).filter(g=>g.d.some(Boolean));
  $('#sumkort').replaceChildren(...G.filter(g=>g.n>1).map(linje));
  $('#sumskjerm').replaceChildren(...G.map(linje));
  if(P.vis){const e=document.createElement('div');e.textContent='Paracetamol: fast '+(P.ukjent?'ukjent, dose mangler':P.g(P.fast))+', ved behov inntil '+P.g(P.maks)+'. Grense '+P.g(P.L)+' i døgnet.';$('#sumskjerm').append(e)}
- if(mekv){const e=document.createElement('div');e.textContent='Faste depotopioider tilsvarer omtrent '+f1(mekv)+' mg morfin per os i døgnet (10 mg oksykodon regnet som 15 mg morfin).';$('#sumskjerm').append(e)}
+ if(mekv){const e=document.createElement('div');e.textContent='Faste depotopioider tilsvarer omtrent '+f1(mekv)+' mg morfin per os i døgnet (10 mg oksykodon regnet som 15 mg morfin).';$('#sumskjerm').append(e);
+  const k=document.createElement('div');k.textContent='Hurtigvirkende, 1/6 av depotdosen: '+['okk','mok'].map(i=>{const m=alle[i],[s,n]=forslag(m,mekv);return m.vs.toLowerCase()+' '+f1(Math.round(sjettedel(m,mekv)*10)/10)+' mg (forslag '+f1(s*n)+' mg)'}).join(' eller ')+'. Trenger pasienten mer enn 2 doser i døgnet, kan depotdosen være for lav.';$('#sumskjerm').append(k)}
  MED.forEach(x=>x[1].forEach(m=>$('#m-'+m.id)?.classList.toggle('paa',!!$(`.kort tr[data-id="${m.id}"]`))));
  const p=$$('#t-fast tr[data-id],#t-behov tr[data-id]').map(r=>alle[r.dataset.id]).filter(Boolean),har=x=>p.some(m=>m[x]),v=[];
  {const o=[...new Set(p.filter(m=>m.op).map(m=>liten(m.n)))];$('#kjor').hidden=naa!=='stotte'||!o.length;if(o.length)$('#kjor-med').textContent=o.length>1?o.slice(0,-1).join(', ')+' og '+o[o.length-1]:o[0];
   const z=['zop','oxa'].filter(i=>p.some(m=>m.id===i)).length,g=z?150:300;if(o.length&&z>1)v.push('Førerkort: opioid sammen med både zopiklon og oksazepam oppfyller ikke helsekravet. Gi muntlig kjøreforbud.');if(o.length&&mekv>g)v.push('Førerkort: faste depotopioider tilsvarer '+f1(mekv)+' mg morfin i døgnet. Grensen i helsekravet for personbil er '+g+' mg'+(z?', fordi grensen halveres sammen med zopiklon eller oksazepam':'')+'. Behovsdoser kommer i tillegg. Vurder muntlig kjøreforbud.')}
  {const tung=$$('#t-fast tr[data-id]').filter(t=>alle[t.dataset.id]?.depot&&/^Oksykodon/.test(cel(t,0).textContent)&&!alle[t.dataset.id].tar&&parseFloat(cel(t,1).textContent)>=60);if(tung.length)v.push('Oksykodon depot 60 mg og 80 mg skal ikke gis til pasienter som ikke bruker opioider fra før.')}
+ if(mekv)$$('#t-behov tr[data-id]').forEach(tr=>{const m=alle[tr.dataset.id];if(!m?.hurtig)return;const x=cel(tr,2).textContent.match(/^(?:\d+[–-])?(½|\d+)/),d=x?(x[1]==='½'?.5:+x[1])*mg(cel(tr,1).textContent):0,t=sjettedel(m,mekv),[s,n]=forslag(m,mekv);if(!d)return;if(d>Math.max(t,s*n)*1.01)v.push(m.n+' '+f1(d)+' mg per gang er mer enn 1/6 av depotdosen. Forslag: '+f1(s*n)+' mg.');else if(d<s*n)v.push(m.n+' '+f1(d)+' mg per gang er lite i forhold til depotdosen. Forslag: '+f1(s*n)+' mg.')});
  if(har('op')||har('sov'))v.push('Dosene for opioider, gabapentin, zopiklon og oksazepam er forvalg, ikke tilpasset pasienten. Kontroller dosen, særlig hos eldre og ved nedsatt nyre- eller leverfunksjon.');
  if(p.some(m=>m.id==='gab'))v.push('Gabapentin: forvalget er 3 ganger i døgnet. Felleskatalogen starter med 300 mg × 1 første dag, × 2 andre dag og × 3 tredje dag, eller 300 mg × 3 fra start. Lavere dose ved nedsatt nyrefunksjon.');
  if(p.some(m=>m.id==='oxa'))v.push('Oksazepam: Felleskatalogen anbefaler 10 mg 2–3 ganger i døgnet til eldre og svake.');
@@ -564,9 +571,10 @@ function oppdater(fra){
  const b=$('#v-stotte');b.hidden=!v.length;b.replaceChildren();if(v.length){const u=document.createElement('ul');v.forEach(t=>{const l=document.createElement('li');l.textContent=t;u.append(l)});b.append(u);if(rett?.length){const k=document.createElement('button');k.type='button';k.className='knapp';k.textContent='Sett «Høyst per døgn» til '+rett.map(x=>x.n+' for '+x.navn).join(', og ');k.onclick=()=>{rett.forEach(x=>x.t.children[3].querySelector('[contenteditable]').textContent=x.n+(x.n===1?' tablett':' tabletter'));oppdater()};b.append(k)}}
  enkel();
 }
+const SEKS='1/6 av depotdosen';
 MED.forEach(([g,l])=>{const f=document.createElement('fieldset'),le=document.createElement('legend');le.textContent=g;f.append(le);l.forEach(m=>{const d=document.createElement('div');d.className='med';d.id='m-'+m.id;const n=document.createElement('span');n.textContent=m.v;d.append(n);
- (m.st||['']).forEach(st=>{const b=document.createElement('button');b.type='button';b.className='pluss';b.textContent='+ '+(st||'Legg til');b.setAttribute('aria-label','Legg til '+m.v+' '+st);
-  b.onclick=()=>{const x={...m,s:st||m.s};if(m.d2?.[st])x.d=m.d2[st];if(m.b2?.[st])x.b=m.b2[st];if($(`.kort tr[data-id="${m.id}"]`)&&m.st)x.m=m.d?'Samme medisin i en annen styrke. Tas samtidig. Se samlet dose under tabellen.':'Samme medisin i en annen styrke.';m.d?fastRad(x):behovRad('#t-behov',x);oppdater()};d.append(b)});f.append(d)});$('#valg').append(f)});
+ [...(m.hurtig?[SEKS]:[]),...(m.st||[''])].forEach(st=>{const b=document.createElement('button');b.type='button';b.className='pluss';b.textContent='+ '+(st||'Legg til');b.setAttribute('aria-label','Legg til '+m.v+' '+st);
+  b.onclick=()=>{const x={...m,s:st||m.s};if(m.d2?.[st])x.d=m.d2[st];if(m.b2?.[st])x.b=m.b2[st];if($(`.kort tr[data-id="${m.id}"]`)&&m.st)x.m=m.d?'Samme medisin i en annen styrke. Tas samtidig. Se samlet dose under tabellen.':'Samme medisin i en annen styrke.';const tr=m.d?fastRad(x):behovRad('#t-behov',x);if(st===SEKS)tr._auto=1;oppdater()};d.append(b)});f.append(d)});$('#valg').append(f)});
 $('#tom').onclick=()=>{$('#t-fast').replaceChildren();$('#t-behov').replaceChildren();grupper();oppdater()};
 $$('[data-ny]').forEach(b=>b.onclick=()=>{const t=b.dataset.ny,e={n:'',s:'',h:'',m:'',d:['','','','','',''],b:['','']};const tr=t==='fast'?fastRad(e):t==='kur'?kurRad(e):behovRad(t==='behov'?'#t-behov':'#t-kbehov',e);oppdater();(naa==='samlet'&&tr._plan||tr).querySelector('[contenteditable]').focus()});
 $$('[data-skriv]').forEach(b=>b.onclick=()=>print());
