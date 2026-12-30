@@ -65,7 +65,10 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
 .kort .d{text-align:center}
 .kort td.n{font-weight:700}
 .kort .d [contenteditable]{font-weight:700}
-.ant{display:block;font-size:.8rem;color:var(--muted)}
+.kort .dose .tab{font-size:1.12rem}.kort .dose .tid,.kort .dose .mg{font-size:.8rem;font-weight:500;line-height:1.2;min-height:0}.kort .dose .tid,.kort .dose .mg{display:inline-block;min-width:0}.dose .tid:not(:empty){margin-right:.35em}.dose .mg:not(:empty)::before{content:"("}.dose .mg:not(:empty)::after{content:")"}.kort .dose .tid{color:var(--ink)}.kort .dose .mg{color:var(--muted)}
+.kort .dose .tid:empty,.kort .dose .mg:empty{display:none}.kort .dose:hover .tid:empty,.kort .dose:hover .mg:empty,.kort .dose:focus-within .tid:empty,.kort .dose:focus-within .mg:empty{display:inline-block;min-width:2.2em;min-height:1.2em;border-bottom:1px dotted var(--line)}
+.dose.feil{background:var(--redbg)}.dose.feil::after{content:"Går ikke opp med styrken";font-size:.8rem;color:var(--red)}
+.grp td{background:#f3f6f8;font-weight:700;color:var(--navy)}
 .mangler{background:var(--warnbg)}
 .slett{float:right;border:0;background:none;color:var(--red);font-size:1.1rem;line-height:1;cursor:pointer;padding:2px 4px}
 .tom td{color:var(--muted);font-style:italic}
@@ -90,7 +93,7 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
  .kort{border:0;box-shadow:none;min-width:0;padding:0}.inn{padding:0}
  .topp{padding:6pt 12pt;border-radius:0}.topp h2{font-size:18pt}.topp .avd{font-size:13pt}
  .felt{margin:7pt 0 2pt;gap:4pt 12pt}.kort h3{margin:6pt 0 2pt;break-after:avoid}.kort th,.kort td{padding:2pt 5pt}.boks h3{margin:0 0 1pt}
- .kort table{font-size:10pt}.kort th,.liten,.fot{font-size:8.8pt}.ant{font-size:9pt}
+ .kort table{font-size:10pt}.kort th,.liten,.fot{font-size:8.8pt}.kort .dose .tab{font-size:12pt;min-height:0;line-height:1.1}.kort .dose .tid,.kort .dose .mg{font-size:9pt}.dose .tid:empty,.dose .mg:empty{display:none!important}.grp{break-after:avoid}.kort .grp td{padding:1.5pt 5pt}
  .bunn{margin-top:5pt}.boks{padding:3pt 9pt}.fot{margin-top:3pt}.beskjed{margin-top:5pt;padding:3pt 9pt}
  tr,.boks,.bunn,.beskjed{break-inside:avoid}thead{display:table-header-group}
  .mangler{background:#fff}[contenteditable]{outline:0!important;background:none!important}
@@ -144,7 +147,7 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
 <div class="rad"><label>Kur <select id="kurvalg"></select></label><label>Dato for kuren <input type="date" id="kurdato"></label></div>
 <div id="v-kur"></div>
 <details><summary>Teksten i kurdefinisjonen (Cytodose)</summary><pre id="cyto"></pre></details>
-<p class="liten">Bytter du kur, fylles medisinene ut på nytt. Antall tabletter regnes ut fra styrken, så rett styrken hvis pasienten har fått en annen.</p>
+<p class="liten">Bytter du kur, fylles medisinene ut på nytt. Du kan endre antall tabletter eller mg, og det andre følger med. Har pasienten fått en annen styrke, retter du styrken. Da beholdes dosen i mg, og antall tabletter regnes ut på nytt.</p>
 <div class="rad"><button type="button" class="knapp" data-ny="kur">+ Medisin på faste dager</button><button type="button" class="knapp" data-ny="kbehov">+ Medisin ved behov</button><button type="button" class="knapp p" data-skriv>Skriv ut</button></div>
 </div>
 
@@ -245,20 +248,32 @@ const MED=[
 ['Hoste',[
  {id:'cos',v:'Etylmorfin (Cosylan)',n:'Etylmorfin (Cosylan) mikstur',s:'',b:['5–10 ml inntil 3–4 ganger','40 ml'],h:'Hoste',m:'Kan gi forstoppelse og døsighet. Spør oss før du kjører bil.',op:1}]]
 ];
+const GR={mov:'Forstoppelse',lax:'Forstoppelse',lop:'Diaré',pan:'Sur mage',gav:'Sur mage',afi:'Kvalme',ond:'Kvalme',zop:'Søvn',mel:'Søvn',oxa:'Uro',nys:'Munn'};
+const ORD=[];MED.forEach(([g,l])=>l.forEach(m=>{m.g=GR[m.id]||(g==='Hud og munn'?'Hud':g);if(!ORD.includes(m.g))ORD.push(m.g)}));ORD.push('Andre medisiner');
+function grupper(){const tb=$('#t-fast');tb.querySelectorAll('.grp').forEach(x=>x.remove());const rs=[...tb.children].filter(x=>!x.matches('.tom'));
+ ORD.forEach(g=>{const l=rs.filter(x=>(alle[x.dataset.id]?.g||'Andre medisiner')===g);if(!l.length)return;const tr=document.createElement('tr');tr.className='grp';const td=document.createElement('td');td.colSpan=8;td.textContent=g;tr.append(td);tb.append(tr,...l)})}
 const alle=Object.fromEntries(MED.flatMap(g=>g[1]).map(m=>[m.id,m]));
 
 /* ---------- Celler og rader ---------- */
 function celle(txt,navn,cls,mangler){const td=document.createElement('td');if(cls)td.className=cls;const s=document.createElement('div');s.contentEditable='true';s.setAttribute('role','textbox');s.setAttribute('aria-label',navn);s.textContent=txt||'';td.append(s);if(mangler)td.dataset.krav=navn;return td}
 function rad(tb,celler,id){tb.querySelector('.tom')?.remove();const tr=document.createElement('tr');tr.append(...celler);if(id)tr.dataset.id=id;
- const x=document.createElement('button');x.type='button';x.className='slett';x.textContent='×';x.setAttribute('aria-label','Fjern medisinen');x.onclick=()=>{tr.remove();oppdater()};celler[0].prepend(x);const like=id?[...tb.querySelectorAll(`tr[data-id="${id}"]`)].pop():null;like?like.after(tr):tb.append(tr);return tr}
-function fastRad(m){return rad($('#t-fast'),[celle(m.n,'Medisin','n'),celle(m.s,'Styrke','',m.fyll&&!m.s),...['Morgen','Middag','Kveld','Natt'].map((t,i)=>celle(m.d[i],t,'d',m.fyll&&m.fyll.includes(i))),celle(m.h,'Hvorfor'),celle(m.m,'Godt å vite')],m.id)}
+ const x=document.createElement('button');x.type='button';x.className='slett';x.textContent='×';x.setAttribute('aria-label','Fjern medisinen');x.onclick=()=>{tr.remove();grupper();oppdater()};celler[0].prepend(x);const like=id?[...tb.querySelectorAll(`tr[data-id="${id}"]`)].pop():null;like?like.after(tr):tb.append(tr);return tr}
+function fastRad(m){const tr=rad($('#t-fast'),[celle(m.n,'Medisin','n'),celle(m.s,'Styrke','',m.fyll&&!m.s),...['Morgen','Middag','Kveld','Natt'].map((t,i)=>celle(m.d[i],t,'d',m.fyll&&m.fyll.includes(i))),celle(m.h,'Hvorfor'),celle(m.m,'Godt å vite')],m.id);grupper();return tr}
 function behovRad(tb,m){return rad($(tb),[celle(m.n,'Medisin','n'),celle(m.s,'Styrke','',m.fyll&&!m.s),celle(m.b[0],'Slik tar du den','',m.fyll),celle(m.b[1],'Høyst per døgn','',m.fyll),celle(m.h,'Hvorfor'),celle(m.m,'Godt å vite')],m.id)}
-function kurRad(m){const tr=rad($('#t-kur'),[celle(m.n,'Medisin','n'),celle(m.s,'Styrke'),...['Dagen før','Kurdagen, før kur','Kurdagen, kveld','Dag 2','Dag 3','Dag 4'].map((t,i)=>{const td=celle(m.d[i],t,'d dose',m.krav&&m.krav.includes(i));const a=document.createElement('span');a.className='ant';td.append(a);return td}),celle(m.h,'Hvorfor')]);return tr}
+// Dosecelle: antall tabletter (stort), tidspunkt og mg (lite). mg er fasit når styrken endres.
+function sett(td,t){t=t||'';const[tab,tid,mg]=td.children,m=t.match(/^(\d+(?:[.,]\d+)?\s*mg)[,\s]*(.*)$/i),k=t.match(/^(\d+ kapsel)[,\s]*(.*)$/);
+ tab.textContent=m?'':k?k[1]:t;tid.textContent=m?m[2]:k?k[2]:'';mg.textContent=m?m[1]:''}
+function doseCelle(t,navn,krav){const td=celle('',navn,'d dose',krav);['tid','mg'].forEach(c=>{const e=document.createElement('div');e.contentEditable='true';e.className=c;e.setAttribute('role','textbox');e.setAttribute('aria-label',navn+(c==='tid'?', tidspunkt':', dose i mg'));td.append(e)});td.firstChild.className='tab';sett(td,t);return td}
+function kurRad(m){return rad($('#t-kur'),[celle(m.n,'Medisin','n'),celle(m.s,'Styrke'),...['Dagen før','Kurdagen, før kur','Kurdagen, kveld','Dag 2','Dag 3','Dag 4'].map((t,i)=>doseCelle(m.d[i],t,m.krav&&m.krav.includes(i))),celle(m.h,'Hvorfor')])}
 const tall=t=>parseFloat(t.replace(',','.'));
-function antall(tr){const st=tr.children[1].textContent.match(/^\s*(\d+(?:[.,]\d+)?)\s*mg\s*$/i);
- tr.querySelectorAll('.dose').forEach(td=>{const t=td.firstChild.textContent,a=td.querySelector('.ant'),m=t.match(/^\s*(\d+(?:[.,]\d+)?)\s*mg/i);a.textContent='';if(!st||!m||!tall(st[1]))return;const n=tall(m[1])/tall(st[1]);if(n<=0)return;
-  if(Math.abs(n*2-Math.round(n*2))>1e-9){a.textContent='går ikke opp med styrken';return}
-  const h=Math.floor(n),halv=n-h>.1;a.textContent='= '+(h||'')+(halv?'½':'')+' tabl.'+(/[×x]\s*\d|morgen og/i.test(t)?' hver gang':'')})}
+const EN=/^\s*(\d+(?:[.,]\d+)?)\s*mg\s*$/i,kom=n=>String(Math.round(n*100)/100).replace('.',',');
+function antall(tr,fra){const st=tr.children[1].textContent.match(EN),s=st?tall(st[1]):0;
+ tr.querySelectorAll('.dose').forEach(td=>{const[tab,,mg]=td.children;td.classList.remove('feil');
+  if(fra===tab){const m=tab.textContent.trim().match(/^(\d+(?:[.,]\d+)?)?\s*(½)?\s*(tabl.*)?$/i),n=m?(m[1]?tall(m[1]):0)+(m[2]?.5:0):0;mg.textContent=n&&s?kom(n*s)+' mg':'';return}
+  const m=mg.textContent.match(EN);if(!m){if(fra===mg&&!mg.textContent.trim())tab.textContent='';return}
+  const n=s?tall(m[1])/s:0,h=Math.floor(n+1e-9),halv=n-h>.1;
+  if(!n||Math.abs(n*2-Math.round(n*2))>1e-9){tab.textContent='';td.classList.add('feil');return}
+  tab.textContent=(h||'')+(halv?'½':'')+' tabl.'})}
 
 /* ---------- Kort 2 ---------- */
 const DEX='Deksametason',dKv='Kvalme',dHud='Kvalme og hudutslett',dAll='Allergi og kvalme';
@@ -292,7 +307,7 @@ const K={
   f:['Kurdefinisjonen har to ulike deksametasondoser før paklitaksel: 12 mg kvelden før + 8 mg om morgenen (høyst 20 mg samlet, endret 13.12.24), og 20 mg + 20 mg. Med Akynzeo er høyeste dose 12 mg. Dosen står derfor tom til du velger.'],
   valg:[['Bruk 12 mg + 8 mg',['12 mg kveld','8 mg morgen'],1],['Bruk 20 mg + 20 mg, med ondansetron i stedet for Akynzeo',['20 mg kveld','20 mg morgen'],0]]},
  doc:{fast:[dex(['8 mg morgen og kveld','8 mg morgen','8 mg','8 mg morgen og kveld'],'Allergi og væske i kroppen')],beh:[],bes:'Kuren inneholder alkohol. Ikke kjør bil rett etter kuren.',f:['Kurdefinisjonen har ingen forbehandling og ingen kvalmemedisin. Deksametason 8 mg × 2 i tre dager er fra Felleskatalogen.']},
- aco:{fast:[dex(['','8 mg'+FØR,'','8 mg','8 mg','Evt. 4–8 mg etter avtale']),akyn],beh:[ondB('dag 1 til 8'),afi],f:['Kurdefinisjonen gir ondansetron ved behov fra dag 1, samme dag som Akynzeo. Begge virker på samme måte. Vurder om ondansetron bør vente til dag 2 eller 3.']},
+ aco:{fast:[dex(['','8 mg'+FØR,'','8 mg','8 mg','Evt. 1–2 tabl. (4–8 mg) etter avtale']),akyn],beh:[ondB('dag 1 til 8'),afi],f:['Kurdefinisjonen gir ondansetron ved behov fra dag 1, samme dag som Akynzeo. Begge virker på samme måte. Vurder om ondansetron bør vente til dag 2 eller 3.']},
  io:{fast:[],beh:[],bes:'Du trenger ingen faste medisiner før denne behandlingen.'},
  tis:{fast:[],beh:[afi],bes:'Du trenger ingen faste medisiner før denne behandlingen.'},
  tom:{fast:[],beh:[]}
@@ -320,15 +335,15 @@ function velgKur(){const k=flat[$('#kurvalg').value],m=K[k[2]];
  $('#cyto').textContent=CYTO[k[0]]||'Ingen tekst om støttemedisiner i kurdefinisjonen.';
  const v=$('#v-kur');v.replaceChildren();const f=[...(m.f||[]),...(k[3]?[k[3]]:[])];
  if(f.length){const d=document.createElement('div');d.className='varsel';const b=document.createElement('b');b.textContent='Kontroller før utskrift';const u=document.createElement('ul');f.forEach(t=>{const l=document.createElement('li');l.textContent=t;u.append(l)});d.append(b,u);
-  (m.valg||[]).forEach(([t,ds,ak])=>{const kn=document.createElement('button');kn.type='button';kn.className='knapp';kn.style.margin='8px 8px 0 0';kn.textContent=t;kn.onclick=()=>{const rs=[...$('#t-kur').children],dx=rs.find(r=>r.children[0].textContent.includes(DEX));if(!dx)return;ds.forEach((x,i)=>dx.children[2+i].firstChild.textContent=x);
+  (m.valg||[]).forEach(([t,ds,ak])=>{const kn=document.createElement('button');kn.type='button';kn.className='knapp';kn.style.margin='8px 8px 0 0';kn.textContent=t;kn.onclick=()=>{const rs=[...$('#t-kur').children],dx=rs.find(r=>r.children[0].textContent.includes(DEX));if(!dx)return;ds.forEach((x,i)=>sett(dx.children[2+i],x));
     rs.filter(r=>/Akynzeo|Ondansetron/.test(r.children[0].textContent)).forEach(r=>r.remove());kurRad(ak?akyn:{n:'Ondansetron',s:'8 mg',d:['','8 mg morgen'],h:dKv});oppdater()};d.append(kn)});v.append(d)}
  oppdater()}
 
 /* ---------- Felles ---------- */
 function tomRad(tb,n,t){const b=$(tb);if(!b.children.length){const tr=document.createElement('tr');tr.className='tom';const td=document.createElement('td');td.colSpan=n;td.textContent=t;tr.append(td);b.append(tr)}}
-function oppdater(){
+function oppdater(fra){
  tomRad('#t-fast',8,'Ingen faste medisiner');tomRad('#t-behov',6,'Ingen medisiner ved behov');tomRad('#t-kur',9,'Ingen medisiner på faste dager');tomRad('#t-kbehov',6,'Ingen medisiner ved behov');
- $$('#t-kur tr:not(.tom)').forEach(antall);
+ $$('#t-kur tr:not(.tom)').forEach(t=>antall(t,fra));
  $$('td[data-krav]').forEach(td=>td.classList.toggle('mangler',!td.querySelector('[contenteditable]').textContent.trim()));
  const f1=n=>String(Math.round(n*100)/100).replace('.',',');
  const mg=t=>{const m=t.match(/(\d+(?:[.,]\d+)?)\s*(m?g)\b/i);return m?tall(m[1])*(m[2].toLowerCase()==='g'?1000:1):0};
@@ -364,8 +379,8 @@ $$('[data-skriv]').forEach(b=>b.onclick=()=>print());
 function datoer(){const v=$('#kurdato').value;$$('[data-dag]').forEach(s=>{if(!v){s.textContent='';return}const d=new Date(v+'T12:00');d.setDate(d.getDate()+ +s.dataset.dag);s.textContent=d.toLocaleDateString('nb-NO',{weekday:'short',day:'numeric',month:'short'})})}
 $('#kurdato').oninput=datoer;$('#kurvalg').onchange=velgKur;
 $('#dato').textContent=new Date().toLocaleDateString('nb-NO',{day:'2-digit',month:'2-digit',year:'numeric'});
-document.addEventListener('input',e=>{if(e.target.closest('.kort'))oppdater()});
-document.addEventListener('focusout',e=>{const td=e.target.closest?.('#t-fast td.d');if(!td)return;const t=e.target.textContent.trim();if(/^(\d+([.,]\d+)?|\d*½)$/.test(t)&&/mg|g$/.test(td.parentNode.children[1].textContent)){e.target.textContent=t+(/kapsel/.test(td.parentNode.children[0].textContent)?' kaps.':' tabl.');oppdater()}});
+document.addEventListener('input',e=>{if(e.target.closest('.kort'))oppdater(e.target)});
+document.addEventListener('focusout',e=>{if(e.target.matches?.('.dose .tab')&&/^(\d+([.,]\d+)?|\d*½)$/.test(e.target.textContent.trim())){e.target.textContent=e.target.textContent.trim()+' tabl.';return}const td=e.target.closest?.('#t-fast td.d');if(!td)return;const t=e.target.textContent.trim();if(/^(\d+([.,]\d+)?|\d*½)$/.test(t)&&/mg|g$/.test(td.parentNode.children[1].textContent)){e.target.textContent=t+(/kapsel/.test(td.parentNode.children[0].textContent)?' kaps.':' tabl.');oppdater()}});
 document.addEventListener('paste',e=>{if(!e.target.closest?.('[contenteditable]'))return;e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain').replace(/\s+/g,' '))});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.isContentEditable){e.preventDefault();e.target.blur()}});
 const beskjed={stotte:'',kur:null};let naa=null;
