@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Pasientens legemiddelkort – Lungemedisinsk avdeling, St. Olavs hospital</title>
+<style>
+:root{--ink:#16232f;--muted:#4b5b69;--line:#b4c1cc;--navy:#16384f;--accent:#0b5c8a;--soft:#e8f1f7;--bg:#eef2f5;--warn:#8a4b00;--warnbg:#fff6e5;--red:#a61b12;--redbg:#fdf0ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.45}
+a{color:var(--accent)}
+.side{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.side>h1{font-size:1.6rem;margin:4px 0}
+.faner{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0}
+.faner button{font:inherit;font-weight:600;padding:11px 18px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:#dde6ed;color:var(--ink);cursor:pointer}
+.faner button[aria-selected=true]{background:#fff;color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:0 8px 8px 8px;padding:16px 18px;margin-bottom:16px}
+.panel h2{font-size:1.1rem;margin:0 0 6px}
+.panel p{margin:6px 0}
+.valg{columns:2;column-gap:32px}@media(max-width:820px){.valg{columns:1}}.valg fieldset:not(:first-child){break-inside:avoid}
+.valg fieldset{border:0;padding:0;margin:6px 0;min-width:0}
+.valg legend{font-weight:700;color:var(--accent);padding:0;margin-bottom:2px}
+.med{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;padding:5px 0;border-bottom:1px solid #e3e9ee}
+.med span{flex:1 1 190px}.med.paa span{font-weight:700}.med.paa span::after{content:" ✓";color:var(--accent)}
+.pluss{font:inherit;font-size:.88rem;padding:5px 9px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--accent);cursor:pointer;white-space:nowrap}.pluss:hover{background:var(--soft);border-color:var(--accent)}
+.sum{margin:4px 0 0;font-size:.93rem}.sum b{color:var(--ink)}
+.rad{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;margin:8px 0}
+.rad label{font-weight:600;display:flex;flex-direction:column;gap:3px;min-width:0;max-width:100%}
+select,input[type=date]{font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:#fff;max-width:100%}
+.knapp{font:inherit;font-weight:600;padding:9px 16px;border-radius:6px;border:1px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer}
+.knapp.p{background:var(--accent);color:#fff}
+:focus-visible{outline:3px solid #c27700;outline-offset:1px}
+.varsel{background:var(--warnbg);border-left:4px solid #d98a00;border-radius:4px;padding:8px 12px;margin:10px 0}
+.varsel ul{margin:0;padding-left:18px}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600;color:var(--accent)}
+pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;background:#f5f7f9;border:1px solid var(--line);border-radius:6px;padding:10px;max-height:340px;overflow:auto}
+.liten{font-size:.88rem;color:var(--muted)}
+/* selve kortet */
+.rull{overflow-x:auto}
+.kort{background:#fff;border:1px solid var(--line);border-radius:4px;min-width:980px;padding:0 0 12px;box-shadow:0 2px 10px rgba(20,50,80,.12)}
+.topp{background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:14px 20px;border-bottom:5px solid #7fb6dd;border-radius:4px 4px 0 0}
+.topp .avs{border-left:3px solid #7fb6dd;padding-left:14px}
+.topp .hus{font-size:.9rem;letter-spacing:.02em;color:#d3e4f0}
+.topp .avd{font-size:1.25rem;font-weight:700;line-height:1.25}
+.topp .post{font-size:1rem;color:#d3e4f0}
+.topp .tit{text-align:right}
+.topp h2{margin:0;font-size:1.6rem;line-height:1.15;letter-spacing:-.01em}
+.topp .und{font-size:1rem;color:#d3e4f0}
+.inn{padding:0 20px}
+.felt{display:grid;grid-template-columns:2fr 1.1fr 2fr 1.1fr;gap:8px 16px;margin:12px 0 4px}
+.felt>div{border-bottom:1.5px solid var(--ink);display:flex;gap:6px;align-items:baseline;min-width:0}
+.felt b{font-size:.82rem;white-space:nowrap;color:var(--muted)}
+.kort .d{padding-left:3px;padding-right:3px}
+[contenteditable]{min-width:1.5em;min-height:1.35em;border-radius:3px;cursor:text;overflow-wrap:anywhere}
+.felt [contenteditable]{flex:1}
+[contenteditable]:hover{background:#f1f7fb}
+[contenteditable]:focus{background:#e3f0f9;outline:2px solid var(--accent)}
+.kort h3{font-size:1.05rem;margin:14px 0 4px;color:var(--accent)}
+.kort table{border-collapse:collapse;width:100%;font-size:.93rem;table-layout:fixed}
+.kort th,.kort td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+.kort th{background:var(--soft);font-size:.82rem;line-height:1.25}
+.kort th small{display:block;font-weight:500;color:var(--muted)}
+.kort .d{text-align:center}
+.kort td.n{font-weight:700}
+.kort .d [contenteditable]{font-weight:700}
+.ant{display:block;font-size:.8rem;color:var(--muted)}
+.mangler{background:var(--warnbg)}
+.slett{float:right;border:0;background:none;color:var(--red);font-size:1.1rem;line-height:1;cursor:pointer;padding:2px 4px}
+.tom td{color:var(--muted);font-style:italic}
+.bunn{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin-top:14px}
+.boks{border:1.5px solid var(--red);background:var(--redbg);border-radius:6px;padding:8px 12px}
+.boks.b{border-color:var(--accent);background:var(--soft)}
+.boks h3{margin:0 0 2px;color:var(--red)}.boks.b h3{color:var(--accent)}
+.boks p,.boks ul{margin:2px 0}.boks ul{padding-left:18px}
+.tlf{display:flex;gap:6px}.tlf [contenteditable]{flex:1;border-bottom:1px solid var(--ink);font-weight:700}
+.fot{font-size:.82rem;color:var(--muted);margin-top:8px}
+.beskjed{border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-top:10px;display:flex;gap:8px}
+.beskjed [contenteditable]{flex:1}
+[hidden]{display:none!important}
+@media(max-width:600px){.side{padding:12px 10px 40px}.panel{padding:12px}}
+@page{size:A4 landscape;margin:7mm 9mm}
+.stotte .felt{grid-template-columns:1.9fr 1fr 1.7fr 1fr 1.4fr}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff;font-family:Arial,Helvetica,sans-serif;font-size:10.5pt;line-height:1.2}
+ .skjerm,.slett{display:none!important}
+ .side{max-width:none;padding:0}.rull{overflow:visible}
+ .kort{border:0;box-shadow:none;min-width:0;padding:0}.inn{padding:0}
+ .topp{padding:6pt 12pt;border-radius:0}.topp h2{font-size:18pt}.topp .avd{font-size:13pt}
+ .felt{margin:7pt 0 2pt;gap:4pt 12pt}.kort h3{margin:6pt 0 2pt;break-after:avoid}.kort th,.kort td{padding:2pt 5pt}.boks h3{margin:0 0 1pt}
+ .kort table{font-size:10pt}.kort th,.liten,.fot{font-size:8.8pt}.ant{font-size:9pt}
+ .bunn{margin-top:5pt}.boks{padding:3pt 9pt}.fot{margin-top:3pt}.beskjed{margin-top:5pt;padding:3pt 9pt}
+ tr,.boks,.bunn,.beskjed{break-inside:avoid}thead{display:table-header-group}
+ .mangler{background:#fff}[contenteditable]{outline:0!important;background:none!important}
+}
+</style>
+</head>
+<body>
+<div class="skjerm"><nav class="gn" aria-label="Fagressurser"><style>
+.gn{background:#0f2535;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1}
+.gn ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1180px;display:flex;flex-wrap:wrap;align-items:stretch;gap:0}
+.gn li{margin:0;display:flex;align-items:stretch}
+.gn a{display:flex;align-items:center;padding:9px 13px;color:#9bb8cc;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.gn a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.gn a[aria-current="page"]{color:#fff;font-weight:700;border-bottom-color:#7fb6dd;background:rgba(255,255,255,.04)}
+.gn a[aria-current="section"]{color:#dce9f2;font-weight:600;border-bottom-color:#4a90c4}
+.gn .sep{display:flex;align-items:center;padding:0 2px;color:#2a4a60;font-size:18px;user-select:none}
+.gn .sub{font-size:13px;padding:9px 11px}
+.gn a[aria-current="page"].sub{color:#fff;background:#1a3a5c;border-bottom-color:#7fb6dd;border-radius:4px 4px 0 0}
+@media print{.gn{display:none}}
+</style><ul><li><a href="https://holeira.github.io/Fagressurser/" >Fagressurser</a></li><li><a href="https://holeira.github.io/Lungekreft/" aria-current="section">Lungekreft</a></li><li class="sep" aria-hidden="true">›</li><li><a href="https://holeira.github.io/Lungekreft/biomarkorer/" class="sub" >Biomarkører</a></li><li><a href="https://holeira.github.io/Lungekreft/immunterapi/" class="sub" >Immunterapibivirkninger</a></li><li><a href="https://holeira.github.io/Lungekreft/medikamenter/" class="sub" >Medikamentell behandling</a></li><li><a href="https://holeira.github.io/Lungekreft/bivirkninger/" class="sub">Bivirkninger</a></li><li><a href="https://holeira.github.io/Lungekreft/studier/" class="sub" >Lungekreftstudier</a></li><li><a href="https://holeira.github.io/Lungekreft/mesoteliom/" class="sub">Mesoteliom</a></li><li><a href="https://holeira.github.io/Lungekreft/yrkessykdom/" class="sub">Yrkessykdom</a></li><li><a aria-current="page" href="https://holeira.github.io/Lungekreft/legemiddelkort/" class="sub">Legemiddelkort</a></li><li><a href="https://holeira.github.io/Lungeinfeksjoner/" >Lungeinfeksjoner</a></li><li><a href="https://holeira.github.io/ILD/" >ILD</a></li><li><a href="https://holeira.github.io/Lungeemboli/">Lungeemboli</a></li><li><a href="https://holeira.github.io/Gass-og-CBRNE/">Gass og CBRNE</a></li><li><a href="https://holeira.github.io/Pleura/">Pleura</a></li></ul></nav><nav aria-label="Sider" class="sitenav"><style>
+.sitenav{background:#16384f;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.3}
+.sitenav ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1180px;display:flex;flex-wrap:wrap;gap:2px}
+.sitenav li{margin:0}
+.sitenav a{display:block;padding:10px 14px;color:#dce9f2;text-decoration:none;border-bottom:3px solid transparent}
+.sitenav a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.sitenav a[aria-current="page"]{color:#fff;font-weight:600;border-bottom-color:#7fb6dd}
+.sitenav a:focus-visible{outline:2px solid #7fb6dd;outline-offset:-2px}
+@media print{.sitenav{display:none}}
+</style><ul><li><a data-sn="portal" href="https://holeira.github.io/Lungekreft/">Arbeidsportal</a></li><li><a data-sn="biomarkorer" href="https://holeira.github.io/Lungekreft/biomarkorer/">Biomarkører og målrettet behandling</a></li><li><a data-sn="immunterapi" href="https://holeira.github.io/Lungekreft/immunterapi/">Immunterapibivirkninger</a></li><li><a data-sn="medikamenter" href="https://holeira.github.io/Lungekreft/medikamenter/">Medikamentell behandling</a></li><li><a data-sn="bivirkninger" href="https://holeira.github.io/Lungekreft/bivirkninger/">Bivirkninger og komplikasjoner</a></li><li><a data-sn="studier" href="https://holeira.github.io/Lungekreft/studier/">Lungekreftstudier</a></li><li><a data-sn="mesoteliom" href="https://holeira.github.io/Lungekreft/mesoteliom/">Mesoteliom</a></li><li><a data-sn="yrkessykdom" href="https://holeira.github.io/Lungekreft/yrkessykdom/">Yrkessykdom</a></li><li><a aria-current="page" data-sn="legemiddelkort" href="https://holeira.github.io/Lungekreft/legemiddelkort/">Legemiddelkort</a></li></ul></nav></div>
+<main class="side">
+<h1 class="skjerm">Pasientens legemiddelkort</h1>
+<p class="ki-varsel skjerm" role="note" style="color:#b42318;background:#fef3f2;border-left:4px solid #d92d20;border-radius:4px;padding:6px 10px;margin:6px 0 10px;font-size:14px;font-weight:600">⚠ Laget med hjelp av KI. Vurder kvaliteten og påliteligheten til innholdet før du bruker det. Kontroller ved å sjekke kildene.</p>
+<p class="skjerm">For lege og sykepleier. Velg medisiner eller kur, rett det som skal rettes, og skriv ut til pasienten. Alt på kortet kan endres ved å klikke på teksten. Det du skriver, blir bare i nettleseren din og forsvinner når du lukker siden.</p>
+
+<div class="faner skjerm" role="tablist" aria-label="Velg kort">
+<button type="button" role="tab" id="f-stotte" aria-controls="p-stotte" aria-selected="true">Smerte og støttemedisiner</button>
+<button type="button" role="tab" id="f-kur" aria-controls="p-kur" aria-selected="false">Medisiner rundt kuren</button>
+</div>
+
+<div class="panel skjerm" id="p-stotte" role="tabpanel" aria-labelledby="f-stotte">
+<h2>Velg medisinene pasienten skal ha</h2>
+<p class="liten">Trykk på styrken for å legge medisinen på kortet. Du kan legge til samme medisin flere ganger, for eksempel oksykodon depot 10 mg og 5 mg, og samlet dose regnes ut. Opioider, gabapentin, ibuprofen og oksazepam har ingen ferdig dose. Skriv bare antall tabletter i de gule feltene.</p>
+<div class="valg" id="valg"></div>
+<div class="sum" id="sumskjerm" role="status"></div>
+<div class="varsel" id="v-stotte" role="status" hidden></div>
+<div class="rad"><button type="button" class="knapp" data-ny="fast">+ Egen fast medisin</button><button type="button" class="knapp" data-ny="behov">+ Egen medisin ved behov</button><button type="button" class="knapp" id="tom">Tøm kortet</button><button type="button" class="knapp p" data-skriv>Skriv ut</button></div>
+</div>
+
+<div class="panel skjerm" id="p-kur" role="tabpanel" aria-labelledby="f-kur" hidden>
+<h2>Velg kur</h2>
+<div class="rad"><label>Kur <select id="kurvalg"></select></label><label>Dato for kuren <input type="date" id="kurdato"></label></div>
+<div id="v-kur"></div>
+<details><summary>Teksten i kurdefinisjonen (Cytodose)</summary><pre id="cyto"></pre></details>
+<p class="liten">Bytter du kur, fylles medisinene ut på nytt. Antall tabletter regnes ut fra styrken, så rett styrken hvis pasienten har fått en annen.</p>
+<div class="rad"><button type="button" class="knapp" data-ny="kur">+ Medisin på faste dager</button><button type="button" class="knapp" data-ny="kbehov">+ Medisin ved behov</button><button type="button" class="knapp p" data-skriv>Skriv ut</button></div>
+</div>
+
+<div class="rull"><article class="kort" aria-label="Kortet som skrives ut">
+<header class="topp"><div class="avs"><div class="hus">St. Olavs hospital</div><div class="avd">Lungemedisinsk avdeling</div><div class="post">Dagposten</div></div>
+<div class="tit"><h2>Mitt legemiddelkort</h2><div class="und" id="undertittel"></div></div></header>
+<div class="inn">
+<div class="felt">
+<div><b>Navn</b><span contenteditable aria-label="Navn"></span></div><div><b>Født</b><span contenteditable aria-label="Fødselsdato"></span></div><div><b>Allergier / CAVE</b><span contenteditable aria-label="Allergier"></span></div><div><b>Dato</b><span contenteditable aria-label="Dato for kortet" id="dato"></span></div>
+<div data-kun="kur"><b>Kur</b><span contenteditable aria-label="Navn på kuren" id="kurnavn"></span></div><div data-kun="kur"><b>Kur nr.</b><span contenteditable aria-label="Kur nummer"></span></div>
+<div><b>Fylt ut av</b><span contenteditable aria-label="Fylt ut av"></span></div>
+</div>
+
+<div data-kun="stotte">
+<h3>Faste medisiner: tas hver dag</h3>
+<table><colgroup><col style="width:20%"><col style="width:8.5%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:13%"><col></colgroup>
+<thead><tr><th>Medisin</th><th>Styrke</th><th class="d">Morgen</th><th class="d">Middag</th><th class="d">Kveld</th><th class="d">Natt</th><th>Hvorfor</th><th>Godt å vite</th></tr></thead><tbody id="t-fast"></tbody></table>
+<div class="sum" id="sumkort"></div>
+<h3>Medisiner ved behov: tas bare når du trenger dem</h3>
+<table><colgroup><col style="width:20%"><col style="width:8.5%"><col style="width:20%"><col style="width:12%"><col style="width:13%"><col></colgroup>
+<thead><tr><th>Medisin</th><th>Styrke</th><th>Slik tar du den</th><th>Høyst per døgn</th><th>Hvorfor</th><th>Godt å vite</th></tr></thead><tbody id="t-behov"></tbody></table>
+</div>
+
+<div data-kun="kur">
+<div id="vit"><h3>Vitaminer: start før første kur</h3>
+<table><colgroup><col style="width:12%"><col style="width:7%"><col><col style="width:19%"></colgroup><thead><tr><th>Medisin</th><th>Styrke</th><th>Slik tar du den</th><th>Hvorfor</th></tr></thead><tbody id="t-vit"></tbody></table></div>
+<h3>Medisiner på faste dager</h3>
+<table><colgroup><col style="width:17%"><col style="width:7%"><col style="width:10%"><col style="width:10.5%"><col style="width:10%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col></colgroup>
+<thead><tr><th>Medisin</th><th>Styrke</th><th class="d">Dagen før<small data-dag="-1"></small></th><th class="d">Kurdagen, før kur<small data-dag="0"></small></th><th class="d">Kurdagen, kveld<small data-dag="0"></small></th><th class="d">Dag 2<small data-dag="1"></small></th><th class="d">Dag 3<small data-dag="2"></small></th><th class="d">Dag 4<small data-dag="3"></small></th><th>Hvorfor</th></tr></thead><tbody id="t-kur"></tbody></table>
+<h3>Ved behov</h3>
+<table><colgroup><col style="width:17%"><col style="width:7%"><col style="width:20.5%"><col style="width:12%"><col style="width:12%"><col></colgroup>
+<thead><tr><th>Medisin</th><th>Styrke</th><th>Slik tar du den</th><th>Høyst per døgn</th><th>Hvorfor</th><th>Godt å vite</th></tr></thead><tbody id="t-kbehov"></tbody></table>
+</div>
+
+<div class="beskjed"><b>Beskjed til deg:</b><span contenteditable aria-label="Beskjed til pasienten" id="beskjed"></span></div>
+<div class="bunn">
+<div class="boks"><h3>Ring oss med en gang hvis du</h3><ul>
+<li>har <b>38,3 °C eller mer</b>, eller 38,0 °C i over en time, eller får frostanfall</li>
+<li>blir tungpustet, får diaré som ikke gir seg, eller utslett som brer seg</li>
+<li>kaster opp medisinene, eller ikke får i deg drikke</li></ul>
+<p>Mål temperaturen <b>før</b> du tar paracetamol. Paracetamol og deksametason kan skjule feber. Ring også hvis du føler deg syk uten feber.</p></div>
+<div class="boks b"><h3>Hvem ringer du?</h3>
+<div class="tlf">Dagposten, dagtid: <span contenteditable aria-label="Telefon til Dagposten" id="tlf"></span></div>
+<div>St. Olavs hospital, sentralbord: <b>72 57 30 00</b></div>
+<div>Legevakt: <b>116 117</b> &nbsp; Akutt fare for liv: <b>113</b></div></div>
+</div>
+<p class="fot">Kortet viser bare medisinene som står her. Det erstatter ikke legemiddellisten din. Fortsett med de andre medisinene dine hvis vi ikke har sagt noe annet, og vis kortet til fastlegen, hjemmesykepleien og apoteket.</p>
+</div></article></div>
+
+<section class="panel skjerm" id="kilder" style="border-radius:8px;margin-top:18px"><h2>Kilder og forbehold</h2>
+<ul>
+<li>Medisiner rundt kuren: kurdefinisjonene for St. Olavs hospital (Cytodose, HMN), se <a href="https://holeira.github.io/Lungekreft/medikamenter/">Medikamentell behandling</a>. Docetaksel har ingen forbehandling i Cytodose. Dosen der er fra Felleskatalogen.</li>
+<li>Felleskatalogen, lest 30. desember 2026: <a href="https://www.felleskatalogen.no/medisin/paracet-karo-pharma-562628">paracetamol</a>, <a href="https://www.felleskatalogen.no/medisin/movicol-norgine-641849">makrogol</a>, <a href="https://www.felleskatalogen.no/medisin/laxoberal-opella-healthcare-560860">natriumpikosulfat</a>, <a href="https://www.felleskatalogen.no/medisin/somac-takeda-564029">pantoprazol</a>, <a href="https://www.felleskatalogen.no/medisin/gaviscon-nordic-drugs-559574">Gaviscon</a>, <a href="https://www.felleskatalogen.no/medisin/afipran-orifarm-healthcare-545798">metoklopramid</a>, <a href="https://www.felleskatalogen.no/medisin/pasienter/pil-zofran-sandoz-683475">ondansetron</a>, <a href="https://www.felleskatalogen.no/medisin/akynzeo-helsinn-birex-pharmaceuticals-613536">Akynzeo</a>, <a href="https://www.felleskatalogen.no/medisin/imodium-mcneil-560028">loperamid</a>, <a href="https://www.felleskatalogen.no/medisin/imovane-sanofi-aventis-560033">zopiklon</a>, <a href="https://www.felleskatalogen.no/medisin/circadin-neurim-547516">melatonin</a>, <a href="https://www.felleskatalogen.no/medisin/hydrokortison-evolan-evolan-pharma-559888">hydrokortison</a>, <a href="https://www.felleskatalogen.no/medisin/pasienter/pil-cetirizin-sandoz-sandoz-569542">cetirizin</a>, <a href="https://www.felleskatalogen.no/medisin/nystimex-rph-pharmaceuticals-596281">nystatin</a>, <a href="https://www.felleskatalogen.no/medisin/cosylan-viatris-547676">etylmorfin</a>, <a href="https://www.felleskatalogen.no/medisin/pinex-forte-teva-562841">Pinex Forte</a>, <a href="https://www.felleskatalogen.no/medisin/oxycontin-mundipharma-562548">OxyContin</a>, <a href="https://www.felleskatalogen.no/medisin/oxynorm-mundipharma-562551">OxyNorm</a>, <a href="https://www.felleskatalogen.no/medisin/targiniq-mundipharma-564421">Targiniq</a>, <a href="https://www.felleskatalogen.no/medisin/dolcontin-mundipharma-548098">Dolcontin</a>, <a href="https://www.felleskatalogen.no/medisin/morfin-orifarm-healthcare-561671">morfin</a>, <a href="https://www.felleskatalogen.no/medisin/pepcid-mcneil-562735">famotidin</a>.</li>
+<li>Avføringsmiddel ved opioid, og omregning mellom oksykodon og morfin: <a href="https://www.helsedirektoratet.no/retningslinjer/palliasjon-i-kreftomsorgen-handlingsprogram/symptomer-og-tilstander/obstipasjon">Helsedirektoratet, palliasjon i kreftomsorgen</a>. Doksysyklin ved utslett og febergrensene følger sidene Medikamentell behandling og Bivirkninger.</li>
+</ul></section>
+</main>
+<script type="application/json" id="cyto-utdrag">{"ACO": "Versjon 0.6\n\nKVALMEPROFYLAKSE\nDag 1:\n1 time før kurstart:\nTbl Akynzeo 300mg/0,5 mg. p.o.\nTbl Dexametason 8 mg evt i.v.\nDag 2: \nTb. Dexametason 8 mg. x 1 evt. i.v.\nDag 3:\nTbl Dexametason 8 mg x 1 evt i.v.\nDag 4:\nEvt\nTbl Dexametason 4- 8 mg x 1 etter avtale med lege/spl.\nVed behov:\nTbl Ondansetron 8 mg x 2  dag 1 til 8.\nTabl Afipran 10 mg. Max 3 tabl pr døgn i inntil 5 dager.\nVurder evt ekstra væske hvis pasienten er kvalm.", "Atezolizumab s.c.-Karboplatin-Etoposid": "Versjon 0.1\n\nKVALMEPROFYLAKSE\nDag 1:\n1 time før kurstart:\nTbl Ondansetron 16 mg p.o evt i.v.\nTbl Dexametason 8 mg p.o. evt i.v.\nDag 2:\nTbl Dexametason 8 mg p.o.\nDag 3:\nTbl Dexametason 8 mg p.o.\nDag 4:\nTbl Dexametason 8 mg p.o.\nVed behov:\nTbl Ondansetron 8 mg x 2  dag 2-3.\nTbl Afipran 10 mg. Max 3 tabl pr døgn i inntil 5 dager.\nVurder ekstra væske hvis pasienten er kvalm.", "Cemiplimab-Paklitaksel-Karboplatin": "Versjon 0.2\n\nGenerell informasjon (utdrag)\nPREMEDIKASJON:\nKvelden før kur:\n- deksametason 20 mg po.\n- pantoprazol 40 mg po\nMorgenen før kur:\n- deksametason 20 mg po\n- pantoprazol 40 mg po\n- cetirizin 10 mg po\n- famotidin 20 mg po\n- ondansetron 8 mg po (ev. netupitant/palonosetron)\nMorgenen etter kur:\n- deksametason 8 mg po»\nNB! Premedikasjon gis primært p.o. Hvis infusjonsrelaterte reaksjoner, vurder overgang til premedikasjon i.v. ved neste kur.\nPremedikasjon i.v. gis 30 minutter før kur.\n- Ved økt risiko for kvalme eller ved gjennombruddskvalme: Vurder deksametason 8mg x 1 på dag 2 og/eller Olanzapin 5-10mg.\n- Ved behov: Tabl Afipran 10 mg.  Max 3 tabl pr døgn i inntil 5 dager.\n\nSykepleierkommentar (utdrag)\nHUSK PREMEDIKASJON FØR PaklitaxeL!", "Cemiplimab-Pemetrexed-Karboplatin": "Versjon 0.1\n\nGenerell informasjon (utdrag)\nPREMEDIKASJON FØR PEMETRXED:\nVitamin B12 depot (hydroksokobalamin) 1 mg  intramuskulært x 1, minst 5 dager før første kur med pemetreksed, gjentas hver 9. uke til 21 dager etter kuravslutning.\nFolsyre 0,4 mg po x 1 fra minst 5 dager før start av pemetreksed, kontinuerlig behandling så lenge det gis pemetreksed, avsluttes 21 dager etter kuravslutning.\nSteroider tilsvarende deksametason 4 mg kvelden før kur, morgen og kveld kurdagen og dagen etter. Forebygger allergiske plager.\n\nKVALMEPROFYLAKSE\nPremedisinering: \nFor å redusere insidens og alvorlighetsgrad av hudreaksjoner bør et kortikosteroid gis dagen før, samme dagen, samt dagen etter Pemetrexedadministrering.\nDagen før: Dexametason 8 mg p.o.\nModerat/høy emetogenisitet\nDag 1:\n1 time før kurstart:\nTbl Ondansetron 16 mg p.o evt i.v.\nTbl Dexametason 8 mg p.o. evt i.v.\nDag 2:\nTbl Dexametason 8 mg p.o.\nDag 3:\nTbl Dexametason 8 mg p.o\nVed behov:\nTabl Afipran 10 mg.  Max 3 tabl pr døgn i inntil 5 dager.\nVurder evt ekstra væske hvis pasienten er kvalm.", "Cemiplimab-Pemetrexed": "Versjon 0.2\n\nGenerell informasjon (utdrag)\nPREMEDIKASJON FØR PEMETRXED:\nVitamin B12 depot (hydroksokobalamin) 1 mg  intramuskulært x 1, minst 5 dager før første kur med pemetreksed, gjentas hver 9. uke til 21 dager etter kuravslutning.\nFolsyre 0,4 mg po x 1 fra minst 5 dager før start av pemetreksed, kontinuerlig behandling så lenge det gis pemetreksed, avsluttes 21 dager etter kuravslutning.\nSteroider tilsvarende deksametason 4 mg kvelden før kur, morgen og kveld kurdagen og dagen etter. Forebygger allergiske plager.\n\nKVALMEPROFYLAKSE\nPremedisinering: \nFor å redusere insidens og alvorlighetsgrad av hudreaksjoner bør et kortikosteroid gis dagen før, samme dagen, samt dagen etter pemetrexedadministrering.\nDexametason 8 mg p.o. dagen før,samme dag og dagen etter.\nModerat/høy emetogenisitet.\nDag 1:\n1 time før kurstart:\nTbl Dexametason 8 mg p.o. evt i.v.\nDag 2:\nTbl Dexametason 8 mg p.o.\nDag 3:\nTbl Dexametason 8 mg p.o\nVed behov:\nTabl Afipran 10 mg.  Max 3 tabl pr døgn i inntil 5 dager.\nVurder evt ekstra væske hvis pasienten er kvalm.", "Karboplatin AUC 6-Pemetrexed": "Versjon 0.3\n\nGenerell informasjon (utdrag)\nNB ! Pas. skal ha fått inj. B12 og tbl. folinsyre 1 mg 1 uke før1. kur..\n1000ug B12 x 1 i.m.    Senere hver 9. uke.\nFolinsyre 1 mg hver dag, med oppstart 7 -  14 dager før kur.\n\nKVALMEPROFYLAKSE\nPremedisinering: \nFor å redusere insidens og alvorlighetsgrad av hudreaksjoner bør et kortikosteroid gis dagen før, samme dagen, samt dagen etter pemetrexed-administrering.\nI denne kuren inngår dette i kvalmeregimet.\nDagen før kur: Dexametason 8 mg p.o.\nDag 1:\n1 time før kurstart:\nTbl Ondansetron 16 mg p.o evt i.v.\nTbl Dexametason 8 mg p.o. evt i.v.\nDag 2:\nTbl Dexametason 8 mg p.o.\nDag 3:\nTbl Dexametason 8 mg p.o\nVed behov:\nTbl Ondansetron 8 mg x 2  dag 2-3.\nTabl Afipran 10 mg.  Max 3 tabl pr døgn i inntil 5 dager.\nVurder evt ekstra væske hvis pasienten er kvalm.", "Karboplatin-Etoposid, kurativ beh.": "Versjon 0.13\n\nKVALMEPROFYLAKSE\nDag 1:\n1 time før kurstart:\nTbl Ondansetron 16 mg p.o evt i.v.\nTbl Dexametason 8 mg p.o. evt i.v.\nDag 2:\nTbl Dexametason 8 mg p.o.\nDag 3:\nTbl Dexametason 8 mg p.o.\nVed behov:\nTbl Ondansetron 8 mg x 2  dag 2-4.\nTabl Afipran 10 mg.  Max 3 tabl pr døgn i inntil 5 dager.\nVurder evt ekstra væske hvis pasienten er kvalm.", "Karboplatin-Etoposid, palliativ beh.": "Versjon 0.16\n\nKVALMEPROFYLAKSE\nDag 1:\n1 time før kurstart:\nTbl Ondansetron 16 mg p.o evt i.v.\nTbl Dexametason 8 mg p.o. evt i.v.\nDag 2:\nTbl Dexametason 8 mg p.o.\nDag 3:\nTbl Dexametason 8 mg p.o.\nDag 4:\nTbl Dexametason 8 mg p.o.\nVed behov:\nTbl Ondansetron 8 mg x 2  dag 2 - 4.\nTabl Afipran 10 mg.  Max 3 tabl pr døgn i inntil 5 dager.\nVurder evt ekstra væske hvis pasienten er kvalm.", "Karboplatin-Pemetrexed": "Versjon 0.12\n\nGenerell informasjon (utdrag)\nNB ! Pas. skal ha fått inj. B12 og tbl. folinsyre 1 mg 1 uke før1. kur..\n1000ug B12 x 1 i.m.    Senere hver 9. uke.\nFolinsyre 1 mg hver dag, med oppstart 7 -  14 dager før kur.\n\nKVALMEPROFYLAKSE\nPremedisinering: \nFor å redusere insidens og alvorlighetsgrad av hudreaksjoner bør et kortikosteroid gis dagen før, samme dagen, samt dagen etter pemetrexed-administrering. \nI denne kuren inngår dette i kvalmeregimet.\nDagen før kur: Dexametason 8 mg p.o.\nDag 1:\n1 time før kurstart:\nTbl Ondansetron 16 mg p.o evt i.v.\nTbl Dexametason 8 mg p.o. evt i.v.\nDag 2:\nTbl Dexametason 8 mg p.o.\nDag 3:\nTbl Dexametason 8 mg p.o\nVed behov:\nTbl Ondansetron 8 mg x 2  dag 2-3.\nTabl Afipran 10 mg.  Max 3 tabl pr døgn i inntil 5 dager.\nVurder evt ekstra væske hvis pasienten er kvalm.", "Nivolumab-Gemcitabin-Karboplatin dag 1": "Versjon 0.5\n\nKVALMEPROFYLAKSE\nDag 1:\n1 time før kurstart:\nTbl Ondansetron 16 mg p.o evt i.v.\nTbl Dexametason 8 mg p.o. evt i.v.\nDag 2:\nTbl Dexametason 8 mg p.o.\nDag 3:\nTbl Dexametason 8 mg p.o\nVed behov:\nTbl Ondansetron 8 mg x 2  dag 2-3.\nTabl Afipran 10 mg.  Max 3 tabl pr døgn i inntil 5 dager.\nVurder evt ekstra væske hvis pasienten er kvalm.\nekstra i.v.", "Nivolumab-Gemcitabin-Karboplatin dag 8": "Versjon 0.2\n\nKVALMEPROFYLAKSE\nDag 1:\nTbl Dexametason 8 mg evt i.v.", "Nivolumab-Paklitaxel-Karboplatin": "Versjon 0.7\n\nKVALMEPROFYLAKSE\nDag 1:\n1 time før kurstart:\nTbl Akynzeo 300mg/0,5 mg. p.o.\nTbl Dexametason 8 mg p.o. evt i.v. MINUS DENNE HVS PASIENTEN HER TATT PREMED FØR PAKLITAXEL.\nDag 2:\nTbl Dexametason 8 mg p.o.\nDag 3:\nTbl Dexametason 8 mg p.o\nVed behov:\nTbl Ondansetron 8 mg x 2  dag 2-3.\nTabl Afipran 10 mg.  Max 3 tabl pr døgn i inntil 5 dager.\nVurder evt ekstra væske hvis pasienten er kvalm.\n\nALLERGIPROSEDYRE\nPREMEDIKASJON:\nIngen premedikasjon før nivolumab. \nFør paklitaksel:\nDeksametason 12 mg kvelden før kur og 8 mg om morgenen kurdagen. \nDersom pas ikke har tatt kveldsdosen, tas 20 mg på morgenen kurdagen. \nDersom både morgen- og kveldsdose deksametason er glemt, gis deksametason 20 mg iv minst 1 time før kur.\nAntihistamin, f.eks. cetirizin 10 mg po eller deksklorfeniramin 5 mg iv.\nH2-blokker, f.eks famotidin 20 mg po/iv.\nNB: Dosen deksametason er nylig endret (13.12.24) til maksimalt 20 mg grunnet kombinasjon med PD1/PDL-1 hemmer.\n\nSykepleierkommentar (utdrag)\nFORBEHANDLING:\nKvelden før kur: deksametason 20 mg po, pantoprazol 40 mg po..\nMorgenen før kur: deksametason 20 mg po, pantoprazol 40 mg po, cetirizin 10 mg po, famotidin 20 mg po, ondansetron 8 mg po (ev. Akynzeo).\nNb! max 12 mg dexametason ved bruk av Akynzeo.\nNB! Premedikasjon gis primært p.o. Hvis infusjonsrelaterte reaksjoner, vurder overgang til premedikasjon i.v. ved neste kur.\nPremedikasjon i.v. gis 30 minutter før kur. er vevstoksisk. Risiko for vevsnekrose ved ekstravasering. Ved mistanke om ekstravasering skal lege kontaktes umiddelbart. Se aktuell EQS-prosedyre.", "Nivolumab-Pemetrexed-Karboplatin": "Versjon 0.4\n\nGenerell informasjon (utdrag)\nNB ! Pas. skal ha fått inj. B12 og tbl. folinsyre 1 mg 1 uke før1. kur.\n1000 ug B12 x 1 i.m. Senere hver 9. uke.\nFolinsyre 1 mg hver dag, med oppstart 7-14 dager før kur.\n\nKVALMEPROFYLAKSE\nPremedisinering: \nFor å redusere insidens og alvorlighetsgrad av hudreaksjoner bør et kortikosteroid gis dagen før, samme dagen, samt dagen etter pemetrexedadministrering. (I denne kuren inngår dette i kvalmeprofylaksen).\nDagen før kur: Dexametason 8 mg p.o.\nDag 1:\n1 time før kurstart:\nTbl Ondansetron 16 mg p.o evt i.v.\nTbl Dexametason 8 mg p.o. evt i.v.\nDag 2:\nTbl Dexametason 8 mg p.o.\nDag 3:\nTbl Dexametason 8 mg p.o\nVed behov:\nTbl Ondansetron 8 mg x 2  dag 2-3.\nTabl Afipran 10 mg.  Max 3 tabl pr døgn i inntil 5 dager.\nVurder evt ekstra væske hvis pasienten er kvalm.\n\nLegekommentar (utdrag)\nNB ! Pas. skal ha fått inj. B12 og tbl. folinsyre 1 mg 1 uke før1. kur.\n1000 ug B12 x 1 i.m. Senere hver 9. uke.\nFolinsyre 1 mg hver dag, med oppstart 7 -  14 dager før kur.", "Pembrolizumab 2 mg/kg hver 3. uke": "Versjon 0.5\n\nKVALMEPROFYLAKSE\nIkke behov for kvalmeprofylakse.", "Pembrolizumab 2 mg/kg-Paklitaxel-karboplatin": "Versjon 0.1\n\nKVALMEPROFYLAKSE\nDag 1:\nTbl Ondansetron 8 mg x 2. (Evt Akynzeo).\nDag 2:\nTbl Dexametason 8 mg p.o.\nVed behov:\nTabl Afipran 10 mg.  Max 3 tabl pr døgn i inntil 5 dager.\nVurder evt ekstra væske hvis pasienten er kvalm.\n\nGenerell informasjon (utdrag)\nFORBEHANDLING:\nKvelden før kur: deksametason 20 mg po, pantoprazol 40 mg po..\nMorgenen før kur: deksametason 20 mg po, pantoprazol 40 mg po, cetirizin 10 mg po, famotidin 20 mg po.\nNB! Premedikasjon gis primært p.o. Hvis infusjonsrelaterte reaksjoner, vurder overgang til premedikasjon i.v. ved neste kur.\nPremedikasjon i.v. gis 30 minutter før kur.\n\nSykepleierkommentar (utdrag)\nFORBEHANDLING:\nKvelden før kur: deksametason 20 mg po, pantoprazol 40 mg po..\nMorgenen før kur: deksametason 20 mg po, pantoprazol 40 mg po, cetirizin 10 mg po, famotidin 20 mg po, ondansetron 8 mg po (ev. Akynzeo).\nNb! max 12 mg dexametason ved bruk av Akynzeo.\nNB! Premedikasjon gis primært p.o. Hvis infusjonsrelaterte reaksjoner, vurder overgang til premedikasjon i.v. ved neste kur.\nPremedikasjon i.v. gis 30 minutter før kur.", "Pembrolizumab s.c.-Paklitaxel-karboplatin": "Versjon 0.2\n\nKVALMEPROFYLAKSE\nDag 1:\nTbl Ondansetron 8 mg x 2. (Evt Akynzeo).\nDag 2:\nTbl Dexametason 8 mg p.o.\nVed behov:\nTabl Afipran 10 mg.  Max 3 tabl pr døgn i inntil 5 dager.\nVurder evt ekstra væske hvis pasienten er kvalm.\n\nGenerell informasjon (utdrag)\nFORBEHANDLING:\nKvelden før kur: deksametason 20 mg po, pantoprazol 40 mg po..\nMorgenen før kur: deksametason 20 mg po, pantoprazol 40 mg po, cetirizin 10 mg po, famotidin 20 mg po.\nNB! Premedikasjon gis primært p.o. Hvis infusjonsrelaterte reaksjoner, vurder overgang til premedikasjon i.v. ved neste kur.\nPremedikasjon i.v. gis 30 minutter før kur.\n\nSykepleierkommentar (utdrag)\nFORBEHANDLING FØR PAKLITAXEL:\nKvelden før kur: deksametason 20 mg po, pantoprazol 40 mg po..\nMorgenen før kur: deksametason 20 mg po, pantoprazol 40 mg po, cetirizin 10 mg po, famotidin 20 mg po, ondansetron 8 mg po (ev. Akynzeo).\nNb! max 12 mg dexametason ved bruk av Akynzeo.\nNB! Premedikasjon gis primært p.o. Hvis infusjonsrelaterte reaksjoner, vurder overgang til premedikasjon i.v. ved neste kur.\nPremedikasjon i.v. gis 30 minutter før kur.", "Pembrolizumab-Paklitaxel-karboplatin": "Versjon 0.8\n\nKVALMEPROFYLAKSE\nDag 1:\nTbl Ondansetron 8 mg x 2. (Evt Akynzeo).\nDag 2:\nTbl Dexametason 8 mg p.o.\nVed behov:\nTabl Afipran 10 mg.  Max 3 tabl pr døgn i inntil 5 dager.\nVurder evt ekstra væske hvis pasienten er kvalm.\n\nGenerell informasjon (utdrag)\nFORBEHANDLING:\nKvelden før kur: deksametason 20 mg po, pantoprazol 40 mg po..\nMorgenen før kur: deksametason 20 mg po, pantoprazol 40 mg po, cetirizin 10 mg po, famotidin 20 mg po.\nNB! Premedikasjon gis primært p.o. Hvis infusjonsrelaterte reaksjoner, vurder overgang til premedikasjon i.v. ved neste kur.\nPremedikasjon i.v. gis 30 minutter før kur.\n\nSykepleierkommentar (utdrag)\nFORBEHANDLING:\nKvelden før kur: deksametason 20 mg po, pantoprazol 40 mg po..\nMorgenen før kur: deksametason 20 mg po, pantoprazol 40 mg po, cetirizin 10 mg po, famotidin 20 mg po, ondansetron 8 mg po (ev. Akynzeo).\nNb! max 12 mg dexametason ved bruk av Akynzeo.\nNB! Premedikasjon gis primært p.o. Hvis infusjonsrelaterte reaksjoner, vurder overgang til premedikasjon i.v. ved neste kur.\nPremedikasjon i.v. gis 30 minutter før kur.", "Pembrolizumab-Pemetrexed-Karboplatin": "Versjon 0.8\n\nGenerell informasjon (utdrag)\nNB ! Pas. skal ha fått inj. B12 og 1 mg folinsyre 1 uke før1. kur.\n1000 ug B12 x 1 i.m.    Senere hver 9. uke.\nFolinsyre 1 mg hver dag, med oppstart 7 -  14 dager før kur.\n\nKVALMEPROFYLAKSE\nPremedisinering: \nFor å redusere insidens og alvorlighetsgrad av hudreaksjoner bør et kortikosteroid gis dagen før, samme dagen, samt dagen etter Pemetrexedadministrering.\nDagen før: Dexametason 8 mg p.o.\nDag 1:\n1 time før kurstart:\nTbl Ondansetron 16 mg p.o evt i.v.\nTbl Dexametason 8 mg p.o. evt i.v.\nDag 2:\nTbl Dexametason 8 mg p.o.\nDag 3:\nTbl Dexametason 8 mg p.o\nVed behov:\nTbl Ondansetron 8 mg x 2  dag 2-3.\nTabl Afipran 10 mg.  Max 3 tabl pr døgn i inntil 5 dager.\nVurder evt ekstra væske hvis pasienten er kvalm.", "Pembrolizumab-Pemetrexed": "Versjon 0.8\n\nGenerell informasjon (utdrag)\nPas. skal ha fått inj. B12 og tbl 1 mg folinsyre 1 uke før1. kur.\n1000 ug B12 x 1 i.m.\nFolinsyre 1 mg hver dag, med oppstart 7 -  14 dager før kur.\n\nAndre ordinasjoner\nPremedisinering: \nFor å redusere insidens og alvorlighetsgrad av hudreaksjoner bør et kortikosteroid gis dagen før, samme dagen, samt dagen etter pemetrexedadministrering.\nDexametason 8 mg p.o. dagen før,samme dag og dagen etter.\n\nLegekommentar (utdrag)\nPas. skal ha fått inj. B12 og tbl 1 mg folinsyre 1 uke før1. kur.\n1000 ug B12 x 1 i.m.\nFolinsyre 1 mg hver dag, med oppstart 7 -  14 dager før kur.", "Pembrolizumab-Vinorelbin-karboplatin dag 1": "Versjon 0.5\n\nKVALMEPROFYLAKSE\nDag 1:\n1 time før kurstart:\nTbl Ondansetron 16 mg p.o evt i.v.\nTbl Dexametason 8 mg p.o. evt i.v.\nDag 2:\nTbl Dexametason 8 mg p.o.\nDag 3:\nTbl Dexametason 8 mg p.o\nVed behov:\nTbl Ondansetron 8 mg x 2  dag 2-3.\nTabl Afipran 10 mg.  Max 3 tabl pr døgn i inntil 5 dager.\nVurder evt ekstra væske hvis pasienten er kvalm.", "Pemetrexed": "Versjon 0.6\n\nGenerell informasjon (utdrag)\nNB ! Pas. skal ha fått inj. B12 og tbl 1 mg folinsyre 1 uke før kur start.\nNB Dexametason 4 mg x 2 p.o. dagen før kur, samme dag og dagen etter.\n1000ug B12 x 1 i.m.  Skal gis en gang  mellom dag 7 - 14  før 1. kur. Senere hver 9. uke.\nFolinsyre 1 mg hver dag, med oppstart 7 -  14 dager før kur.\n\nKVALMEPROFYLAKSE\nModerat emetogent.\nVed behov: Ondansetron 8 mg x 2. Ellers godt dekket av premedikasjon.\nPremedisinering: \nFor å redusere insidens og alvorlighetsgrad av hudreaksjoner bør et kortikosteroid gis dagen før, samme dagen, samt dagen etter pemetrexedadministrering.\nDexametason 4 mg x 2 p.o. dagen før kur, samme dag og dagen etter.", "Tislelizumab 200 mg hver 3. uke": "Versjon 0.3\n\nKVALMEPROFYLAKSE\nLav emetogenisitet.\nEvt metoklopramid 10 mg x3 ved behov.", "Tislelizumab 400 mg hver 6. uke": "Versjon 0.5\n\nKVALMEPROFYLAKSE\nLav emetogenisitet.\nEvt metoklopramid 10 mg x3 ved behov.", "Visugromab/placebo VINCIT": "Versjon 0.1\n\nGenerell informasjon (utdrag)\nFORBEHANDLING:", "kr-Karboplatin-Vinorelbin dag 1": "Versjon 0.10\n\nKVALMEPROFYLAKSE\nDag 1:\n1 time før kurstart:\nTbl Ondansetron 16 mg p.o evt i.v.\nTbl Dexametason 8 mg p.o. evt i.v.\nDag 2:\nTbl Dexametason 8 mg p.o.\nDag 3:\nTbl Dexametason 8 mg p.o\nVed behov:\nTbl Ondansetron 8 mg x 2  dag 2-3.\nTabl Afipran 10 mg.  Max 3 tabl pr døgn i inntil 5 dager.\nVurder evt ekstra væske hvis pasienten er kvalm."}</script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LEGE='';// tom dose = må fylles ut
+/* ---------- Kort 1 ---------- */
+// fast: d=[morgen,middag,kveld,natt]; behov: b=[slik, høyst]. fyll=1: dosen må fylles ut. op=opioid, sov=sløvende, lax=avføringsmiddel
+const LANG={d:['','','',''],fyll:[0,2],h:'Sterke smerter',m:'Svelges hel. Ta den til faste tider, også når du ikke har vondt. Kan gi forstoppelse og døsighet. Spør oss før du kjører bil.',op:1,depot:1};
+const KORT={b:['',''],fyll:1,h:'Smerter som bryter gjennom',m:'Skriv ned hvor ofte du trenger den, og ta med til neste time. Kan gi forstoppelse og døsighet. Spør oss før du kjører bil.',op:1};
+const MED=[
+['Smerter',[
+ {id:'pcmf',v:'Paracetamol, fast',n:'Paracetamol (Paracet, Pinex)',st:['1 g','500 mg'],d:['1 tabl.','1 tabl.','1 tabl.','1 tabl.'],d2:{'500 mg':['2 tabl.','2 tabl.','2 tabl.','2 tabl.']},h:'Smerter',m:'Aldri mer enn 4 g i døgnet, 3 g hvis du veier under 50 kg. Regn med alt som inneholder paracetamol. Mål temperaturen først.',vs:'Paracetamol'},
+ {id:'pcmb',v:'Paracetamol, ved behov',n:'Paracetamol (Paracet, Pinex)',st:['500 mg','1 g'],b:['1–2 tabletter inntil 4 ganger, minst 4–6 timer mellom','8 tabletter'],b2:{'1 g':['1 tablett inntil 4 ganger, minst 4–6 timer mellom','4 tabletter']},h:'Smerter',m:'Aldri mer enn 4 g i døgnet, 3 g hvis du veier under 50 kg. Mål temperaturen først.',vs:'Paracetamol'},
+ {id:'pif',v:'Pinex Forte, fast',n:'Paracetamol og kodein (Pinex Forte)',st:['500 mg/30 mg'],d:['','','',''],fyll:[0,1,2,3],h:'Smerter',m:'Inneholder paracetamol. Ikke ta annen paracetamol i tillegg uten at vi har avtalt det. Kan gi forstoppelse og døsighet. Spør oss før du kjører bil.',vs:'Paracetamol',op:1,kod:1},
+ {id:'pib',v:'Pinex Forte, ved behov',n:'Paracetamol og kodein (Pinex Forte)',st:['500 mg/30 mg'],b:['1–2 tabletter inntil 4 ganger, minst 4 timer mellom','8 tabletter'],h:'Smerter',m:'Inneholder paracetamol. Ikke ta annen paracetamol i tillegg uten at vi har avtalt det. Kan gi forstoppelse og døsighet. Spør oss før du kjører bil.',vs:'Paracetamol',op:1,kod:1},
+ {id:'okl',v:'Oksykodon depot (OxyContin)',n:'Oksykodon depottablett (OxyContin)',st:['5 mg','10 mg','20 mg','30 mg','40 mg','60 mg','80 mg'],...LANG,vs:'Oksykodon',f:1.5},
+ {id:'tar',v:'Targiniq',n:'Oksykodon og nalokson (Targiniq) depottablett',st:['5 mg/2,5 mg','10 mg/5 mg','15 mg/7,5 mg','20 mg/10 mg','30 mg/15 mg'],...LANG,vs:'Oksykodon',f:1.5,tar:1},
+ {id:'okk',v:'Oksykodon hurtigvirkende (OxyNorm)',n:'Oksykodon kapsel (OxyNorm)',st:['5 mg','10 mg','20 mg'],...KORT,vs:'Oksykodon'},
+ {id:'mol',v:'Morfin depot (Dolcontin)',n:'Morfin depottablett (Dolcontin)',st:['5 mg','10 mg','30 mg','60 mg','100 mg','200 mg'],...LANG,vs:'Morfin',f:1},
+ {id:'mok',v:'Morfin tablett, hurtigvirkende',n:'Morfin tablett',st:['10 mg','30 mg'],...KORT,vs:'Morfin'},
+ {id:'gab',v:'Gabapentin',n:'Gabapentin kapsel',st:['100 mg','300 mg','400 mg'],d:['','','',''],fyll:[0,1,2],h:'Nervesmerter',m:'Kan gi svimmelhet og døsighet. Ikke slutt brått, snakk med oss først.',sov:1,vs:'Gabapentin'},
+ {id:'ibu',v:'Ibuprofen',n:'Ibuprofen (Ibux)',st:['200 mg','400 mg'],b:['',''],fyll:1,h:'Smerter, betennelse',m:'Tas med mat. Bare etter avtale med oss, fordi den kan skade nyrene og gi blødning.',ns:1}]],
+['Forstoppelse og diaré',[
+ {id:'mov',v:'Makrogol (Movicol)',n:'Makrogol (Movicol) pulver',s:'1 pose',d:['1 pose','','1 pose',''],h:'Mot forstoppelse',m:'Løses i et halvt glass vann. Drikk godt ellers også. Inntil 3 poser i døgnet. Ta pause en dag eller to hvis du får diaré.',lax:1},
+ {id:'lax',v:'Natriumpikosulfat (Laxoberal)',n:'Natriumpikosulfat (Laxoberal) dråper',s:'7,5 mg/ml',d:['','','10 dråper',''],h:'Mot forstoppelse',m:'Virker neste morgen. Kan økes til 20 dråper. Ta pause en dag eller to hvis du får diaré.',lax:1},
+ {id:'lop',v:'Loperamid (Imodium)',n:'Loperamid (Imodium)',s:'2 mg',b:['2 tabletter først. Vent 2–3 timer, så 1 tablett etter hver løse avføring','8 tabletter'],h:'Diaré',m:'Får du eller har du fått immunterapi: ring oss før du tar den. Ring også ved feber, blod i avføringen eller diaré i over 2 dager.',lop:1}]],
+['Sur mage og kvalme',[
+ {id:'pan',v:'Pantoprazol',n:'Pantoprazol (Somac)',st:['20 mg','40 mg'],d:['1 tabl.','','',''],h:'Sur mage, beskytter magen',m:'Tas en time før mat. Svelges hel.'},
+ {id:'gav',v:'Gaviscon',n:'Gaviscon tyggetablett',s:'',b:['1–3 tabletter en halv time etter mat og før du legger deg','Etter avtale'],h:'Sur mage, halsbrann',m:'Vent 2–3 timer mellom Gaviscon og andre medisiner.'},
+ {id:'afi',v:'Metoklopramid (Afipran)',n:'Metoklopramid (Afipran)',s:'10 mg',b:['1 tablett inntil 3 ganger, minst 6 timer mellom','3 tabletter'],h:'Kvalme',m:'Høyst 5 dager på rad. Slutt og ring oss hvis du får rykninger, stivhet eller sterk uro i kroppen.'},
+ {id:'ond',v:'Ondansetron (Zofran)',n:'Ondansetron (Zofran)',s:'8 mg',b:['1 tablett morgen og kveld','2 tabletter'],h:'Kvalme',m:'Høyst 5 dager på rad. Kan gi forstoppelse.'}]],
+['Søvn og uro',[
+ {id:'zop',v:'Zopiklon (Imovane)',n:'Zopiklon (Imovane)',s:'7,5 mg',b:['Halv tablett rett før du legger deg','1 tablett'],h:'Søvnvansker',m:'For korte perioder. Ikke kjør bil de første 12 timene. Ikke sammen med alkohol.',sov:1},
+ {id:'mel',v:'Melatonin',n:'Melatonin depottablett (Circadin)',s:'2 mg',d:['','','','1 tabl.'],h:'Søvnvansker',m:'Tas 1–2 timer før du legger deg, etter mat. Svelges hel.'},
+ {id:'oxa',v:'Oksazepam (Sobril)',n:'Oksazepam (Sobril)',st:['10 mg','15 mg','25 mg'],b:['',''],fyll:1,h:'Uro og angst',m:'For korte perioder. Gjør deg trøtt. Ikke kjør bil når du har tatt den. Ikke sammen med alkohol.',sov:1}]],
+['Hud og munn',[
+ {id:'fuk',v:'Fuktighetskrem',n:'Fuktighetskrem uten parfyme',s:'',d:['Smøres','','Smøres',''],h:'Tørr hud, utslett',m:'Smør hele kroppen, også når huden er fin.'},
+ {id:'hyd',v:'Hydrokortison krem',n:'Hydrokortison krem',s:'1 %',b:['Tynt lag morgen og kveld','2 ganger'],h:'Utslett og kløe',m:'Ring oss hvis utslettet brer seg, danner blemmer eller sitter i munnen.'},
+ {id:'cet',v:'Cetirizin',n:'Cetirizin (Zyrtec)',s:'10 mg',b:['1 tablett','1 tablett'],h:'Kløe, allergi',m:'Kan gjøre deg trøtt. Lavere dose hvis nyrene er svekket.'},
+ {id:'dok',v:'Doksysyklin (ved EGFR-behandling)',n:'Doksysyklin',s:'100 mg',d:['1 tabl.','','1 tabl.',''],h:'Forebygger utslett av kreftmedisinen',m:'Tas med et stort glass vann, sittende eller stående. Beskytt huden mot sol.'},
+ {id:'nys',v:'Nystatin (munnsopp)',n:'Nystatin mikstur',s:'',d:['1 ml','1 ml','1 ml','1 ml'],h:'Sopp i munnen',m:'Ristes. Tas etter mat og drikke.'}]],
+['Hoste',[
+ {id:'cos',v:'Etylmorfin (Cosylan)',n:'Etylmorfin (Cosylan) mikstur',s:'',b:['5–10 ml inntil 3–4 ganger','40 ml'],h:'Hoste',m:'Kan gi forstoppelse og døsighet. Spør oss før du kjører bil.',op:1}]]
+];
+const alle=Object.fromEntries(MED.flatMap(g=>g[1]).map(m=>[m.id,m]));
+
+/* ---------- Celler og rader ---------- */
+function celle(txt,navn,cls,mangler){const td=document.createElement('td');if(cls)td.className=cls;const s=document.createElement('div');s.contentEditable='true';s.setAttribute('role','textbox');s.setAttribute('aria-label',navn);s.textContent=txt||'';td.append(s);if(mangler)td.dataset.krav=navn;return td}
+function rad(tb,celler,id){tb.querySelector('.tom')?.remove();const tr=document.createElement('tr');tr.append(...celler);if(id)tr.dataset.id=id;
+ const x=document.createElement('button');x.type='button';x.className='slett';x.textContent='×';x.setAttribute('aria-label','Fjern medisinen');x.onclick=()=>{tr.remove();oppdater()};celler[0].prepend(x);const like=id?[...tb.querySelectorAll(`tr[data-id="${id}"]`)].pop():null;like?like.after(tr):tb.append(tr);return tr}
+function fastRad(m){return rad($('#t-fast'),[celle(m.n,'Medisin','n'),celle(m.s,'Styrke','',m.fyll&&!m.s),...['Morgen','Middag','Kveld','Natt'].map((t,i)=>celle(m.d[i],t,'d',m.fyll&&m.fyll.includes(i))),celle(m.h,'Hvorfor'),celle(m.m,'Godt å vite')],m.id)}
+function behovRad(tb,m){return rad($(tb),[celle(m.n,'Medisin','n'),celle(m.s,'Styrke','',m.fyll&&!m.s),celle(m.b[0],'Slik tar du den','',m.fyll),celle(m.b[1],'Høyst per døgn','',m.fyll),celle(m.h,'Hvorfor'),celle(m.m,'Godt å vite')],m.id)}
+function kurRad(m){const tr=rad($('#t-kur'),[celle(m.n,'Medisin','n'),celle(m.s,'Styrke'),...['Dagen før','Kurdagen, før kur','Kurdagen, kveld','Dag 2','Dag 3','Dag 4'].map((t,i)=>{const td=celle(m.d[i],t,'d dose',m.krav&&m.krav.includes(i));const a=document.createElement('span');a.className='ant';td.append(a);return td}),celle(m.h,'Hvorfor')]);return tr}
+const tall=t=>parseFloat(t.replace(',','.'));
+function antall(tr){const st=tr.children[1].textContent.match(/^\s*(\d+(?:[.,]\d+)?)\s*mg\s*$/i);
+ tr.querySelectorAll('.dose').forEach(td=>{const t=td.firstChild.textContent,a=td.querySelector('.ant'),m=t.match(/^\s*(\d+(?:[.,]\d+)?)\s*mg/i);a.textContent='';if(!st||!m||!tall(st[1]))return;const n=tall(m[1])/tall(st[1]);if(n<=0)return;
+  if(Math.abs(n*2-Math.round(n*2))>1e-9){a.textContent='går ikke opp med styrken';return}
+  const h=Math.floor(n),halv=n-h>.1;a.textContent='= '+(h||'')+(halv?'½':'')+' tabl.'+(/[×x]\s*\d|morgen og/i.test(t)?' hver gang':'')})}
+
+/* ---------- Kort 2 ---------- */
+const DEX='Deksametason',dKv='Kvalme',dHud='Kvalme og hudutslett',dAll='Allergi og kvalme';
+const dex=(d,h=dKv,krav)=>({n:DEX,s:'4 mg',d,h,krav}),FØR=', 1 time før';
+const ond16={n:'Ondansetron',s:'8 mg',d:['','16 mg'+FØR],h:dKv};
+const akyn={n:'Akynzeo kapsel',s:'',d:['','1 kapsel'+FØR],h:dKv};
+const afi={...alle.afi,id:''};
+const ondB=(dager)=>({n:'Ondansetron',s:'8 mg',b:['1 tablett morgen og kveld, '+dager,'2 tabletter'],h:dKv,m:'Kan gi forstoppelse.'});
+const fol=(s,start)=>[{n:'Folsyre',s,b:['1 tablett hver dag. Start '+start+' før første kur. Slutt 3 uker etter siste kur.'],h:'Mot bivirkninger av kuren'},{n:'Vitamin B12',s:'1 mg',b:['Sprøyte som helsepersonell setter, minst en uke før første kur og så hver 9. uke. Neste: '],h:'Mot bivirkninger av kuren'}];
+const pakl=(ondKveld)=>[dex(['20 mg kveld','20 mg morgen','','8 mg'],dAll),{n:'Pantoprazol',s:'40 mg',d:['40 mg kveld','40 mg morgen'],h:'Beskytter magen'},{n:'Cetirizin',s:'10 mg',d:['','10 mg morgen'],h:'Allergi'},{n:'Famotidin (Pepcid)',s:'10 mg',d:['','20 mg morgen'],h:'Allergi'},{n:'Ondansetron',s:'8 mg',d:['','8 mg morgen',ondKveld?'8 mg':''],h:dKv}];
+const paklB='Infusjonen med paklitaksel inneholder alkohol. Ikke kjør bil de første 4 timene etter kuren.';
+const etop='Kapslene med etoposid (dag 2, 3 og 4) står ikke på dette kortet. Følg beskjeden du har fått om dem.';
+const pem8=['8 mg','8 mg'+FØR,'','8 mg','8 mg'];
+const F_FOL='Kurdefinisjonen skriver «folinsyre». Kortet sier folsyre, som er det pasienten skal ha.';
+const F_PD1='Kurdefinisjonen gir deksametason 20 mg + 20 mg. Definisjonen for nivolumab-paklitaksel sier høyst 20 mg samlet når det gis med PD-1/PD-L1-hemmer (endret 13.12.24). Bør avklares.';
+const F_AKY='Brukes Akynzeo i stedet for ondansetron, er deksametason høyst 12 mg.';
+const K={
+ pemk:{vit:fol('1 mg','7–14 dager'),fast:[dex(pem8,dHud),ond16],beh:[ondB('dag 2 og 3'),afi],f:[F_FOL]},
+ cpk:{vit:fol('0,4 mg','minst 5 dager'),fast:[dex(pem8,dHud),ond16],beh:[afi],f:['Kurdefinisjonen har to ulike deksametasondoser: 4 mg kvelden før, morgen og kveld kurdagen og dagen etter, og 8 mg daglig fra dagen før til dag 3. Kortet bruker den siste.']},
+ cp:{vit:fol('0,4 mg','minst 5 dager'),fast:[dex(pem8,dHud)],beh:[afi],f:['Kurdefinisjonen har tre varianter av deksametason: 4 mg-doser, 8 mg i tre dager og 8 mg til og med dag 3. Kortet bruker den siste.']},
+ pp:{vit:fol('1 mg','7–14 dager'),fast:[dex(['8 mg','8 mg','','8 mg'],'Hudutslett')],beh:[],f:['Kurdefinisjonen har ingen kvalmemedisin ved behov.',F_FOL]},
+ pem:{vit:fol('1 mg','7–14 dager'),fast:[dex(['4 mg morgen og kveld','4 mg morgen','4 mg','4 mg morgen og kveld'],dHud)],beh:[ondB('ved kvalme')],f:[F_FOL]},
+ etk:{fast:[dex(['','8 mg'+FØR,'','8 mg','8 mg']),ond16],beh:[ondB('dag 2 til 4'),afi]},
+ etp:{fast:[dex(['','8 mg'+FØR,'','8 mg','8 mg','8 mg']),ond16],beh:[ondB('dag 2 til 4'),afi],bes:etop},
+ eta:{fast:[dex(['','8 mg'+FØR,'','8 mg','8 mg','8 mg']),ond16],beh:[ondB('dag 2 og 3'),afi],bes:etop},
+ std:{fast:[dex(['','8 mg'+FØR,'','8 mg','8 mg']),ond16],beh:[ondB('dag 2 og 3'),afi]},
+ g8:{fast:[dex(['','8 mg'])],beh:[]},
+ pak:{fast:pakl(1),beh:[afi],bes:paklB,f:[F_PD1,F_AKY]},
+ cpa:{fast:pakl(0),beh:[afi],bes:paklB,f:[F_PD1,F_AKY]},
+ npa:{fast:[dex(['','','','8 mg','8 mg'],dAll,[0,1]),{n:'Pantoprazol',s:'40 mg',d:['40 mg kveld','40 mg morgen'],h:'Beskytter magen'},{n:'Cetirizin',s:'10 mg',d:['','10 mg morgen'],h:'Allergi'},{n:'Famotidin (Pepcid)',s:'10 mg',d:['','20 mg morgen'],h:'Allergi'},akyn],beh:[ondB('dag 2 og 3'),afi],bes:paklB,
+  f:['Kurdefinisjonen har to ulike deksametasondoser før paklitaksel: 12 mg kvelden før + 8 mg om morgenen (høyst 20 mg samlet, endret 13.12.24), og 20 mg + 20 mg. Med Akynzeo er høyeste dose 12 mg. Dosen står derfor tom til du velger.'],
+  valg:[['Bruk 12 mg + 8 mg',['12 mg kveld','8 mg morgen'],1],['Bruk 20 mg + 20 mg, med ondansetron i stedet for Akynzeo',['20 mg kveld','20 mg morgen'],0]]},
+ doc:{fast:[dex(['8 mg morgen og kveld','8 mg morgen','8 mg','8 mg morgen og kveld'],'Allergi og væske i kroppen')],beh:[],bes:'Kuren inneholder alkohol. Ikke kjør bil rett etter kuren.',f:['Kurdefinisjonen har ingen forbehandling og ingen kvalmemedisin. Deksametason 8 mg × 2 i tre dager er fra Felleskatalogen.']},
+ aco:{fast:[dex(['','8 mg'+FØR,'','8 mg','8 mg','Evt. 4–8 mg etter avtale']),akyn],beh:[ondB('dag 1 til 8'),afi],f:['Kurdefinisjonen gir ondansetron ved behov fra dag 1, samme dag som Akynzeo. Begge virker på samme måte. Vurder om ondansetron bør vente til dag 2 eller 3.']},
+ io:{fast:[],beh:[],bes:'Du trenger ingen faste medisiner før denne behandlingen.'},
+ tis:{fast:[],beh:[afi],bes:'Du trenger ingen faste medisiner før denne behandlingen.'},
+ tom:{fast:[],beh:[]}
+};
+const UF='Kurdefinisjonen er ikke ferdigstilt i Cytodose.';
+// [navn i Cytodose, navn på kortet, mal, ekstra merknad]
+const KURER=[
+['Karboplatin + pemetreksed',[['Karboplatin-Pemetrexed','Karboplatin og pemetreksed','pemk'],['Karboplatin AUC 6-Pemetrexed','Karboplatin og pemetreksed (AUC 6)','pemk'],['Pembrolizumab-Pemetrexed-Karboplatin','Pembrolizumab, pemetreksed og karboplatin','pemk'],['Nivolumab-Pemetrexed-Karboplatin','Nivolumab, pemetreksed og karboplatin','pemk'],['Cemiplimab-Pemetrexed-Karboplatin','Cemiplimab, pemetreksed og karboplatin','cpk']]],
+['Pemetreksed uten karboplatin',[['Pemetrexed','Pemetreksed','pem'],['Pembrolizumab-Pemetrexed','Pembrolizumab og pemetreksed','pp'],['Cemiplimab-Pemetrexed','Cemiplimab og pemetreksed','cp']]],
+['Paklitaksel',[['Pembrolizumab-Paklitaxel-karboplatin','Pembrolizumab, paklitaksel og karboplatin','pak'],['Pembrolizumab 2 mg/kg-Paklitaxel-karboplatin','Pembrolizumab (2 mg/kg), paklitaksel og karboplatin','pak',UF],['Pembrolizumab s.c.-Paklitaxel-karboplatin','Pembrolizumab (sprøyte), paklitaksel og karboplatin','pak',UF],['Cemiplimab-Paklitaksel-Karboplatin','Cemiplimab, paklitaksel og karboplatin','cpa'],['Nivolumab-Paklitaxel-Karboplatin','Nivolumab, paklitaksel og karboplatin','npa']]],
+['Etoposid og ACO',[['Karboplatin-Etoposid, kurativ beh.','Karboplatin og etoposid (drypp dag 1–3)','etk'],['Karboplatin-Etoposid, palliativ beh.','Karboplatin og etoposid (kapsler dag 2–4)','etp'],['Atezolizumab s.c.-Karboplatin-Etoposid','Atezolizumab, karboplatin og etoposid','eta'],['ACO','ACO (vinkristin, cyklofosfamid og doksorubicin)','aco']]],
+['Gemcitabin, vinorelbin og docetaksel',[['Nivolumab-Gemcitabin-Karboplatin dag 1','Nivolumab, gemcitabin og karboplatin, dag 1','std'],['Nivolumab-Gemcitabin-Karboplatin dag 8','Gemcitabin, dag 8','g8'],['kr-Karboplatin-Vinorelbin dag 1','Karboplatin og vinorelbin, dag 1','std'],['Pembrolizumab-Vinorelbin-karboplatin dag 1','Pembrolizumab, vinorelbin og karboplatin, dag 1','std'],['Docetaxel','Docetaksel','doc']]],
+['Immunterapi alene',[['Pembrolizumab 2 mg/kg hver 3. uke','Pembrolizumab','io'],['Pembrolizumab 395 mg  s.c.hver 3. uke','Pembrolizumab (sprøyte)','io'],['Atezolizumab','Atezolizumab','io'],['Atezolizumab s.c.','Atezolizumab (sprøyte)','io'],['Cemiplimab (Libtayo) 350 mg','Cemiplimab','io'],['Tislelizumab 200 mg hver 3. uke','Tislelizumab hver 3. uke','tis'],['Tislelizumab 400 mg hver 6. uke','Tislelizumab hver 6. uke','tis']]],
+['Annet',[['','','tom']]]
+];
+const CYTO=JSON.parse($('#cyto-utdrag').textContent);
+const flat=KURER.flatMap(g=>g[1]);
+KURER.forEach(([g,l])=>{const o=document.createElement('optgroup');o.label=g;l.forEach(k=>o.append(new Option(k[1]||'Tomt kort',flat.indexOf(k))));$('#kurvalg').append(o)});
+
+function velgKur(){const k=flat[$('#kurvalg').value],m=K[k[2]];
+ ['#t-vit','#t-kur','#t-kbehov'].forEach(s=>$(s).replaceChildren());
+ $('#kurnavn').textContent=k[1];$('#beskjed').textContent=m.bes||'';
+ (m.vit||[]).forEach(v=>rad($('#t-vit'),[celle(v.n,'Medisin','n'),celle(v.s,'Styrke'),celle(v.b[0],'Slik tar du den'),celle(v.h,'Hvorfor')]));
+ $('#vit').hidden=!m.vit;m.fast.forEach(kurRad);m.beh.forEach(b=>behovRad('#t-kbehov',b));
+ $('#cyto').textContent=CYTO[k[0]]||'Ingen tekst om støttemedisiner i kurdefinisjonen.';
+ const v=$('#v-kur');v.replaceChildren();const f=[...(m.f||[]),...(k[3]?[k[3]]:[])];
+ if(f.length){const d=document.createElement('div');d.className='varsel';const b=document.createElement('b');b.textContent='Kontroller før utskrift';const u=document.createElement('ul');f.forEach(t=>{const l=document.createElement('li');l.textContent=t;u.append(l)});d.append(b,u);
+  (m.valg||[]).forEach(([t,ds,ak])=>{const kn=document.createElement('button');kn.type='button';kn.className='knapp';kn.style.margin='8px 8px 0 0';kn.textContent=t;kn.onclick=()=>{const rs=[...$('#t-kur').children],dx=rs.find(r=>r.children[0].textContent.includes(DEX));if(!dx)return;ds.forEach((x,i)=>dx.children[2+i].firstChild.textContent=x);
+    rs.filter(r=>/Akynzeo|Ondansetron/.test(r.children[0].textContent)).forEach(r=>r.remove());kurRad(ak?akyn:{n:'Ondansetron',s:'8 mg',d:['','8 mg morgen'],h:dKv});oppdater()};d.append(kn)});v.append(d)}
+ oppdater()}
+
+/* ---------- Felles ---------- */
+function tomRad(tb,n,t){const b=$(tb);if(!b.children.length){const tr=document.createElement('tr');tr.className='tom';const td=document.createElement('td');td.colSpan=n;td.textContent=t;tr.append(td);b.append(tr)}}
+function oppdater(){
+ tomRad('#t-fast',8,'Ingen faste medisiner');tomRad('#t-behov',6,'Ingen medisiner ved behov');tomRad('#t-kur',9,'Ingen medisiner på faste dager');tomRad('#t-kbehov',6,'Ingen medisiner ved behov');
+ $$('#t-kur tr:not(.tom)').forEach(antall);
+ $$('td[data-krav]').forEach(td=>td.classList.toggle('mangler',!td.querySelector('[contenteditable]').textContent.trim()));
+ const f1=n=>String(Math.round(n*100)/100).replace('.',',');
+ const mg=t=>{const m=t.match(/(\d+(?:[.,]\d+)?)\s*(m?g)\b/i);return m?tall(m[1])*(m[2].toLowerCase()==='g'?1000:1):0};
+ const stk=t=>{const m=t.replace(/½/g,x=>',5').match(/^\s*(\d*(?:[.,]\d+)?)\s*(tabl|kaps|$)/i);return m&&m[1]?tall(m[1].replace(/^[,.]/,'0.')):0};
+ let pcm=0,delt=false,mekv=0;const grp={};
+ $$('#t-fast tr[data-id]').forEach(tr=>{const m=alle[tr.dataset.id];if(!m||!m.vs)return;const st=mg(tr.children[1].textContent),d=[2,3,4,5].map(i=>{const t=tr.children[i].firstChild.textContent;if(m.depot&&/½|[.,]5/.test(t))delt=true;return stk(t)*st});
+  const g=grp[m.id]??={m,d:[0,0,0,0],n:0};d.forEach((x,i)=>g.d[i]+=x);g.n++;const s=d.reduce((a,b)=>a+b);if(m.vs==='Paracetamol')pcm+=s;if(m.f)mekv+=s*m.f});
+ $$('#t-behov tr[data-id]').forEach(tr=>{const m=alle[tr.dataset.id];if(m&&m.vs==='Paracetamol')pcm+=(parseFloat(tr.children[3].textContent)||0)*mg(tr.children[1].textContent)});
+ const linje=g=>{const L=['morgen','middag','kveld','natt'],e=document.createElement('div'),b=document.createElement('b');b.textContent='Samlet dose '+g.m.n+': ';e.append(b,L.map((l,i)=>g.d[i]?l+' '+f1(g.d[i])+' mg':'').filter(Boolean).join(', ')+' ('+f1(g.d.reduce((a,b)=>a+b))+' mg i døgnet)');return e};
+ const G=Object.values(grp).filter(g=>g.d.some(Boolean));
+ $('#sumkort').replaceChildren(...G.filter(g=>g.n>1).map(linje));
+ $('#sumskjerm').replaceChildren(...G.map(linje));
+ if(mekv){const e=document.createElement('div');e.textContent='Faste depotopioider tilsvarer omtrent '+f1(mekv)+' mg morfin per os i døgnet (10 mg oksykodon regnet som 15 mg morfin).';$('#sumskjerm').append(e)}
+ MED.forEach(x=>x[1].forEach(m=>$('#m-'+m.id)?.classList.toggle('paa',!!$(`.kort tr[data-id="${m.id}"]`))));
+ const p=$$('#t-fast tr[data-id],#t-behov tr[data-id]').map(r=>alle[r.dataset.id]).filter(Boolean),har=x=>p.some(m=>m[x]),v=[];
+ if(har('op')&&!har('lax'))v.push('Opioid uten avføringsmiddel. Helsedirektoratet anbefaler alltid forebyggende avføringsmiddel, unntatt ved kronisk diaré, ileostomi og hos døende.');
+ if(har('op')&&har('sov'))v.push('Opioid sammen med sovemedisin, beroligende eller gabapentin gir fare for pustestans og fall. Unngå kombinasjonen hvis du kan.');
+ if(har('ns'))v.push('Ibuprofen: unngå ved nyresvikt og lave blodplater, og i dagene rundt pemetreksed ved nedsatt nyrefunksjon.');
+ if(pcm>4000)v.push('Paracetamol kan bli '+f1(pcm/1000)+' g i døgnet når alt på kortet tas, også det ved behov. Grensen er 4 g. Rett antallet eller ta bort en medisin.');
+ if(har('kod'))v.push('Pinex Forte: Felleskatalogen anbefaler høyst 3 dagers behandling.');
+ if(har('tar'))v.push('Targiniq skal ikke brukes ved moderat eller alvorlig leversvikt. Avføringsmiddel bør gis i tillegg.');
+ if(delt)v.push('Depottabletter kan ikke deles. Velg en annen styrke, eller legg til en styrke til.');
+ if(har('lop')&&har('lax'))v.push('Kortet har både avføringsmiddel og loperamid. Skriv til pasienten når de skal brukes.');
+ if($$('#t-fast .mangler,#t-behov .mangler').length)v.push('Gule felt mangler dose eller styrke. Fyll dem ut her, eller for hånd etter utskrift.');
+ const b=$('#v-stotte');b.hidden=!v.length;b.replaceChildren();if(v.length){const u=document.createElement('ul');v.forEach(t=>{const l=document.createElement('li');l.textContent=t;u.append(l)});b.append(u)}
+}
+MED.forEach(([g,l])=>{const f=document.createElement('fieldset'),le=document.createElement('legend');le.textContent=g;f.append(le);l.forEach(m=>{const d=document.createElement('div');d.className='med';d.id='m-'+m.id;const n=document.createElement('span');n.textContent=m.v;d.append(n);
+ (m.st||['']).forEach(st=>{const b=document.createElement('button');b.type='button';b.className='pluss';b.textContent='+ '+(st||'Legg til');b.setAttribute('aria-label','Legg til '+m.v+' '+st);
+  b.onclick=()=>{const x={...m,s:st||m.s};if(m.d2?.[st])x.d=m.d2[st];if(m.b2?.[st])x.b=m.b2[st];if($(`.kort tr[data-id="${m.id}"]`)&&m.st)x.m=m.d?'Samme medisin i en annen styrke. Tas samtidig. Se samlet dose under tabellen.':'Samme medisin i en annen styrke.';m.d?fastRad(x):behovRad('#t-behov',x);oppdater()};d.append(b)});f.append(d)});$('#valg').append(f)});
+$('#tom').onclick=()=>{$('#t-fast').replaceChildren();$('#t-behov').replaceChildren();oppdater()};
+$$('[data-ny]').forEach(b=>b.onclick=()=>{const t=b.dataset.ny,e={n:'',s:'',h:'',m:'',d:['','','','','',''],b:['','']};const tr=t==='fast'?fastRad(e):t==='kur'?kurRad(e):behovRad(t==='behov'?'#t-behov':'#t-kbehov',e);oppdater();tr.querySelector('[contenteditable]').focus()});
+$$('[data-skriv]').forEach(b=>b.onclick=()=>print());
+function datoer(){const v=$('#kurdato').value;$$('[data-dag]').forEach(s=>{if(!v){s.textContent='';return}const d=new Date(v+'T12:00');d.setDate(d.getDate()+ +s.dataset.dag);s.textContent=d.toLocaleDateString('nb-NO',{weekday:'short',day:'numeric',month:'short'})})}
+$('#kurdato').oninput=datoer;$('#kurvalg').onchange=velgKur;
+$('#dato').textContent=new Date().toLocaleDateString('nb-NO',{day:'2-digit',month:'2-digit',year:'numeric'});
+document.addEventListener('input',e=>{if(e.target.closest('.kort'))oppdater()});
+document.addEventListener('focusout',e=>{const td=e.target.closest?.('#t-fast td.d');if(!td)return;const t=e.target.textContent.trim();if(/^(\d+([.,]\d+)?|\d*½)$/.test(t)&&/mg|g$/.test(td.parentNode.children[1].textContent)){e.target.textContent=t+(/kapsel/.test(td.parentNode.children[0].textContent)?' kaps.':' tabl.');oppdater()}});
+document.addEventListener('paste',e=>{if(!e.target.closest?.('[contenteditable]'))return;e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain').replace(/\s+/g,' '))});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.isContentEditable){e.preventDefault();e.target.blur()}});
+const beskjed={stotte:'',kur:null};let naa=null;
+function fane(t){if(naa===t)return;if(naa)beskjed[naa]=$('#beskjed').textContent;naa=t;$('.kort').classList.toggle('stotte',t==='stotte');
+ ['stotte','kur'].forEach(x=>{$('#p-'+x).hidden=x!==t;$('#f-'+x).setAttribute('aria-selected',x===t);$$(`[data-kun=${x}]`).forEach(e=>e.hidden=x!==t)});
+ $('#undertittel').textContent=t==='kur'?'Medisiner før og etter kuren':'Smerte og støttemedisiner';
+ if(t==='kur'&&beskjed.kur===null)velgKur();else $('#beskjed').textContent=beskjed[t]||''}
+['stotte','kur'].forEach(t=>$('#f-'+t).onclick=()=>{history.replaceState(null,'','#'+t);fane(t)});
+const fraHash=()=>fane(location.hash==='#kur'?'kur':'stotte');addEventListener('hashchange',fraHash);
+oppdater();fraHash();
+})();
+</script>
+</body></html>
