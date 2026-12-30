@@ -69,9 +69,9 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
 .kort .dose .tid:empty,.kort .dose .mg:empty{display:none}.kort .dose:hover .tid:empty,.kort .dose:hover .mg:empty,.kort .dose:focus-within .tid:empty,.kort .dose:focus-within .mg:empty{display:inline-block;min-width:2.2em;min-height:1.2em;border-bottom:1px dotted var(--line)}
 .dose.feil{background:var(--redbg)}.dose.feil::after{content:"Går ikke opp med styrken";font-size:.8rem;color:var(--red)}
 .samlet .gv{display:none}
-.plan .p1{width:17%}.plan .p2{width:5.3%}.plan .px{width:5.6%}.kast{font-size:.85rem}.slik{margin-top:10px}.slik ul{margin:2px 0;padding-left:18px;columns:2;column-gap:24px}.slik li{break-inside:avoid}
+.plan .p1{width:17%}.plan .p2{width:5.3%}.plan .px{width:5.6%}.kast{font-size:.85rem}.slik{margin-top:10px}.slik ul{margin:2px 0;padding:0;list-style:none}.slik li{break-inside:avoid;border-bottom:1px solid var(--line);padding:2px 0}
 .kort .plan .ds{border-left:2px solid #6f8ba0}.kort .plan .d{padding-left:1px;padding-right:1px}.plan thead tr+tr th{font-weight:600}
-.plan .d .tid{font-size:.86rem;font-weight:500;line-height:1.2;min-width:0;min-height:0}.plan .d .tab{font-size:1.02rem}.b12{margin:4px 0 0}.alias{font-weight:500;font-size:.82rem;line-height:1.2;color:var(--ink)}.alias:empty{display:none}td.n:hover .alias:empty,td.n:focus-within .alias:empty{display:block;min-height:1.2em;border-bottom:1px dotted var(--line)}.glemt{margin:8px 0 0}.plan .n .start{font-weight:500;font-size:.8rem;line-height:1.2}
+.plan .d .tid{font-size:.86rem;font-weight:500;line-height:1.2;min-width:0;min-height:0}.plan .d .tab{font-size:1.02rem}.b12{margin:4px 0 0}.alias{font-weight:500;font-size:.82rem;line-height:1.2;color:var(--ink)}.alias:empty{display:none}td.n:hover .alias:empty,td.n:focus-within .alias:empty{display:block;min-height:1.2em;border-bottom:1px dotted var(--line)}.plan .n .start{font-weight:500;font-size:.8rem;line-height:1.2}
 .kort .plan .d .tid:empty{display:none}.kort .plan .d:hover .tid:empty,.kort .plan .d:focus-within .tid:empty{display:inline-block;min-width:2.2em;min-height:1.2em;border-bottom:1px dotted var(--line)}
 
 
@@ -81,7 +81,7 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
 .mangler{background:var(--warnbg)}
 .slett{float:right;border:0;background:none;color:var(--red);font-size:1.1rem;line-height:1;cursor:pointer;padding:2px 4px}
 .tom td{color:var(--muted);font-style:italic}
-.bunn{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin-top:14px}
+.bunn{display:flex;gap:10px;margin-top:14px}.bunn .boks{flex:1 1 0}.bunn .boks:first-child{flex-grow:1.68}.bunn .boks.g{flex-grow:.83}.boks.g{border-color:#8a6d1f;background:#fdf8ea}.boks.g h3{color:#6b5310}
 .boks{border:1.5px solid var(--red);background:var(--redbg);border-radius:6px;padding:8px 12px}
 .boks.b{border-color:var(--accent);background:var(--soft)}
 .boks h3{margin:0 0 2px;color:var(--red)}.boks.b h3{color:var(--accent)}
@@ -103,9 +103,9 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
  .topp{padding:4pt 12pt;border-radius:0}.topp h2{font-size:17pt;line-height:1.1}.topp .avd{font-size:12.5pt}.kort td [contenteditable]{min-height:0}
  .felt{margin:5pt 0 2pt;gap:4pt 12pt}.kort h3{margin:4pt 0 1pt;break-after:avoid}.boks p,.boks ul{margin:0}.kort th,.kort td{padding:1.5pt 5pt}.boks h3{margin:0 0 1pt}
  .kort table{font-size:10pt}.kort th,.liten,.fot{font-size:8.8pt}.kort .plan .d .tab{font-size:11pt;min-height:0;line-height:1.1}.kort .plan .d .tid{font-size:9.5pt;line-height:1.05}.kort .plan .d .mg,.plan .n .start{font-size:8.5pt}.kort .plan .d .tid:empty,.kort .plan .d .mg:empty{display:none!important}.dose .tid:empty,.dose .mg:empty{display:none!important}.grp{break-after:avoid}.kort .grp td{padding:1.5pt 5pt}
- .alias{font-size:9pt;line-height:1.05;min-height:0!important}.alias:empty{display:none!important}.glemt{margin-top:3pt}
+ .alias{font-size:9pt;line-height:1.05;min-height:0!important}.alias:empty{display:none!important}
  .bunn{margin-top:4pt}.boks{padding:2pt 9pt}.fot{margin-top:2pt}.beskjed{margin-top:4pt;padding:2pt 9pt}
- tr,.boks,.bunn,.beskjed{break-inside:avoid}thead{display:table-header-group}
+ tr,.boks,.bunn,.beskjed,.hel{break-inside:avoid}.slik li{padding:1pt 0}thead{display:table-header-group}
  .mangler{background:#fff}[contenteditable]{outline:0!important;background:none!important}
 }
 </style>
@@ -182,19 +182,18 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
 <table><colgroup><col style="width:20%"><col style="width:8.5%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:13%"><col></colgroup>
 <thead><tr><th>Medisin</th><th>Styrke</th><th class="d">Morgen</th><th class="d">Middag</th><th class="d">Kveld</th><th class="d">Natt</th><th>Hvorfor</th><th>Godt å vite</th></tr></thead><tbody id="t-fast"></tbody></table></div>
 <div data-kun="stotte"><div class="sum" id="sumkort"></div>
-<h3>Medisiner ved behov: tas bare når du trenger dem</h3>
+<div class="hel"><h3>Medisiner ved behov: tas bare når du trenger dem</h3>
 <table><colgroup><col style="width:20%"><col style="width:8.5%"><col style="width:20%"><col style="width:12%"><col style="width:13%"><col class="gv"></colgroup>
-<thead><tr><th>Medisin</th><th>Styrke</th><th>Slik tar du den</th><th>Høyst per døgn</th><th>Hvorfor</th><th class="gv">Godt å vite</th></tr></thead><tbody id="t-behov"></tbody></table>
+<thead><tr><th>Medisin</th><th>Styrke</th><th>Slik tar du den</th><th>Høyst per døgn</th><th>Hvorfor</th><th class="gv">Godt å vite</th></tr></thead><tbody id="t-behov"></tbody></table></div>
 </div>
 
-<div data-kun="kur" id="kbehov-del">
+<div data-kun="kur" id="kbehov-del" class="hel">
 <h3>Ved behov</h3>
 <table><colgroup><col style="width:17%"><col style="width:7%"><col style="width:20.5%"><col style="width:12%"><col style="width:12%"><col class="gv"></colgroup>
 <thead><tr><th>Medisin</th><th>Styrke</th><th>Slik tar du den</th><th>Høyst per døgn</th><th>Hvorfor</th><th class="gv">Godt å vite</th></tr></thead><tbody id="t-kbehov"></tbody></table>
 </div>
 
-<div class="slik" id="slik" hidden><h3>Slik tar du medisinene</h3><ul contenteditable="true" role="textbox" aria-multiline="true" aria-label="Slik tar du medisinene"></ul></div>
-<p class="glemt" id="glemt"><b>Har du glemt en dose,</b> skal du ikke ta dobbel dose neste gang. Er det snart tid for neste dose, hopper du over den du glemte. <span id="glemt-dex">Har du glemt deksametason før kuren, ringer du oss før du kommer.</span></p>
+<div class="slik" id="slik" hidden><h3>Viktig om medisinene</h3><ul contenteditable="true" role="textbox" aria-multiline="true" aria-label="Viktig om medisinene"></ul></div>
 <div class="beskjed"><b>Beskjed til deg:</b><span contenteditable aria-label="Beskjed til pasienten" id="beskjed"></span></div>
 <div class="bunn">
 <div class="boks"><h3>Ring oss med en gang hvis du</h3><ul>
@@ -202,6 +201,8 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
 <li>blir tungpustet, får diaré som ikke gir seg, eller utslett som brer seg</li>
 <li>kaster opp medisinene, eller ikke får i deg drikke</li></ul>
 <p>Mål temperaturen <b>før</b> du tar paracetamol. Paracetamol og deksametason kan skjule feber. Ring også hvis du føler deg syk uten feber.</p></div>
+<div class="boks g" id="glemt"><h3>Har du glemt en dose?</h3>
+<ul><li>Ikke ta dobbel dose neste gang.</li><li>Er det snart tid for neste dose, hopper du over den du glemte.</li><li id="glemt-dex"><b>Deksametason før kuren:</b> ring oss før du kommer.</li></ul></div>
 <div class="boks b"><h3>Hvem ringer du?</h3>
 <div class="tlf">Dagposten, dagtid: <span contenteditable aria-label="Telefon til Dagposten" id="tlf"></span></div>
 <div>St. Olavs hospital, sentralbord: <b>72 57 30 00</b></div>
@@ -381,12 +382,12 @@ function velgKur(){const k=flat[$('#kurvalg').value],m=K[k[2]];
 
 /* ---------- Felles ---------- */
 function tomRad(tb,n,t){const b=$(tb);if(!b.children.length){const tr=document.createElement('tr');tr.className='tom';const td=document.createElement('td');td.colSpan=n;td.dataset.n=n;td.textContent=t;tr.append(td);b.append(tr)}}
-// råd om mat, drikke og svelging, hentet fra «Godt å vite». Lages på nytt bare når medisinene på kortet endres.
-const MAT=[[/Pantoprazol/,'en time før mat. Svelges hel.'],[/Melatonin/,'etter mat, 1–2 timer før du legger deg. Svelges hel.'],[/^(Oksykodon|Morfin) depottablett|^Oksykodon og nalokson/,'svelges hel.'],[/Ibuprofen/,'med mat.'],[/Doksysyklin/,'med et stort glass vann, sittende eller stående.'],[/Makrogol/,'løses i et halvt glass vann. Drikk godt ellers også.'],[/Nystatin/,'ristes. Tas etter mat og drikke.'],[/Gaviscon/,'vent 2–3 timer mellom Gaviscon og andre medisiner.'],[/Zopiklon|Oksazepam/,'ikke sammen med alkohol.']];
-let matListe='';
-function slik(){const navn=[...new Set($$('#t-kur tr:not(.tom),#t-fast tr:not(.tom),#t-behov tr:not(.tom)').map(t=>t.children[0].querySelector('[contenteditable]').textContent.trim()))],l=[];
- navn.forEach(n=>{const x=MAT.find(y=>y[0].test(n));if(x)l.push([n,x[1]])});
- const ny=JSON.stringify(l);if(ny!==matListe){matListe=ny;$('#slik ul').replaceChildren(...l.map(([n,t])=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=n+': ';li.append(b,t);return li}))}
+// viktige opplysninger, én linje per medisin: teksten i «Godt å vite» på de to andre kortene. Lages på nytt bare når den endres.
+let viktigListe='';
+function slik(){const tekst=new Map(),ta=c=>c.querySelector('[contenteditable]').textContent.trim();
+ $$('#t-fast tr:not(.tom),#t-behov tr:not(.tom),#t-kbehov tr:not(.tom)').forEach(t=>{const n=ta(t.children[0]),m=ta(t.children[t.closest('#t-fast')?7:5]);if(n&&m&&!m.startsWith('Samme medisin')&&!tekst.has(n))tekst.set(n,m)});
+ $$('#t-kur tr:not(.tom)').forEach(t=>{const n=ta(t.children[0]),m=Object.values(alle).find(x=>x.n===n)?.m;if(n&&m&&!tekst.has(n))tekst.set(n,m)});
+ const l=[...tekst],ny=JSON.stringify(l);if(ny!==viktigListe){viktigListe=ny;$('#slik ul').replaceChildren(...l.map(([n,t])=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=n+': ';li.append(b,t);return li}))}
  $('#slik').hidden=naa!=='samlet'||!l.length;
  $('#glemt-dex').hidden=naa==='stotte'||!/Deksametason/.test($('#t-kur').textContent);$('#glemt').hidden=naa==='kur'&&$('#t-kur').querySelector('.tom')&&$('#vit').hidden&&$('#t-kbehov .tom')}
 function oppdater(fra){
