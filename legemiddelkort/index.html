@@ -81,7 +81,7 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
 .mangler{background:var(--warnbg)}
 .slett{float:right;border:0;background:none;color:var(--red);font-size:1.1rem;line-height:1;cursor:pointer;padding:2px 4px}
 .tom td{color:var(--muted);font-style:italic}
-.bunn{display:flex;gap:10px;margin-top:14px}.bunn .boks{flex:1 1 0}.bunn .boks:first-child{flex-grow:1.68}.bunn .boks.g{flex-grow:.83}.boks.g{border-color:#8a6d1f;background:#fdf8ea}.boks.g h3{color:#6b5310}
+.bunn{display:flex;gap:10px;margin-top:14px}.bunn .boks{flex:1 1 0}.bunn .boks:first-child{flex-grow:1.68}.bunn .boks.g{flex-grow:.83}.to{display:flex;gap:10px;margin-top:10px}.to .boks{flex:1 1 0}.pcm p:first-child{font-weight:700}.boks.g{border-color:#8a6d1f;background:#fdf8ea}.boks.g h3{color:#6b5310}
 .boks{border:1.5px solid var(--red);background:var(--redbg);border-radius:6px;padding:8px 12px}
 .boks.b{border-color:var(--accent);background:var(--soft)}
 .boks h3{margin:0 0 2px;color:var(--red)}.boks.b h3{color:var(--accent)}
@@ -104,7 +104,7 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
  .felt{margin:5pt 0 2pt;gap:4pt 12pt}.kort h3{margin:4pt 0 1pt;break-after:avoid}.boks p,.boks ul{margin:0}.kort th,.kort td{padding:1.5pt 5pt}.boks h3{margin:0 0 1pt}
  .kort table{font-size:10pt}.kort th,.liten,.fot{font-size:8.8pt}.kort .plan .d .tab{font-size:11pt;min-height:0;line-height:1.1}.kort .plan .d .tid{font-size:9.5pt;line-height:1.05}.kort .plan .d .mg,.plan .n .start{font-size:8.5pt}.kort .plan .d .tid:empty,.kort .plan .d .mg:empty{display:none!important}.dose .tid:empty,.dose .mg:empty{display:none!important}.grp{break-after:avoid}.kort .grp td{padding:1.5pt 5pt}
  .alias{font-size:9pt;line-height:1.05;min-height:0!important}.alias:empty{display:none!important}
- .bunn{margin-top:4pt}.boks{padding:2pt 9pt}.fot{margin-top:2pt}.beskjed{margin-top:4pt;padding:2pt 9pt}
+ .to{margin-top:4pt;break-inside:avoid}.bunn{margin-top:4pt}.boks{padding:2pt 9pt}.fot{margin-top:2pt}.beskjed{margin-top:4pt;padding:2pt 9pt}
  tr,.boks,.bunn,.beskjed,.hel{break-inside:avoid}.slik li{padding:1pt 0}thead{display:table-header-group}
  .mangler{background:#fff}[contenteditable]{outline:0!important;background:none!important}
 }
@@ -157,6 +157,7 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
 <h2>Velg medisinene pasienten skal ha</h2>
 <p class="liten">Trykk på styrken for å legge medisinen på kortet. Du kan legge til samme medisin flere ganger, for eksempel oksykodon depot 10 mg og 5 mg, og samlet dose regnes ut. Opioider, gabapentin, ibuprofen og oksazepam har ingen ferdig dose. Skriv bare antall tabletter i de gule feltene. På det samlede kortet skriver du dosen under «Dagen før», så fylles resten av dagene ut. Endrer du en senere dag, gjelder det bare den dagen.</p>
 <div class="valg" id="valg"></div>
+<div class="rad"><label>Høyeste døgndose av paracetamol <select id="pcmgrense"><option value="4000">4 g: over 50 kg</option><option value="3000">3 g: 40–50 kg</option><option value="2000">2 g: alvorlig leversykdom, cirrhose, kronisk underernæring eller alkoholmisbruk</option></select></label></div>
 <div class="sum" id="sumskjerm" role="status"></div>
 <div class="varsel" id="v-stotte" role="status" hidden></div>
 <div class="rad"><button type="button" class="knapp" data-ny="fast">+ Egen fast medisin</button><button type="button" class="knapp" data-ny="behov">+ Egen medisin ved behov</button><button type="button" class="knapp" id="tom">Tøm kortet</button><button type="button" class="knapp p" data-skriv>Skriv ut</button></div>
@@ -194,6 +195,12 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
 </div>
 
 <div class="slik" id="slik" hidden><h3>Viktig om medisinene</h3><ul contenteditable="true" role="textbox" aria-multiline="true" aria-label="Viktig om medisinene"></ul></div>
+<div class="to"><div class="boks pcm" id="pcm" hidden><h3>Pass på: ikke ta for mye paracetamol</h3><div id="pcm-tekst" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Paracetamol, døgndose og grense"></div></div>
+<div class="boks kjor" id="kjor" hidden><h3>Bilkjøring og førerkort</h3><div contenteditable="true" role="textbox" aria-multiline="true" aria-label="Bilkjøring og førerkort"><p>Du bruker <span id="kjor-med"></span>. Slike medisiner kan gjøre det farlig og ulovlig å kjøre. Snakk med oss før du kjører.</p><ul>
+<li>Ikke kjør den første uken etter at du har startet, eller etter at dosen er økt.</li>
+<li>Ikke kjør før det har gått minst 8 timer siden du tok en ekstra dose hurtigvirkende medisin.</li>
+<li>Ikke kjør hvis du er trøtt, svimmel eller ukonsentrert, uansett dose.</li>
+<li>Bruker du medisinen i mer enn en uke, kan du ikke kjøre tung bil eller buss, eller bruke kjøreseddel.</li></ul></div></div></div>
 <div class="beskjed"><b>Beskjed til deg:</b><span contenteditable aria-label="Beskjed til pasienten" id="beskjed"></span></div>
 <div class="bunn">
 <div class="boks"><h3>Ring oss med en gang hvis du</h3><ul>
@@ -217,7 +224,9 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
 <li>Felleskatalogen, lest 30. desember 2026: <a href="https://www.felleskatalogen.no/medisin/paracet-karo-pharma-562628">paracetamol</a>, <a href="https://www.felleskatalogen.no/medisin/movicol-norgine-641849">makrogol</a>, <a href="https://www.felleskatalogen.no/medisin/laxoberal-opella-healthcare-560860">natriumpikosulfat</a>, <a href="https://www.felleskatalogen.no/medisin/somac-takeda-564029">pantoprazol</a>, <a href="https://www.felleskatalogen.no/medisin/gaviscon-nordic-drugs-559574">Gaviscon</a>, <a href="https://www.felleskatalogen.no/medisin/afipran-orifarm-healthcare-545798">metoklopramid</a>, <a href="https://www.felleskatalogen.no/medisin/pasienter/pil-zofran-sandoz-683475">ondansetron</a>, <a href="https://www.felleskatalogen.no/medisin/akynzeo-helsinn-birex-pharmaceuticals-613536">Akynzeo</a>, <a href="https://www.felleskatalogen.no/medisin/imodium-mcneil-560028">loperamid</a>, <a href="https://www.felleskatalogen.no/medisin/imovane-sanofi-aventis-560033">zopiklon</a>, <a href="https://www.felleskatalogen.no/medisin/circadin-neurim-547516">melatonin</a>, <a href="https://www.felleskatalogen.no/medisin/hydrokortison-evolan-evolan-pharma-559888">hydrokortison</a>, <a href="https://www.felleskatalogen.no/medisin/pasienter/pil-cetirizin-sandoz-sandoz-569542">cetirizin</a>, <a href="https://www.felleskatalogen.no/medisin/nystimex-rph-pharmaceuticals-596281">nystatin</a>, <a href="https://www.felleskatalogen.no/medisin/cosylan-viatris-547676">etylmorfin</a>, <a href="https://www.felleskatalogen.no/medisin/pinex-forte-teva-562841">Pinex Forte</a>, <a href="https://www.felleskatalogen.no/medisin/oxycontin-mundipharma-562548">OxyContin</a>, <a href="https://www.felleskatalogen.no/medisin/oxynorm-mundipharma-562551">OxyNorm</a>, <a href="https://www.felleskatalogen.no/medisin/targiniq-mundipharma-564421">Targiniq</a>, <a href="https://www.felleskatalogen.no/medisin/dolcontin-mundipharma-548098">Dolcontin</a>, <a href="https://www.felleskatalogen.no/medisin/morfin-orifarm-healthcare-561671">morfin</a>, <a href="https://www.felleskatalogen.no/medisin/pepcid-mcneil-562735">famotidin</a>.</li>
 <li>Avføringsmiddel ved opioid, og omregning mellom oksykodon og morfin: <a href="https://www.helsedirektoratet.no/retningslinjer/palliasjon-i-kreftomsorgen-handlingsprogram/symptomer-og-tilstander/obstipasjon">Helsedirektoratet, palliasjon i kreftomsorgen</a>. Doksysyklin ved utslett og febergrensene følger sidene Medikamentell behandling og Bivirkninger.</li>
 <li>Telefonnumrene er fra stolav.no, lest 30. desember 2026: <a href="https://www.stolav.no/avdelinger/klinikk-for-lunge-og-arbeidsmedisin/lungemedisinsk-avdeling/lunge-dagenhet/">Lungemedisin dagenhet</a> (Dagposten) og <a href="https://www.stolav.no/avdelinger/klinikk-for-lunge-og-arbeidsmedisin/lungemedisinsk-avdeling/">Lungemedisinsk avdeling</a>.</li>
-<li>Handelsnavnene er fra <a href="https://www.felleskatalogen.no/medisin/substansregister/oksykodon">virkestoffregisteret i Felleskatalogen</a>, lest 30. desember 2026. Registeret viser ikke alle preparater, og apotekene kan ha andre. Paralgin forte står ikke sammen med Pinex Forte, fordi den har 400 mg paracetamol og ikke 500 mg.</li>
+<li>Bilkjøring ved opioider: Helsedirektoratets <a href="https://www.helsedirektoratet.no/veiledere/forerkortveileder/midler-som-kan-pavirke-kjoreevnen-35-37">førerkortveileder, §§ 35–37</a>, lest 30. desember 2026. Se også <a href="https://holeira.github.io/Lungekreft/#forerkort">Førerkort</a> i portalen. Legen må vurdere hver pasient. Høyeste døgndose er 300 mg morfinekvivalenter for førerkortgruppe 1.</li>
+<li>Handelsnavnene er fra <a href="https://www.felleskatalogen.no/medisin/substansregister/oksykodon">virkestoffregisteret i Felleskatalogen</a>, lest 30. desember 2026. Registeret viser ikke alle preparater, og apotekene kan ha andre. Paralgin forte (400 mg paracetamol) og Pinex Forte (500 mg) er egne valg, fordi styrken er ulik.</li>
+<li>Grensene for paracetamol (4 g over 50 kg, 3 g ved 40–50 kg, 2 g ved alvorlig leversykdom, cirrhose, kronisk underernæring eller alkoholmisbruk): <a href="https://www.felleskatalogen.no/medisin/paracet-karo-pharma-562628">Paracet</a>. <a href="https://www.felleskatalogen.no/medisin/paralgin-forte-paralgin-major-karo-pharma-562631">Paralgin forte</a>: dosering. Lest i Felleskatalogen 30. desember 2026.</li>
 <li>Ikke kontrollert mot kilde: rådet om glemt dose, styrkene for gabapentin, ibuprofen og oksazepam, og rådene om når melatonin og doksysyklin tas.</li>
 <li>Ikke avklart: deksametasondosen før paklitaksel sammen med immunterapi, og forbehandlingen ved docetaksel. Se merknaden når du velger kuren.</li>
 </ul></section>
@@ -236,10 +245,12 @@ const NAVN=[[/^Paracetamol og kodein/,'Pinex Forte'],[/^Paracetamol/,'Paracet, P
 const også=n=>{const x=NAVN.find(y=>y[0].test(n||''));return x?'Også: '+x[1]:''};
 const MED=[
 ['Smerter',[
- {id:'pcmf',v:'Paracetamol, fast',n:'Paracetamol',st:['1 g','500 mg'],d:['1 tabl.','1 tabl.','1 tabl.','1 tabl.'],d2:{'500 mg':['2 tabl.','2 tabl.','2 tabl.','2 tabl.']},h:'Smerter',m:'Aldri mer enn 4 g i døgnet, 3 g hvis du veier under 50 kg. Regn med alt som inneholder paracetamol. Mål temperaturen først.',vs:'Paracetamol'},
- {id:'pcmb',v:'Paracetamol, ved behov',n:'Paracetamol',st:['500 mg','1 g'],b:['1–2 tabletter inntil 4 ganger, minst 4–6 timer mellom','8 tabletter'],b2:{'1 g':['1 tablett inntil 4 ganger, minst 4–6 timer mellom','4 tabletter']},h:'Smerter',m:'Aldri mer enn 4 g i døgnet, 3 g hvis du veier under 50 kg. Mål temperaturen først.',vs:'Paracetamol'},
- {id:'pif',v:'Pinex Forte, fast',n:'Paracetamol og kodein',st:['500 mg/30 mg'],d:['','','',''],fyll:[0,1,2,3],h:'Smerter',m:'Inneholder paracetamol. Ikke ta annen paracetamol i tillegg uten at vi har avtalt det. Kan gi forstoppelse og døsighet. Spør oss før du kjører bil.',vs:'Paracetamol',op:1,kod:1},
- {id:'pib',v:'Pinex Forte, ved behov',n:'Paracetamol og kodein',st:['500 mg/30 mg'],b:['1–2 tabletter inntil 4 ganger, minst 4 timer mellom','8 tabletter'],h:'Smerter',m:'Inneholder paracetamol. Ikke ta annen paracetamol i tillegg uten at vi har avtalt det. Kan gi forstoppelse og døsighet. Spør oss før du kjører bil.',vs:'Paracetamol',op:1,kod:1},
+ {id:'pcmf',v:'Paracetamol, fast',n:'Paracetamol',st:['1 g','500 mg'],d:['1 tabl.','1 tabl.','1 tabl.','1 tabl.'],d2:{'500 mg':['2 tabl.','2 tabl.','2 tabl.','2 tabl.']},h:'Smerter',m:'Regn med alt som inneholder paracetamol. Se ruten om paracetamol. Mål temperaturen først.',vs:'Paracetamol'},
+ {id:'pcmb',v:'Paracetamol, ved behov',n:'Paracetamol',st:['500 mg','1 g'],b:['1–2 tabletter inntil 4 ganger, minst 4–6 timer mellom','8 tabletter'],b2:{'1 g':['1 tablett inntil 4 ganger, minst 4–6 timer mellom','4 tabletter']},h:'Smerter',m:'Regn med alt som inneholder paracetamol. Se ruten om paracetamol. Mål temperaturen først.',vs:'Paracetamol'},
+ {id:'pif',v:'Pinex Forte, fast',n:'Paracetamol og kodein',al:'Pinex Forte',st:['500 mg/30 mg'],d:['','','',''],fyll:[0,1,2,3],h:'Smerter',m:'Inneholder paracetamol. Se ruten om paracetamol. Kan gi forstoppelse og døsighet. Spør oss før du kjører bil.',vs:'Paracetamol',op:1,kod:1},
+ {id:'pib',v:'Pinex Forte, ved behov',n:'Paracetamol og kodein',al:'Pinex Forte',st:['500 mg/30 mg'],b:['1–2 tabletter inntil 4 ganger, minst 4 timer mellom','8 tabletter'],h:'Smerter',m:'Inneholder paracetamol. Se ruten om paracetamol. Kan gi forstoppelse og døsighet. Spør oss før du kjører bil.',vs:'Paracetamol',op:1,kod:1},
+ {id:'paf',v:'Paralgin forte, fast',n:'Paracetamol og kodein',al:'Paralgin forte',st:['400 mg/30 mg'],d:['','','',''],fyll:[0,1,2,3],h:'Smerter',m:'Inneholder paracetamol. Se ruten om paracetamol. Kan gi forstoppelse og døsighet. Spør oss før du kjører bil.',vs:'Paracetamol',op:1},
+ {id:'pab',v:'Paralgin forte, ved behov',n:'Paracetamol og kodein',al:'Paralgin forte',st:['400 mg/30 mg'],b:['1–2 tabletter inntil 4 ganger, minst 6 timer mellom','8 tabletter'],h:'Smerter',m:'Inneholder paracetamol. Se ruten om paracetamol. Kan gi forstoppelse og døsighet. Spør oss før du kjører bil.',vs:'Paracetamol',op:1},
  {id:'okl',v:'Oksykodon depot (OxyContin)',n:'Oksykodon depottablett',st:['5 mg','10 mg','20 mg','30 mg','40 mg','60 mg','80 mg'],...LANG,vs:'Oksykodon',f:1.5},
  {id:'tar',v:'Targiniq',n:'Oksykodon og nalokson depottablett',st:['5 mg/2,5 mg','10 mg/5 mg','15 mg/7,5 mg','20 mg/10 mg','30 mg/15 mg'],...LANG,vs:'Oksykodon',f:1.5,tar:1},
  {id:'okk',v:'Oksykodon hurtigvirkende (OxyNorm)',n:'Oksykodon kapsel',st:['5 mg','10 mg','20 mg'],...KORT,vs:'Oksykodon'},
@@ -280,8 +291,8 @@ const alle=Object.fromEntries(MED.flatMap(g=>g[1]).map(m=>[m.id,m]));
 function celle(txt,navn,cls,mangler){const td=document.createElement('td');if(cls)td.className=cls;const s=document.createElement('div');s.contentEditable='true';s.setAttribute('role','textbox');s.setAttribute('aria-label',navn);s.textContent=txt||'';td.append(s);if(cls==='n'){const a=document.createElement('div');a.className='alias';a.contentEditable='true';a.setAttribute('role','textbox');a.setAttribute('aria-label','Andre navn på medisinen');a.textContent=også(txt);td.append(a)}if(mangler)td.dataset.krav=navn;return td}
 function rad(tb,celler,id){tb.querySelector('.tom')?.remove();const tr=document.createElement('tr');tr.append(...celler);if(id)tr.dataset.id=id;
  const x=document.createElement('button');x.type='button';x.className='slett';x.textContent='×';x.setAttribute('aria-label','Fjern medisinen');x.onclick=()=>{tr.remove();grupper();oppdater()};celler[0].prepend(x);const like=id?[...tb.querySelectorAll(`tr[data-id="${id}"]`)].pop():null;like?like.after(tr):tb.append(tr);return tr}
-function fastRad(m){const tr=rad($('#t-fast'),[celle(m.n,'Medisin','n'),celle(m.s,'Styrke','',m.fyll&&!m.s),...['Morgen','Middag','Kveld','Natt'].map((t,i)=>{const td=celle(m.d[i],t,'d',m.fyll&&m.fyll.includes(i));return td}),celle(m.h,'Hvorfor'),celle(m.m,'Godt å vite')],m.id);grupper();return tr}
-function behovRad(tb,m){return rad($(tb),[celle(m.n,'Medisin','n'),celle(m.s,'Styrke','',m.fyll&&!m.s),celle(m.b[0],'Slik tar du den','',m.fyll),celle(m.b[1],'Høyst per døgn','',m.fyll),celle(m.h,'Hvorfor'),celle(m.m,'Godt å vite','gv')],m.id)}
+function fastRad(m){const tr=rad($('#t-fast'),[celle(m.n,'Medisin','n'),celle(m.s,'Styrke','',m.fyll&&!m.s),...['Morgen','Middag','Kveld','Natt'].map((t,i)=>{const td=celle(m.d[i],t,'d',m.fyll&&m.fyll.includes(i));return td}),celle(m.h,'Hvorfor'),celle(m.m,'Godt å vite')],m.id);if(m.al)tr.querySelector('.alias').textContent='Også: '+m.al;grupper();return tr}
+function behovRad(tb,m){const tr=rad($(tb),[celle(m.n,'Medisin','n'),celle(m.s,'Styrke','',m.fyll&&!m.s),celle(m.b[0],'Slik tar du den','',m.fyll),celle(m.b[1],'Høyst per døgn','',m.fyll),celle(m.h,'Hvorfor'),celle(m.m,'Godt å vite','gv')],m.id);if(m.al)tr.querySelector('.alias').textContent='Også: '+m.al;return tr}
 // Dosecelle: antall tabletter (stort), tidspunkt og mg (lite). mg er fasit når styrken endres.
 function sett(td,t){t=t||'';const[tab,tid,mg]=td.children,m=t.match(/^(\d+(?:[.,]\d+)?\s*mg)[,\s]*(.*)$/i),k=t.replace(/^(\d+) kapsel/,'$1 kaps.').match(/^(\d+ kaps\.)[,\s]*(.*)$/);
  tab.textContent=m?'':k?k[1]:t;tid.textContent=m?m[2]:k?k[2]:'';mg.textContent=m?m[1]:''}
@@ -391,6 +402,28 @@ function slik(){const tekst=new Map(),ta=c=>c.querySelector('[contenteditable]')
  const l=[...tekst],ny=JSON.stringify(l);if(ny!==viktigListe){viktigListe=ny;$('#slik ul').replaceChildren(...l.map(([n,t])=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=n+': ';li.append(b,t);return li}))}
  $('#slik').hidden=naa!=='samlet'||!l.length;
  $('#glemt-dex').hidden=naa==='stotte'||!/Deksametason/.test($('#t-kur').textContent);$('#glemt').hidden=naa==='kur'&&$('#t-kur').querySelector('.tom')&&$('#vit').hidden&&$('#t-kbehov .tom')}
+// paracetamol: fast døgndose, det som er igjen til grensen, og teksten til pasienten. null betyr at en dose mangler eller ikke kan leses.
+const PCM=/paracet|pinex|panodil|paralgin|altermol/i;let pcmTekst='';const liten=t=>t.charAt(0).toLowerCase()+t.slice(1);
+function paracetamol(mg,stk){const L=+$('#pcmgrense').value,ta=c=>c.querySelector('[contenteditable]').textContent.trim(),er=t=>alle[t.dataset.id]?.vs==='Paracetamol'||PCM.test(t.children[0].textContent),g=x=>kom(Math.round(x/10)/100)+' g';
+ const frad=naa==='kur'?[]:$$('#t-fast tr:not(.tom)').filter(er),brad=$$(naa==='kur'?'#t-kbehov tr:not(.tom)':naa==='stotte'?'#t-behov tr:not(.tom)':'#t-behov tr:not(.tom),#t-kbehov tr:not(.tom)').filter(er);
+ let ukjent=false;const dager=Array(6).fill(0),tall1=t=>{if(!t)return 0;const n=stk(t);if(!n)ukjent=true;return n};
+ frad.forEach(t=>{const st=mg(ta(t.children[1])),d=[2,3,4,5].map(i=>ta(t.children[i]));if(!st||d.every(x=>!x)){ukjent=true;return}
+  const n=d.map(tall1),av=naa==='samlet'&&t._avvik||{};
+  for(let k=0;k<6;k++)[0,1].forEach(h=>{const a=av[k*2+h];dager[k]+=st*(a?tall1(a[0])+(/^\+/.test(a[1])?tall1(a[1].replace(/^\+\s*/,'').replace(/\s*(middag|natt).*$/i,'')):0):n[h*2]+n[h*2+1])})});
+ const fast=Math.max(...dager),rest=Math.max(0,L-fast);
+ const beh=brad.map(t=>{const st=mg(ta(t.children[1])),h=ta(t.children[3]),gram=h.match(/(\d+(?:[.,]\d+)?)\s*g\b/i),tl=(h.match(/\d+(?:[.,]\d+)?/g)||[]).map(tall),mx=gram&&st?Math.floor(tall(gram[1])*1000/st):tl.length?Math.max(...tl):null;
+  return{t,st,mx,n:st?Math.min(mx??99,Math.floor(rest/st+1e-9)):null,navn:ta(t.children[0])+' '+ta(t.children[1])}});
+ const maks=beh.reduce((a,b)=>a+(b.mx===null?0:b.mx*b.st),0),vis=frad.length+brad.length>0;
+ const tab=n=>n+(n===1?' tablett ':' tabletter '),l=[];
+ if(vis){const ja=beh.filter(b=>b.n>0),nei=beh.filter(b=>b.n===0);
+  if(ukjent)l.push('Du bruker nå fast ______ g paracetamol i døgnet. Grensen din er '+g(L)+'. Du kan derfor bare ta ______ g til i løpet av døgnet.');
+  else{let x=fast?'Du bruker nå fast '+g(fast)+' paracetamol i døgnet. Grensen din er '+g(L)+'. ':'Du bruker ikke paracetamol fast. ';
+   x+=!rest?'Du skal derfor ikke ta mer paracetamol i tillegg.':fast?'Du kan derfor bare ta '+g(rest)+' til i løpet av døgnet.':'Grensen din er '+g(L)+' i døgnet.';l.push(x);
+   if(rest){if(ja.length)l.push('Det betyr høyst '+ja.map(b=>tab(b.n)+liten(b.navn)).join(', eller ')+'.'+(ja.length>1?' Tar du litt av hver, må du regne dem sammen.':''));else if(!beh.length)l.push('Det betyr høyst '+tab(Math.floor(rest/500))+'paracetamol 500 mg.');
+    if(nei.length)l.push('Du skal ikke ta '+nei.map(b=>liten(b.navn)).join(' eller ')+' i tillegg.')}}
+  l.push('Paracetamol finnes i Paracet, Pinex, Panodil, Altermol, Pinex Forte og Paralgin forte, og i noen medisiner du kan kjøpe uten resept. Regn med alle.')}
+ const ny=JSON.stringify(l);if(ny!==pcmTekst){pcmTekst=ny;$('#pcm-tekst').replaceChildren(...l.map(t=>{const e=document.createElement('p');e.textContent=t;return e}))}
+ $('#pcm').hidden=!vis;return{vis,L,fast,ukjent,rest,beh,maks,g}}
 function oppdater(fra){
  tomRad('#t-fast',8,'Ingen faste medisiner');tomRad('#t-behov',6,'Ingen medisiner ved behov');tomRad('#t-kur',15,'Ingen medisiner på faste dager');tomRad('#t-kbehov',6,'Ingen medisiner ved behov');
  slik();
@@ -401,28 +434,35 @@ function oppdater(fra){
  const f1=n=>String(Math.round(n*100)/100).replace('.',',');
  const mg=t=>{const m=t.match(/(\d+(?:[.,]\d+)?)\s*(m?g)\b/i);return m?tall(m[1])*(m[2].toLowerCase()==='g'?1000:1):0};
  const stk=t=>{const m=t.replace(/½/g,x=>',5').match(/^\s*(\d*(?:[.,]\d+)?)\s*(tabl|kaps|$)/i);return m&&m[1]?tall(m[1].replace(/^[,.]/,'0.')):0};
- let pcm=0,delt=false,mekv=0;const grp={};
+ let delt=false,mekv=0;const grp={};
  $$('#t-fast tr[data-id]').forEach(tr=>{const m=alle[tr.dataset.id];if(!m||!m.vs)return;const st=mg(tr.children[1].textContent),d=[2,3,4,5].map(i=>{const t=tr.children[i].firstChild.textContent;if(m.depot&&/½|[.,]5/.test(t))delt=true;return stk(t)*st});
-  const g=grp[m.id]??={m,d:[0,0,0,0],n:0};d.forEach((x,i)=>g.d[i]+=x);g.n++;const s=d.reduce((a,b)=>a+b);if(m.vs==='Paracetamol')pcm+=s;if(m.f)mekv+=s*m.f});
- $$('#t-behov tr[data-id]').forEach(tr=>{const m=alle[tr.dataset.id];if(m&&m.vs==='Paracetamol')pcm+=(parseFloat(tr.children[3].textContent)||0)*mg(tr.children[1].textContent)});
+  const g=grp[m.id]??={m,d:[0,0,0,0],n:0};d.forEach((x,i)=>g.d[i]+=x);g.n++;const s=d.reduce((a,b)=>a+b);if(m.f)mekv+=s*m.f});
+ const P=paracetamol(mg,stk);
  const linje=g=>{const L=['morgen','middag','kveld','natt'],e=document.createElement('div'),b=document.createElement('b');b.textContent='Samlet dose '+g.m.n+': ';e.append(b,L.map((l,i)=>g.d[i]?l+' '+f1(g.d[i])+' mg':'').filter(Boolean).join(', ')+' ('+f1(g.d.reduce((a,b)=>a+b))+' mg i døgnet)');return e};
  const G=Object.values(grp).filter(g=>g.d.some(Boolean));
  $('#sumkort').replaceChildren(...G.filter(g=>g.n>1).map(linje));
  $('#sumskjerm').replaceChildren(...G.map(linje));
+ if(P.vis){const e=document.createElement('div');e.textContent='Paracetamol: fast '+(P.ukjent?'ukjent, dose mangler':P.g(P.fast))+', ved behov inntil '+P.g(P.maks)+'. Grense '+P.g(P.L)+' i døgnet.';$('#sumskjerm').append(e)}
  if(mekv){const e=document.createElement('div');e.textContent='Faste depotopioider tilsvarer omtrent '+f1(mekv)+' mg morfin per os i døgnet (10 mg oksykodon regnet som 15 mg morfin).';$('#sumskjerm').append(e)}
  MED.forEach(x=>x[1].forEach(m=>$('#m-'+m.id)?.classList.toggle('paa',!!$(`.kort tr[data-id="${m.id}"]`))));
  const p=$$('#t-fast tr[data-id],#t-behov tr[data-id]').map(r=>alle[r.dataset.id]).filter(Boolean),har=x=>p.some(m=>m[x]),v=[];
+ {const o=[...new Set(p.filter(m=>m.op).map(m=>liten(m.n)))];$('#kjor').hidden=naa!=='stotte'||!o.length;if(o.length)$('#kjor-med').textContent=o.length>1?o.slice(0,-1).join(', ')+' og '+o[o.length-1]:o[0];
+  const z=['zop','oxa'].filter(i=>p.some(m=>m.id===i)).length,g=z?150:300;if(o.length&&z>1)v.push('Førerkort: opioid sammen med både zopiklon og oksazepam oppfyller ikke helsekravet. Gi muntlig kjøreforbud.');if(o.length&&mekv>g)v.push('Førerkort: faste depotopioider tilsvarer '+f1(mekv)+' mg morfin i døgnet. Grensen i helsekravet for personbil er '+g+' mg'+(z?', fordi grensen halveres sammen med zopiklon eller oksazepam':'')+'. Behovsdoser kommer i tillegg. Vurder muntlig kjøreforbud.')}
  if(har('op')&&!har('lax'))v.push('Opioid uten avføringsmiddel. Helsedirektoratet anbefaler alltid forebyggende avføringsmiddel, unntatt ved kronisk diaré, ileostomi og hos døende.');
  if(har('op')&&har('sov'))v.push('Opioid sammen med sovemedisin, beroligende eller gabapentin gir fare for pustestans og fall. Unngå kombinasjonen hvis du kan.');
  if(har('ns'))v.push('Ibuprofen: unngå ved nyresvikt og lave blodplater, og i dagene rundt pemetreksed ved nedsatt nyrefunksjon.');
- if(pcm>4000)v.push('Paracetamol kan bli '+f1(pcm/1000)+' g i døgnet når alt på kortet tas, også det ved behov. Grensen er 4 g. Rett antallet eller ta bort en medisin.');
+ let rett=null;if(P.vis){
+  if(P.fast>P.L)v.push('Fast dose av paracetamol er '+P.g(P.fast)+' i døgnet. Grensen er '+P.g(P.L)+'. Rett dosen.');
+  else if(!P.ukjent&&P.fast+P.maks>P.L){v.push('Paracetamol kan bli '+P.g(P.fast+P.maks)+' i døgnet når alt på kortet tas, også det ved behov. Grensen er '+P.g(P.L)+'. Rett antallet eller ta bort en medisin.');rett=P.beh.filter(b=>b.n>0&&(b.mx===null||b.n<b.mx))}
+  if(P.ukjent)v.push('Fast dose av paracetamol kan ikke regnes ut, fordi antall tabletter eller styrke mangler eller ikke kan leses. Fyll ut, eller skriv tallene for hånd i ruten om paracetamol.');
+  if(P.beh.some(b=>b.mx===null||!b.st))v.push('Paracetamol ved behov mangler antall per døgn eller styrke, og er ikke med i regnestykket.')}
  if(har('kod'))v.push('Pinex Forte: Felleskatalogen anbefaler høyst 3 dagers behandling.');
  if(har('tar'))v.push('Targiniq skal ikke brukes ved moderat eller alvorlig leversvikt. Avføringsmiddel bør gis i tillegg.');
  if(delt)v.push('Depottabletter kan ikke deles. Velg en annen styrke, eller legg til en styrke til.');
  if(har('lop')&&har('lax'))v.push('Kortet har både avføringsmiddel og loperamid. Skriv til pasienten når de skal brukes.');
  if($$('#t-fast .mangler,#t-behov .mangler').length)v.push('Gule felt mangler dose eller styrke. Fyll dem ut her, eller for hånd etter utskrift.');
- if(naa==='samlet'){const av=$$('#t-fast tr').filter(x=>x._avvik&&Object.keys(x._avvik).length).map(x=>x.children[0].querySelector('[contenteditable]').textContent.trim());if(av.length)v.push(av.join(' og ')+' har en annen dose enkelte dager. Samlet dose og varslene her gjelder bare den vanlige dosen. Kontroller de dagene selv.');const nv=q=>$$(q).map(x=>x.querySelector('[contenteditable]').textContent.trim().split(/[\s(]/)[0]).filter(Boolean),k=new Set(nv('#t-kur tr:not(.tom),#t-kbehov tr:not(.tom)')),d=[...new Set(nv('#t-fast tr:not(.tom):not(.grp),#t-behov tr:not(.tom)'))].filter(x=>k.has(x));if(d.length)v.push(d.join(' og ')+' står både rundt kuren og blant støttemedisinene. Fjern den ene, eller kontroller at samlet dose er riktig.')}
- const b=$('#v-stotte');b.hidden=!v.length;b.replaceChildren();if(v.length){const u=document.createElement('ul');v.forEach(t=>{const l=document.createElement('li');l.textContent=t;u.append(l)});b.append(u)}
+ if(naa==='samlet'){const av=$$('#t-fast tr').filter(x=>x._avvik&&Object.keys(x._avvik).length).map(x=>x.children[0].querySelector('[contenteditable]').textContent.trim());if(av.length)v.push(av.join(' og ')+' har en annen dose enkelte dager. Samlet dose og varslene gjelder bare den vanlige dosen, unntatt for paracetamol, der høyeste dag er brukt. Kontroller de dagene selv.');const nv=q=>$$(q).map(x=>x.querySelector('[contenteditable]').textContent.trim().split(/[\s(]/)[0]).filter(Boolean),k=new Set(nv('#t-kur tr:not(.tom),#t-kbehov tr:not(.tom)')),d=[...new Set(nv('#t-fast tr:not(.tom):not(.grp),#t-behov tr:not(.tom)'))].filter(x=>k.has(x));if(d.length)v.push(d.join(' og ')+' står både rundt kuren og blant støttemedisinene. Fjern den ene, eller kontroller at samlet dose er riktig.')}
+ const b=$('#v-stotte');b.hidden=!v.length;b.replaceChildren();if(v.length){const u=document.createElement('ul');v.forEach(t=>{const l=document.createElement('li');l.textContent=t;u.append(l)});b.append(u);if(rett?.length){const k=document.createElement('button');k.type='button';k.className='knapp';k.textContent='Sett «Høyst per døgn» til '+rett.map(x=>x.n+' for '+x.navn).join(', og ');k.onclick=()=>{rett.forEach(x=>x.t.children[3].querySelector('[contenteditable]').textContent=x.n+(x.n===1?' tablett':' tabletter'));oppdater()};b.append(k)}}
 }
 MED.forEach(([g,l])=>{const f=document.createElement('fieldset'),le=document.createElement('legend');le.textContent=g;f.append(le);l.forEach(m=>{const d=document.createElement('div');d.className='med';d.id='m-'+m.id;const n=document.createElement('span');n.textContent=m.v;d.append(n);
  (m.st||['']).forEach(st=>{const b=document.createElement('button');b.type='button';b.className='pluss';b.textContent='+ '+(st||'Legg til');b.setAttribute('aria-label','Legg til '+m.v+' '+st);
@@ -431,7 +471,7 @@ $('#tom').onclick=()=>{$('#t-fast').replaceChildren();$('#t-behov').replaceChild
 $$('[data-ny]').forEach(b=>b.onclick=()=>{const t=b.dataset.ny,e={n:'',s:'',h:'',m:'',d:['','','','','',''],b:['','']};const tr=t==='fast'?fastRad(e):t==='kur'?kurRad(e):behovRad(t==='behov'?'#t-behov':'#t-kbehov',e);oppdater();(naa==='samlet'&&tr._plan||tr).querySelector('[contenteditable]').focus()});
 $$('[data-skriv]').forEach(b=>b.onclick=()=>print());
 function datoer(){const v=$('#kurdato').value;$$('[data-dag]').forEach(s=>{if(!v){s.textContent='';return}const d=new Date(v+'T12:00');d.setDate(d.getDate()+ +s.dataset.dag);s.textContent=d.toLocaleDateString('nb-NO',{weekday:'short',day:'numeric',month:'short'})})}
-$('#kurdato').oninput=datoer;$('#kurvalg').onchange=velgKur;
+$('#pcmgrense').onchange=()=>oppdater();$('#kurdato').oninput=datoer;$('#kurvalg').onchange=velgKur;
 $('#dato').textContent=new Date().toLocaleDateString('nb-NO',{day:'2-digit',month:'2-digit',year:'numeric'});
 document.addEventListener('input',e=>{if(e.target.closest('#t-sam,#vit')&&!e.target.matches('.start,[colspan] *'))planInn(e.target);if(e.target.closest('.kort'))oppdater(e.target)});
 document.addEventListener('focusout',e=>{if(e.target.matches?.('td.n>div:first-child')){const a=e.target.parentNode.querySelector('.alias');if(a&&!a.textContent.trim()){a.textContent=også(e.target.textContent.trim());const k=a.closest('tr')._kilde;if(k)k.querySelector('.alias').textContent=a.textContent}return}if(e.target.matches?.('.fast .tab')&&/^(\d+([.,]\d+)?|\d*½)$/.test(e.target.textContent.trim())){e.target.textContent=e.target.textContent.trim()+(/kapsel/.test(e.target.closest('tr').children[0].textContent)?' kaps.':' tabl.');planInn(e.target);oppdater(e.target);return}if(e.target.matches?.('.dose .tab')&&/^(\d+([.,]\d+)?|\d*½)$/.test(e.target.textContent.trim())){e.target.textContent=e.target.textContent.trim()+' tabl.';return}const td=e.target.closest?.('#t-fast td.d');if(!td)return;const t=e.target.textContent.trim();if(/^(\d+([.,]\d+)?|\d*½)$/.test(t)&&/mg|g$/.test(td.parentNode.children[1].textContent)){e.target.textContent=t+(/kapsel/.test(td.parentNode.children[0].textContent)?' kaps.':' tabl.');oppdater()}});
