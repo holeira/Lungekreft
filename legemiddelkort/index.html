@@ -125,7 +125,7 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
 .bak{border-top:2px dashed var(--line);margin-top:20px;padding-top:14px;font-size:16.5px}.bak h2{font-size:26px;color:var(--navy);margin:0 0 6px}.bak h3{font-size:19px;color:var(--navy);margin:10px 0 2px}.bak .om{border-bottom:1px solid var(--line);padding:3px 0;break-inside:avoid}.bak .om b{font-size:18px}.bak ul{margin:0;padding-left:20px}.bak p{margin:0 0 2px}.blank{background:#ffe08a}
 @media(max-width:600px){#enkel{padding:14px 12px}.tett .eb:not(.v)>div{grid-template-columns:1fr}.tett .eb>h3{width:auto}.ex .tl{white-space:normal}#enkel .topp .logo,#enkel .topp svg{max-width:100%}.eb{display:block}.eb>h3{width:auto}.er{grid-template-columns:105px 1fr}.er .h{grid-column:2}#enkel .topp{display:block}#enkel .topp .tit{text-align:left}}
 @media print{body.enkelt .rull,#rett{display:none!important}#enkel{border:0;box-shadow:none;max-width:none;margin:0;padding:0;font-size:14pt}#enkel .topp .avd{font-size:12pt}#enkel .topp h2{font-size:24pt}#enkel .topp .und{font-size:14pt}#enkel .gj,.ef,.er .h,.ev .h,.er .n.lang{font-size:12pt}.ef{margin-bottom:6pt}
-.eb,.ex{margin-bottom:5pt}.eb>h3{width:112pt;font-size:16.5pt;padding:5pt 8pt}.eb>h3 small{font-size:11.5pt}.eb>div{padding:3pt 10pt 4pt}.er{grid-template-columns:92pt 1fr 124pt;padding:1.5pt 0}.er .n{font-size:16pt}.er .m b,.ev b{font-size:15pt}.et{margin-top:3pt}.ex{padding:5pt 10pt}.ex .s,.ex .tl{font-size:16.5pt}
+.eb,.ex{margin-bottom:4pt}.eb>h3{width:112pt;font-size:16.5pt;padding:5pt 8pt}.eb>h3 small{font-size:11.5pt}.eb>div{padding:3pt 10pt 4pt}.er{grid-template-columns:92pt 1fr 150pt;padding:1pt 0}.er .n{font-size:16pt}.er .m b,.ev b{font-size:15pt}.et{margin-top:3pt}.ex{padding:5pt 10pt}.ex .s,.ex .tl{font-size:16.5pt}
 .tett .er{grid-template-columns:56pt 1fr;padding:1pt 0}.tett .er .n,.tett .er .m b,.tett .ev b{font-size:12.5pt}.tett .er .m,.tett .ev{font-size:12pt}.tett .eb>h3{width:78pt;font-size:14pt}#enkel.tett{font-size:12.5pt}.tett .bak{break-before:auto;padding-top:6pt}
 .bak{break-before:page;border:0;margin:0;padding:0;font-size:12.5pt}.bak h2{font-size:20pt}.bak h3{font-size:14.5pt;break-after:avoid}.bak .om b{font-size:13.5pt}.blank{background:none}}
 </style>
@@ -513,7 +513,7 @@ function enkel(){if(utg!=='enkel')return;const R=q=>$$(q).filter(t=>!t.matches('
  bak.append(EL('h3','','Feber'),EL('p','','Mål temperaturen før du tar paracetamol. Paracetamol og deksametason kan skjule feber. Ring også hvis du føler deg syk uten feber. Legevakt: 116 117.'),EL('p','fot',$('.kort .fot').textContent));
  bak.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));inn.push(bak);$('#e-inn').replaceChildren(...inn)}
 const side=document.head.appendChild(document.createElement('style'));
-$$('[name=utg]').forEach(x=>x.onchange=()=>{utg=x.value;const e=utg==='enkel';document.body.classList.toggle('enkelt',e);$('#enkel').hidden=$('#rett').hidden=$('#utghjelp').hidden=!e;side.textContent=e?'@page{size:A4 portrait;margin:9mm 12mm}':'';enkel()});
+$$('[name=utg]').forEach(x=>x.onchange=()=>{utg=x.value;const e=utg==='enkel';document.body.classList.toggle('enkelt',e);$('#enkel').hidden=$('#rett').hidden=$('#utghjelp').hidden=!e;side.textContent=e?'@page{size:A4 portrait;margin:7mm 11mm}':'';enkel()});
 document.addEventListener('input',e=>{const f=e.target.dataset?.f;if(f)$('.kort [aria-label="'+f+'"]').textContent=e.target.textContent});
 function oppdater(fra){
  doser();
