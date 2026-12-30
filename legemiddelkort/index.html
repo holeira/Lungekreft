@@ -68,7 +68,11 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
 .kort .dose .tab{font-size:1.12rem}.kort .dose .tid,.kort .dose .mg{font-size:.8rem;font-weight:500;line-height:1.2;min-height:0}.kort .dose .tid,.kort .dose .mg{display:inline-block;min-width:0}.dose .tid:not(:empty){margin-right:.35em}.dose .mg:not(:empty)::before{content:"("}.dose .mg:not(:empty)::after{content:")"}.kort .dose .tid{color:var(--ink)}.kort .dose .mg{color:var(--muted)}
 .kort .dose .tid:empty,.kort .dose .mg:empty{display:none}.kort .dose:hover .tid:empty,.kort .dose:hover .mg:empty,.kort .dose:focus-within .tid:empty,.kort .dose:focus-within .mg:empty{display:inline-block;min-width:2.2em;min-height:1.2em;border-bottom:1px dotted var(--line)}
 .dose.feil{background:var(--redbg)}.dose.feil::after{content:"Går ikke opp med styrken";font-size:.8rem;color:var(--red)}
-.samlet .gv{display:none}#p-kur.begge [data-skriv]{display:none}
+.samlet .gv,.kort:not(.stotte) .flett .gv{display:none}
+.flett .c1{width:17%}.flett .c2{width:6%}.flett .cx{width:5.2%}.flett .ch{width:14.6%}
+.stotte .flett .c1{width:20%}.stotte .flett .c2{width:8.5%}.stotte .flett .cx{width:2.67%}.stotte .flett .ch{width:13%}
+.kort th.band{color:var(--accent);font-size:.95rem}
+#p-kur.begge [data-skriv]{display:none}
 .grp td{background:#f3f6f8;font-weight:700;color:var(--navy)}
 .mangler{background:var(--warnbg)}
 .slett{float:right;border:0;background:none;color:var(--red);font-size:1.1rem;line-height:1;cursor:pointer;padding:2px 4px}
@@ -96,7 +100,7 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
  .felt{margin:7pt 0 2pt;gap:4pt 12pt}.kort h3{margin:6pt 0 2pt;break-after:avoid}.kort th,.kort td{padding:2pt 5pt}.boks h3{margin:0 0 1pt}
  .kort table{font-size:10pt}.kort th,.liten,.fot{font-size:8.8pt}.kort .dose .tab{font-size:12pt;min-height:0;line-height:1.1}.kort .dose .tid,.kort .dose .mg{font-size:9pt}.dose .tid:empty,.dose .mg:empty{display:none!important}.grp{break-after:avoid}.kort .grp td{padding:1.5pt 5pt}
  .bunn{margin-top:5pt}.boks{padding:3pt 9pt}.fot{margin-top:3pt}.beskjed{margin-top:5pt;padding:3pt 9pt}
- tr,.boks,.bunn,.beskjed{break-inside:avoid}thead{display:table-header-group}
+ #hode-fast,tr,.boks,.bunn,.beskjed{break-inside:avoid}thead{display:table-header-group}
  .mangler{background:#fff}[contenteditable]{outline:0!important;background:none!important}
 }
 </style>
@@ -163,19 +167,13 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
 <div><b>Fylt ut av</b><span contenteditable aria-label="Fylt ut av"></span></div>
 </div>
 
-<div data-kun="kur">
-<div id="vit"><h3>Vitaminer: start før første kur</h3>
-<table><colgroup><col style="width:12%"><col style="width:7%"><col><col style="width:19%"></colgroup><thead><tr><th>Medisin</th><th>Styrke</th><th>Slik tar du den</th><th>Hvorfor</th></tr></thead><tbody id="t-vit"></tbody></table></div>
-<h3>Rundt kuren: tas bare på disse dagene</h3>
-<table><colgroup><col style="width:17%"><col style="width:7%"><col style="width:10%"><col style="width:10.5%"><col style="width:10%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col></colgroup>
-<thead><tr><th>Medisin</th><th>Styrke</th><th class="d">Dagen før<small data-dag="-1"></small></th><th class="d">Kurdagen, før kur<small data-dag="0"></small></th><th class="d">Kurdagen, kveld<small data-dag="0"></small></th><th class="d">Dag 2<small data-dag="1"></small></th><th class="d">Dag 3<small data-dag="2"></small></th><th class="d">Dag 4<small data-dag="3"></small></th><th>Hvorfor</th></tr></thead><tbody id="t-kur"></tbody></table>
-</div>
-
-<div data-kun="stotte">
-<h3>Faste medisiner: tas hver dag</h3>
-<table><colgroup><col style="width:20%"><col style="width:8.5%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:13%"><col class="gv"></colgroup>
-<thead><tr><th>Medisin</th><th>Styrke</th><th class="d">Morgen</th><th class="d">Middag</th><th class="d">Kveld</th><th class="d">Natt</th><th>Hvorfor</th><th class="gv">Godt å vite</th></tr></thead><tbody id="t-fast"></tbody></table>
-<div class="sum" id="sumkort"></div>
+<h3 id="fasttit">Faste medisiner</h3>
+<table class="flett"><colgroup><col class="c1"><col class="c2"><col class="cx"><col class="cx"><col class="cx"><col class="cx"><col class="cx"><col class="cx"><col class="cx"><col class="cx"><col class="cx"><col class="cx"><col class="cx"><col class="cx"><col class="ch"><col class="gv"></colgroup>
+<tbody data-kun="kur"><tr><th class="band">Rundt kuren<small>tas bare disse dagene</small></th><th>Styrke</th><th class="d" colspan="2">Dagen før<small data-dag="-1"></small></th><th class="d" colspan="2">Kurdagen, før kur<small data-dag="0"></small></th><th class="d" colspan="2">Kurdagen, kveld<small data-dag="0"></small></th><th class="d" colspan="2">Dag 2<small data-dag="1"></small></th><th class="d" colspan="2">Dag 3<small data-dag="2"></small></th><th class="d" colspan="2">Dag 4<small data-dag="3"></small></th><th>Hvorfor</th></tr></tbody>
+<tbody data-kun="kur" id="t-kur"></tbody><tbody data-kun="kur" id="t-b12"></tbody>
+<tbody id="hode-fast"><tr><th class="band" id="band">Hver dag</th><th>Styrke</th><th class="d" colspan="3">Morgen</th><th class="d" colspan="3">Middag</th><th class="d" colspan="3">Kveld</th><th class="d" colspan="3">Natt</th><th>Hvorfor</th><th class="gv">Godt å vite</th></tr></tbody>
+<tbody id="t-fast"></tbody></table>
+<div data-kun="stotte"><div class="sum" id="sumkort"></div>
 <h3>Medisiner ved behov: tas bare når du trenger dem</h3>
 <table><colgroup><col style="width:20%"><col style="width:8.5%"><col style="width:20%"><col style="width:12%"><col style="width:13%"><col class="gv"></colgroup>
 <thead><tr><th>Medisin</th><th>Styrke</th><th>Slik tar du den</th><th>Høyst per døgn</th><th>Hvorfor</th><th class="gv">Godt å vite</th></tr></thead><tbody id="t-behov"></tbody></table>
@@ -256,22 +254,27 @@ const MED=[
  {id:'cos',v:'Etylmorfin (Cosylan)',n:'Etylmorfin (Cosylan) mikstur',s:'',b:['5–10 ml inntil 3–4 ganger','40 ml'],h:'Hoste',m:'Kan gi forstoppelse og døsighet. Spør oss før du kjører bil.',op:1}]]
 ];
 const GR={mov:'Forstoppelse',lax:'Forstoppelse',lop:'Diaré',pan:'Sur mage',gav:'Sur mage',afi:'Kvalme',ond:'Kvalme',zop:'Søvn',mel:'Søvn',oxa:'Uro',nys:'Munn'};
-const ORD=[];MED.forEach(([g,l])=>l.forEach(m=>{m.g=GR[m.id]||(g==='Hud og munn'?'Hud':g);if(!ORD.includes(m.g))ORD.push(m.g)}));ORD.push('Andre medisiner');
+const ORD=[];MED.forEach(([g,l])=>l.forEach(m=>{m.g=GR[m.id]||(g==='Hud og munn'?'Hud':g);if(!ORD.includes(m.g))ORD.push(m.g)}));ORD.push('Vitaminer','Andre medisiner');
 let naa=null;
-function grupper(){const tb=$('#t-fast');tb.querySelectorAll('.grp').forEach(x=>x.remove());const rs=[...tb.children].filter(x=>!x.matches('.tom'));
- ORD.forEach(g=>{const l=rs.filter(x=>(alle[x.dataset.id]?.g||'Andre medisiner')===g);if(!l.length)return;const tr=document.createElement('tr');tr.className='grp';const td=document.createElement('td');td.colSpan=naa==='samlet'?7:8;td.textContent=g;tr.append(td);tb.append(tr,...l)})}
+function grupper(){const tb=$('#t-fast');tb.querySelectorAll('.grp,.tom').forEach(x=>x.remove());const rs=[...tb.children];
+ // folsyre hører til kuren og vises ikke på støttekortet. Støttemedisiner vises ikke på det rene kurkortet.
+ rs.forEach(x=>x.hidden=x.dataset.kur?naa==='stotte':naa==='kur');const vis=rs.filter(x=>!x.hidden),sp=naa==='stotte'?16:15;
+ const linje=(k,t)=>{const tr=document.createElement('tr');tr.className=k;const td=document.createElement('td');td.colSpan=sp;td.textContent=t;tr.append(td);return tr};
+ ORD.forEach(g=>{const l=vis.filter(x=>(x.dataset.kur?'Vitaminer':alle[x.dataset.id]?.g||'Andre medisiner')===g);if(l.length)tb.append(linje('grp',g),...l)});
+ if(!vis.length&&naa!=='kur')tb.append(linje('tom','Ingen faste medisiner'));
+ $('#hode-fast').hidden=tb.hidden=naa==='kur'&&!vis.length}
 const alle=Object.fromEntries(MED.flatMap(g=>g[1]).map(m=>[m.id,m]));
 
 /* ---------- Celler og rader ---------- */
 function celle(txt,navn,cls,mangler){const td=document.createElement('td');if(cls)td.className=cls;const s=document.createElement('div');s.contentEditable='true';s.setAttribute('role','textbox');s.setAttribute('aria-label',navn);s.textContent=txt||'';td.append(s);if(mangler)td.dataset.krav=navn;return td}
 function rad(tb,celler,id){tb.querySelector('.tom')?.remove();const tr=document.createElement('tr');tr.append(...celler);if(id)tr.dataset.id=id;
  const x=document.createElement('button');x.type='button';x.className='slett';x.textContent='×';x.setAttribute('aria-label','Fjern medisinen');x.onclick=()=>{tr.remove();grupper();oppdater()};celler[0].prepend(x);const like=id?[...tb.querySelectorAll(`tr[data-id="${id}"]`)].pop():null;like?like.after(tr):tb.append(tr);return tr}
-function fastRad(m){const tr=rad($('#t-fast'),[celle(m.n,'Medisin','n'),celle(m.s,'Styrke','',m.fyll&&!m.s),...['Morgen','Middag','Kveld','Natt'].map((t,i)=>celle(m.d[i],t,'d',m.fyll&&m.fyll.includes(i))),celle(m.h,'Hvorfor'),celle(m.m,'Godt å vite','gv')],m.id);grupper();return tr}
+function fastRad(m){const tr=rad($('#t-fast'),[celle(m.n,'Medisin','n'),celle(m.s,'Styrke','',m.fyll&&!m.s),...['Morgen','Middag','Kveld','Natt'].map((t,i)=>{const td=celle(m.d[i],t,'d',m.fyll&&m.fyll.includes(i));td.colSpan=3;return td}),celle(m.h,'Hvorfor'),celle(m.m,'Godt å vite','gv')],m.id);grupper();return tr}
 function behovRad(tb,m){return rad($(tb),[celle(m.n,'Medisin','n'),celle(m.s,'Styrke','',m.fyll&&!m.s),celle(m.b[0],'Slik tar du den','',m.fyll),celle(m.b[1],'Høyst per døgn','',m.fyll),celle(m.h,'Hvorfor'),celle(m.m,'Godt å vite','gv')],m.id)}
 // Dosecelle: antall tabletter (stort), tidspunkt og mg (lite). mg er fasit når styrken endres.
 function sett(td,t){t=t||'';const[tab,tid,mg]=td.children,m=t.match(/^(\d+(?:[.,]\d+)?\s*mg)[,\s]*(.*)$/i),k=t.match(/^(\d+ kapsel)[,\s]*(.*)$/);
  tab.textContent=m?'':k?k[1]:t;tid.textContent=m?m[2]:k?k[2]:'';mg.textContent=m?m[1]:''}
-function doseCelle(t,navn,krav){const td=celle('',navn,'d dose',krav);['tid','mg'].forEach(c=>{const e=document.createElement('div');e.contentEditable='true';e.className=c;e.setAttribute('role','textbox');e.setAttribute('aria-label',navn+(c==='tid'?', tidspunkt':', dose i mg'));td.append(e)});td.firstChild.className='tab';sett(td,t);return td}
+function doseCelle(t,navn,krav){const td=celle('',navn,'d dose',krav);td.colSpan=2;['tid','mg'].forEach(c=>{const e=document.createElement('div');e.contentEditable='true';e.className=c;e.setAttribute('role','textbox');e.setAttribute('aria-label',navn+(c==='tid'?', tidspunkt':', dose i mg'));td.append(e)});td.firstChild.className='tab';sett(td,t);return td}
 function kurRad(m){return rad($('#t-kur'),[celle(m.n,'Medisin','n'),celle(m.s,'Styrke'),...['Dagen før','Kurdagen, før kur','Kurdagen, kveld','Dag 2','Dag 3','Dag 4'].map((t,i)=>doseCelle(m.d[i],t,m.krav&&m.krav.includes(i))),celle(m.h,'Hvorfor')])}
 const tall=t=>parseFloat(t.replace(',','.'));
 const EN=/^\s*(\d+(?:[.,]\d+)?)\s*mg\s*$/i,kom=n=>String(Math.round(n*100)/100).replace('.',',');
@@ -290,7 +293,7 @@ const ond16={n:'Ondansetron',s:'8 mg',d:['','16 mg'+FØR],h:dKv};
 const akyn={n:'Akynzeo kapsel',s:'',d:['','1 kapsel'+FØR],h:dKv};
 const afi={...alle.afi,id:''};
 const ondB=(dager)=>({n:'Ondansetron',s:'8 mg',b:['1 tablett morgen og kveld, '+dager,'2 tabletter'],h:dKv,m:'Kan gi forstoppelse.'});
-const fol=(s,start)=>[{n:'Folsyre',s,b:['1 tablett hver dag. Start '+start+' før første kur. Slutt 3 uker etter siste kur.'],h:'Mot bivirkninger av kuren'},{n:'Vitamin B12',s:'1 mg',b:['Sprøyte som helsepersonell setter, minst en uke før første kur og så hver 9. uke. Neste: '],h:'Mot bivirkninger av kuren'}];
+const fol=(s,start)=>({s,t:'Start '+start+' før første kur. Slutt 3 uker etter siste kur.'});
 const pakl=(ondKveld)=>[dex(['20 mg kveld','20 mg morgen','','8 mg'],dAll),{n:'Pantoprazol',s:'40 mg',d:['40 mg kveld','40 mg morgen'],h:'Beskytter magen'},{n:'Cetirizin',s:'10 mg',d:['','10 mg morgen'],h:'Allergi'},{n:'Famotidin (Pepcid)',s:'10 mg',d:['','20 mg morgen'],h:'Allergi'},{n:'Ondansetron',s:'8 mg',d:['','8 mg morgen',ondKveld?'8 mg':''],h:dKv}];
 const paklB='Infusjonen med paklitaksel inneholder alkohol. Ikke kjør bil de første 4 timene etter kuren.';
 const etop='Kapslene med etoposid (dag 2, 3 og 4) står ikke på dette kortet. Følg beskjeden du har fått om dem.';
@@ -336,10 +339,10 @@ const flat=KURER.flatMap(g=>g[1]);
 KURER.forEach(([g,l])=>{const o=document.createElement('optgroup');o.label=g;l.forEach(k=>o.append(new Option(k[1]||'Tomt kort',flat.indexOf(k))));$('#kurvalg').append(o)});
 
 function velgKur(){const k=flat[$('#kurvalg').value],m=K[k[2]];
- ['#t-vit','#t-kur','#t-kbehov'].forEach(s=>$(s).replaceChildren());
+ ['#t-b12','#t-kur','#t-kbehov'].forEach(s=>$(s).replaceChildren());$$('#t-fast tr[data-kur]').forEach(x=>x.remove());
  $('#kurnavn').textContent=k[1];beskjed.kur=beskjed.samlet=m.bes||'';if(naa!=='stotte')$('#beskjed').textContent=m.bes||'';
- (m.vit||[]).forEach(v=>rad($('#t-vit'),[celle(v.n,'Medisin','n'),celle(v.s,'Styrke'),celle(v.b[0],'Slik tar du den'),celle(v.h,'Hvorfor')]));
- $('#vit').hidden=!m.vit;m.fast.forEach(kurRad);m.beh.forEach(b=>behovRad('#t-kbehov',b));
+ if(m.vit){const mo=celle('1 tabl.','Morgen','d'),nr=celle(m.vit.t,'Når du starter og slutter');mo.colSpan=3;nr.colSpan=9;rad($('#t-fast'),[celle('Folsyre','Medisin','n'),celle(m.vit.s,'Styrke'),mo,nr,celle('Mot bivirkninger av kuren','Hvorfor')]).dataset.kur=1;grupper();const td=celle('Sprøyte som helsepersonell setter, minst en uke før første kur og så hver 9. uke. Neste: ','Vitamin B12, når');td.colSpan=12;rad($('#t-b12'),[celle('Vitamin B12','Medisin','n'),celle('1 mg','Styrke'),td,celle('Mot bivirkninger av kuren','Hvorfor')])}else grupper();
+ m.fast.forEach(kurRad);m.beh.forEach(b=>behovRad('#t-kbehov',b));
  $('#cyto').textContent=CYTO[k[0]]||'Ingen tekst om støttemedisiner i kurdefinisjonen.';
  const v=$('#v-kur');v.replaceChildren();const f=[...(m.f||[]),...(k[3]?[k[3]]:[])];
  if(f.length){const d=document.createElement('div');d.className='varsel';const b=document.createElement('b');b.textContent='Kontroller før utskrift';const u=document.createElement('ul');f.forEach(t=>{const l=document.createElement('li');l.textContent=t;u.append(l)});d.append(b,u);
@@ -350,9 +353,9 @@ function velgKur(){const k=flat[$('#kurvalg').value],m=K[k[2]];
 /* ---------- Felles ---------- */
 function tomRad(tb,n,t){const b=$(tb);if(!b.children.length){const tr=document.createElement('tr');tr.className='tom';const td=document.createElement('td');td.colSpan=n;td.dataset.n=n;td.textContent=t;tr.append(td);b.append(tr)}}
 function oppdater(fra){
- tomRad('#t-fast',8,'Ingen faste medisiner');tomRad('#t-behov',6,'Ingen medisiner ved behov');tomRad('#t-kur',9,'Ingen medisiner på faste dager');tomRad('#t-kbehov',6,'Ingen medisiner ved behov');
+ tomRad('#t-behov',6,'Ingen medisiner ved behov');tomRad('#t-kur',15,'Ingen medisiner på faste dager');tomRad('#t-kbehov',6,'Ingen medisiner ved behov');
  $$('#t-kur tr:not(.tom)').forEach(t=>antall(t,fra));
- if(naa==='samlet'){const a=$('#t-kbehov'),b=$('#t-behov');[a,b].forEach(x=>{const t=x.querySelector('.tom');if(t)t.hidden=x===a||!a.querySelector('.tom')});$$('.samlet .tom td').forEach(d=>d.colSpan=d.dataset.n-(d.closest('#t-kur')?0:1))}else $$('.tom').forEach(t=>t.hidden=false);
+ if(naa==='samlet'){const a=$('#t-kbehov'),b=$('#t-behov');[a,b].forEach(x=>{const t=x.querySelector('.tom');if(t)t.hidden=x===a||!a.querySelector('.tom')});$$('.samlet table:not(.flett) .tom td').forEach(d=>d.colSpan=d.dataset.n-(d.closest('.flett')?0:1))}else $$('.tom').forEach(t=>t.hidden=false);
  $$('td[data-krav]').forEach(td=>td.classList.toggle('mangler',!td.querySelector('[contenteditable]').textContent.trim()));
  const f1=n=>String(Math.round(n*100)/100).replace('.',',');
  const mg=t=>{const m=t.match(/(\d+(?:[.,]\d+)?)\s*(m?g)\b/i);return m?tall(m[1])*(m[2].toLowerCase()==='g'?1000:1):0};
@@ -383,7 +386,7 @@ function oppdater(fra){
 MED.forEach(([g,l])=>{const f=document.createElement('fieldset'),le=document.createElement('legend');le.textContent=g;f.append(le);l.forEach(m=>{const d=document.createElement('div');d.className='med';d.id='m-'+m.id;const n=document.createElement('span');n.textContent=m.v;d.append(n);
  (m.st||['']).forEach(st=>{const b=document.createElement('button');b.type='button';b.className='pluss';b.textContent='+ '+(st||'Legg til');b.setAttribute('aria-label','Legg til '+m.v+' '+st);
   b.onclick=()=>{const x={...m,s:st||m.s};if(m.d2?.[st])x.d=m.d2[st];if(m.b2?.[st])x.b=m.b2[st];if($(`.kort tr[data-id="${m.id}"]`)&&m.st)x.m=m.d?'Samme medisin i en annen styrke. Tas samtidig. Se samlet dose under tabellen.':'Samme medisin i en annen styrke.';m.d?fastRad(x):behovRad('#t-behov',x);oppdater()};d.append(b)});f.append(d)});$('#valg').append(f)});
-$('#tom').onclick=()=>{$('#t-fast').replaceChildren();$('#t-behov').replaceChildren();oppdater()};
+$('#tom').onclick=()=>{$$('#t-fast tr:not([data-kur])').forEach(x=>x.remove());$('#t-behov').replaceChildren();grupper();oppdater()};
 $$('[data-ny]').forEach(b=>b.onclick=()=>{const t=b.dataset.ny,e={n:'',s:'',h:'',m:'',d:['','','','','',''],b:['','']};const tr=t==='fast'?fastRad(e):t==='kur'?kurRad(e):behovRad(t==='behov'?'#t-behov':'#t-kbehov',e);oppdater();tr.querySelector('[contenteditable]').focus()});
 $$('[data-skriv]').forEach(b=>b.onclick=()=>print());
 function datoer(){const v=$('#kurdato').value;$$('[data-dag]').forEach(s=>{if(!v){s.textContent='';return}const d=new Date(v+'T12:00');d.setDate(d.getDate()+ +s.dataset.dag);s.textContent=d.toLocaleDateString('nb-NO',{weekday:'short',day:'numeric',month:'short'})})}
@@ -402,7 +405,7 @@ function fane(t){if(naa===t)return;if(naa)beskjed[naa]=$('#beskjed').textContent
  if(sam)$('#t-behov').before($('#t-kbehov'));else $('#kbehov-del table').append($('#t-kbehov'));$('#kbehov-del').hidden=t!=='kur';
  $('#undertittel').textContent={kur:'Medisiner før og etter kuren',stotte:'Smerte og støttemedisiner',samlet:'Kur, smerte og støttemedisiner'}[t];
  $('#beskjed').textContent=beskjed[t];if(t!=='stotte'&&!kurKlar){kurKlar=true;velgKur()}
- grupper();$$('.tom td').forEach(d=>d.colSpan=d.dataset.n-(sam&&!d.closest('#t-kur')?1:0));oppdater()}
+ grupper();$$('table:not(.flett) .tom td').forEach(d=>d.colSpan=d.dataset.n-(sam?1:0));$('#band').textContent=t==='stotte'?'Medisin':'Hver dag';$('#band').classList.toggle('band',t!=='stotte');$('#fasttit').textContent=t==='stotte'?'Faste medisiner: tas hver dag':'Faste medisiner';oppdater()}
 ['stotte','kur','samlet'].forEach(t=>$('#f-'+t).onclick=()=>{history.replaceState(null,'','#'+t);fane(t)});
 const fraHash=()=>fane({'#kur':'kur','#samlet':'samlet'}[location.hash]||'stotte');addEventListener('hashchange',fraHash);
 oppdater();fraHash();
