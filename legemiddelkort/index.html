@@ -149,7 +149,7 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
 
 <div class="panel skjerm" id="p-kur" role="tabpanel" aria-labelledby="f-kur" hidden>
 <h2>Velg kur</h2>
-<div class="rad"><label>Kur <select id="kurvalg"></select></label><label>Dato for kuren <input type="date" id="kurdato"></label></div>
+<div class="rad"><label>Kur <select id="kurvalg"></select></label></div>
 <div id="v-kur"></div>
 <details><summary>Teksten i kurdefinisjonen (Cytodose)</summary><pre id="cyto"></pre></details>
 <p class="liten">Bytter du kur, fylles medisinene ut på nytt. Du kan endre antall tabletter eller mg, og det andre følger med. Har pasienten fått en annen styrke, retter du styrken. Da beholdes dosen i mg, og antall tabletter regnes ut på nytt.</p>
@@ -173,13 +173,13 @@ pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;bac
 <div class="inn">
 <div class="felt">
 <div><b>Navn</b><span contenteditable aria-label="Navn"></span></div><div><b>Født</b><span contenteditable aria-label="Fødselsdato"></span></div><div><b>Allergier / CAVE</b><span contenteditable aria-label="Allergier"></span></div><div><b>Gjelder fra</b><span contenteditable aria-label="Kortet gjelder fra dato" id="dato"></span></div>
-<div data-kun="kur"><b>Kur</b><span contenteditable aria-label="Navn på kuren" id="kurnavn"></span></div><div data-kun="kur"><b>Kur nr.</b><span contenteditable aria-label="Kur nummer"></span></div>
+<div data-kun="kur" style="grid-column:span 2"><b>Kur</b><span contenteditable aria-label="Navn på kuren" id="kurnavn"></span></div>
 <div><b>Fylt ut av</b><span contenteditable aria-label="Fylt ut av"></span></div>
 </div>
 
 <div id="plan"><h3>Dag for dag</h3>
 <table class="plan"><colgroup><col class="p1"><col class="p2"><col class="px"><col class="px"><col class="px"><col class="px"><col class="px"><col class="px"><col class="px"><col class="px"><col class="px"><col class="px"><col class="px"><col class="px"><col></colgroup>
-<thead><tr><th rowspan="2">Medisin</th><th rowspan="2">Styrke</th><th class="d ds" colspan="2">Dagen før<small data-dag="-1"></small></th><th class="d ds" colspan="2">Kurdagen<small data-dag="0"></small></th><th class="d ds" colspan="2">Dag 2<small data-dag="1"></small></th><th class="d ds" colspan="2">Dag 3<small data-dag="2"></small></th><th class="d ds" colspan="2">Dag 4<small data-dag="3"></small></th><th class="d ds" colspan="2">Dag 5 og videre<small>hver dag til neste kur</small></th><th class="ds" rowspan="2">Hvorfor</th></tr>
+<thead><tr><th rowspan="2">Medisin</th><th rowspan="2">Styrke</th><th class="d ds" colspan="2">Dagen før</th><th class="d ds" colspan="2">Kurdagen</th><th class="d ds" colspan="2">Dag 2</th><th class="d ds" colspan="2">Dag 3</th><th class="d ds" colspan="2">Dag 4</th><th class="d ds" colspan="2">Dag 5 og videre<small>hver dag til neste kur</small></th><th class="ds" rowspan="2">Hvorfor</th></tr>
 <tr><th class="d ds">Morgen</th><th class="d">Kveld</th><th class="d ds">Morgen</th><th class="d">Kveld</th><th class="d ds">Morgen</th><th class="d">Kveld</th><th class="d ds">Morgen</th><th class="d">Kveld</th><th class="d ds">Morgen</th><th class="d">Kveld</th><th class="d ds">Morgen</th><th class="d">Kveld</th></tr></thead>
 <tbody id="t-kur"></tbody><tbody id="t-sam"></tbody><tbody id="vit"></tbody></table>
 <p class="b12" id="b12" contenteditable="true" role="textbox" aria-label="Vitamin B12" hidden></p></div>
@@ -367,9 +367,10 @@ const K={
  aco:{fast:[dex(['','8 mg'+FØR,'','8 mg','8 mg','Evt. 1–2 tabl. (4–8 mg) etter avtale']),akyn],beh:[ondB('dag 1 til 8'),afi],f:['Kurdefinisjonen gir ondansetron ved behov fra dag 1, samme dag som Akynzeo. Begge virker på samme måte. Vurder om ondansetron bør vente til dag 2 eller 3.']},
  io:{fast:[],beh:[],bes:'Du trenger ingen faste medisiner før denne behandlingen.'},
  tis:{fast:[],beh:[afi],bes:'Du trenger ingen faste medisiner før denne behandlingen.'},
+ nab:{fast:[dex(['','8 mg'+FØR,'','8 mg']),{n:'Ondansetron',s:'8 mg',d:['','8 mg morgen','8 mg'],h:dKv}],beh:[afi],f:['Dosene er forslaget i kurarket. Det finnes ingen kur med nab-paklitaksel i Cytodose. Dag 8 og 15 har bare metoklopramid ved behov.']},
  tom:{fast:[],beh:[]}
 };
-const UF='Kurdefinisjonen er ikke ferdigstilt i Cytodose.';
+const UF='Kurdefinisjonen er ikke ferdigstilt i Cytodose.',IC=x=>'Kuren finnes ikke i Cytodose (eksport 13.11.2026). Medisinene er satt likt '+x+'. Kontroller mot kuren som er ordinert.';
 // [navn i Cytodose, navn på kortet, mal, ekstra merknad]
 const KURER=[
 ['Karboplatin + pemetreksed',[['Karboplatin-Pemetrexed','Karboplatin og pemetreksed','pemk'],['Karboplatin AUC 6-Pemetrexed','Karboplatin og pemetreksed (AUC 6)','pemk'],['Pembrolizumab-Pemetrexed-Karboplatin','Pembrolizumab, pemetreksed og karboplatin','pemk'],['Nivolumab-Pemetrexed-Karboplatin','Nivolumab, pemetreksed og karboplatin','pemk'],['Cemiplimab-Pemetrexed-Karboplatin','Cemiplimab, pemetreksed og karboplatin','cpk']]],
@@ -378,6 +379,8 @@ const KURER=[
 ['Etoposid og ACO',[['Karboplatin-Etoposid, kurativ beh.','Karboplatin og etoposid (drypp dag 1–3)','etk'],['Karboplatin-Etoposid, palliativ beh.','Karboplatin og etoposid (kapsler dag 2–4)','etp'],['Atezolizumab s.c.-Karboplatin-Etoposid','Atezolizumab, karboplatin og etoposid','eta'],['ACO','ACO (vinkristin, cyklofosfamid og doksorubicin)','aco']]],
 ['Gemcitabin, vinorelbin og docetaksel',[['Nivolumab-Gemcitabin-Karboplatin dag 1','Nivolumab, gemcitabin og karboplatin, dag 1','std'],['Nivolumab-Gemcitabin-Karboplatin dag 8','Gemcitabin, dag 8','g8'],['kr-Karboplatin-Vinorelbin dag 1','Karboplatin og vinorelbin, dag 1','std'],['Pembrolizumab-Vinorelbin-karboplatin dag 1','Pembrolizumab, vinorelbin og karboplatin, dag 1','std'],['Docetaxel','Docetaksel','doc']]],
 ['Immunterapi alene',[['Pembrolizumab 2 mg/kg hver 3. uke','Pembrolizumab','io'],['Pembrolizumab 395 mg  s.c.hver 3. uke','Pembrolizumab (sprøyte)','io'],['Atezolizumab','Atezolizumab','io'],['Atezolizumab s.c.','Atezolizumab (sprøyte)','io'],['Cemiplimab (Libtayo) 350 mg','Cemiplimab','io'],['Tislelizumab 200 mg hver 3. uke','Tislelizumab hver 3. uke','tis'],['Tislelizumab 400 mg hver 6. uke','Tislelizumab hver 6. uke','tis']]],
+['Med tislelizumab (ikke i Cytodose)',[['Tislelizumab-Pemetrexed-Karboplatin','Tislelizumab, pemetreksed og karboplatin','pemk',IC('Karboplatin-Pemetrexed')],['Tislelizumab-Pemetrexed','Tislelizumab og pemetreksed','pp',IC('Pembrolizumab-Pemetrexed')],['Tislelizumab-Paklitaxel-Karboplatin','Tislelizumab, paklitaksel og karboplatin','pak',IC('Pembrolizumab-Paklitaxel-karboplatin')],['Tislelizumab-Nab-paklitaxel-Karboplatin','Tislelizumab, nab-paklitaksel og karboplatin','nab','Kuren finnes ikke i Cytodose (eksport 13.11.2026). '],['Tislelizumab-Karboplatin-Etoposid iv','Tislelizumab, karboplatin og etoposid (drypp dag 1–3)','etk',IC('Karboplatin-Etoposid, kurativ beh.')],['Tislelizumab-Karboplatin-Etoposid kapsler','Tislelizumab, karboplatin og etoposid (kapsler dag 2–4)','etp',IC('Karboplatin-Etoposid, palliativ beh.')]]],
+['POSEIDON (ikke i Cytodose)',[['Poseidon-Pemetrexed','Durvalumab, tremelimumab, pemetreksed og karboplatin','pemk',IC('Karboplatin-Pemetrexed')],['Durvalumab-Pemetrexed','Durvalumab og pemetreksed','pp',IC('Pembrolizumab-Pemetrexed')],['Poseidon-Nab-paklitaxel','Durvalumab, tremelimumab, nab-paklitaksel og karboplatin','nab','Kuren finnes ikke i Cytodose (eksport 13.11.2026). '],['Poseidon-Gemcitabin dag 1','Durvalumab, tremelimumab, gemcitabin og karboplatin, dag 1','std',IC('Nivolumab-Gemcitabin-Karboplatin dag 1')],['Durvalumab','Durvalumab','io','Kuren finnes ikke i Cytodose (eksport 13.11.2026). ']]],
 ['Annet',[['','','tom']]]
 ];
 const CYTO=JSON.parse($('#cyto-utdrag').textContent);
@@ -492,8 +495,7 @@ MED.forEach(([g,l])=>{const f=document.createElement('fieldset'),le=document.cre
 $('#tom').onclick=()=>{$('#t-fast').replaceChildren();$('#t-behov').replaceChildren();grupper();oppdater()};
 $$('[data-ny]').forEach(b=>b.onclick=()=>{const t=b.dataset.ny,e={n:'',s:'',h:'',m:'',d:['','','','','',''],b:['','']};const tr=t==='fast'?fastRad(e):t==='kur'?kurRad(e):behovRad(t==='behov'?'#t-behov':'#t-kbehov',e);oppdater();(naa==='samlet'&&tr._plan||tr).querySelector('[contenteditable]').focus()});
 $$('[data-skriv]').forEach(b=>b.onclick=()=>print());
-function datoer(){const v=$('#kurdato').value;$$('[data-dag]').forEach(s=>{if(!v){s.textContent='';return}const d=new Date(v+'T12:00');d.setDate(d.getDate()+ +s.dataset.dag);s.textContent=d.toLocaleDateString('nb-NO',{weekday:'short',day:'numeric',month:'short'})})}
-$('#pcmgrense').onchange=()=>oppdater();$('#kurdato').oninput=datoer;$('#kurvalg').onchange=velgKur;
+$('#pcmgrense').onchange=()=>oppdater();$('#kurvalg').onchange=velgKur;
 $('#dato').textContent=new Date().toLocaleDateString('nb-NO',{day:'2-digit',month:'2-digit',year:'numeric'});
 document.addEventListener('input',e=>{if(e.target.closest('#t-sam,#vit')&&!e.target.matches('.start,[colspan] *'))planInn(e.target);if(e.target.closest('.kort'))oppdater(e.target)});
 document.addEventListener('focusout',e=>{if(e.target.matches?.('td.n>div:first-child')){const a=e.target.parentNode.querySelector('.alias');if(a&&!a.textContent.trim()){a.textContent=også(e.target.textContent.trim());const k=a.closest('tr')._kilde;if(k)k.querySelector('.alias').textContent=a.textContent}return}if(e.target.matches?.('.fast .tab')&&/^(\d+([.,]\d+)?|\d*½)$/.test(e.target.textContent.trim())){e.target.textContent=e.target.textContent.trim()+(/kapsel/.test(e.target.closest('tr').children[0].textContent)?' kaps.':' tabl.');planInn(e.target);oppdater(e.target);return}if(e.target.matches?.('.dose .tab')&&/^(\d+([.,]\d+)?|\d*½)$/.test(e.target.textContent.trim())){e.target.textContent=e.target.textContent.trim()+' tabl.';return}const td=e.target.closest?.('#t-fast td.d');if(!td)return;const t=e.target.textContent.trim();if(/^(\d+([.,]\d+)?|\d*½)$/.test(t)&&/mg|g$/.test(td.parentNode.children[1].textContent)){e.target.textContent=t+(/kapsel/.test(td.parentNode.children[0].textContent)?' kaps.':' tabl.');oppdater()}});
@@ -510,7 +512,11 @@ function fane(t){if(naa===t)return;if(naa)beskjed[naa]=$('#beskjed').textContent
  $('#beskjed').textContent=beskjed[t];if(t!=='stotte'&&!kurKlar){kurKlar=true;velgKur()}
  grupper();$$('#t-behov .tom td,#t-kbehov .tom td').forEach(d=>d.colSpan=d.dataset.n-(sam?1:0));$('#plan').hidden=t==='stotte';$('#fast-del').hidden=t!=='stotte';oppdater()}
 ['stotte','kur','samlet'].forEach(t=>$('#f-'+t).onclick=()=>{history.replaceState(null,'','#'+t);fane(t)});
-const fraHash=()=>fane({'#kur':'kur','#samlet':'samlet'}[location.hash]||'stotte');addEventListener('hashchange',fraHash);
+// lenker fra kurarkene: #kur-<navnet i Cytodose som slug> åpner kurkortet med kuren valgt. Samme slug-regel som i medikamenter/index.html.
+const slug=n=>n.toLowerCase().replace(/^kr-/,'').replace(/æ/g,'ae').replace(/ø/g,'o').replace(/å/g,'a').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const fraHash=()=>{const h=location.hash,i=h.startsWith('#kur-')?flat.findIndex(k=>k[0]&&slug(k[0])===h.slice(5)):-1;
+ if(i>=0){const ny=$('#kurvalg').value!==String(i);$('#kurvalg').value=i;if(ny&&kurKlar)velgKur()}
+ fane(h.startsWith('#kur')?'kur':h==='#samlet'?'samlet':'stotte')};addEventListener('hashchange',fraHash);
 oppdater();fraHash();
 })();
 </script>
