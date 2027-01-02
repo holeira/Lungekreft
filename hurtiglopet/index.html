@@ -29,9 +29,11 @@ ul.kr label{flex:none;display:flex;padding:2px 2px 6px 0;cursor:pointer}ul.kr in
 dl{margin:0}dt{font-weight:700;margin-top:7px}dd{margin:0}.bred dl{columns:2;column-gap:32px}.bred dt{break-after:avoid;margin-top:0;padding-top:6px}
 .fl h3 span{display:inline-block;background:var(--navy);color:#fff;border-radius:50%;width:1.55em;text-align:center;line-height:1.55em}
 .krit{font-weight:700;margin:0 0 4px}.ark{background:var(--soft);padding:6px 9px;margin:10px 0 0;font-size:.95rem}.liten{font-size:.9rem;color:var(--muted);margin:4px 0}.tlf{white-space:nowrap;font-size:1.1em}.tag{color:#7a4300;font-weight:700;font-size:.9em}
+.lenkel{margin-top:12px}.lenkel ul{columns:2;column-gap:32px}.lenkel li{break-inside:avoid}.lenkel li a{font-weight:700}.bro{margin:10px 0 0;font-weight:700}#hurtig>.boks{margin-top:12px}
+.kur{border-collapse:collapse;width:100%;margin-top:8px}.kur th,.kur td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}.kur thead th{background:var(--navy);color:#fff}.kur th:first-child{width:21%}.kur th:nth-child(2){width:25%}.kur th:nth-child(4){width:17%}.kur td a{font-weight:700}
 @media(max-width:980px){.fire{grid-template-columns:repeat(2,minmax(0,1fr))}.tre{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.to,.fire{grid-template-columns:minmax(0,1fr)}.bred dl{columns:1}.tit{text-align:left;margin-left:0}.kn{margin-left:0}.hopp{position:static}html{scroll-padding-top:8px}}
-@media print{@page{size:A4;margin:8mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:#fff;font-size:11.5pt;line-height:1.25}body.d2{font-size:11pt;line-height:1.18}.d2 .mt{margin-top:6px}.mt{margin-top:8px}.d2 ul.kr>li{padding:0}.skjerm,.ki-varsel{display:none!important}.side{padding:0;max-width:none}.topp{padding:0 0 6px}.tit h1{font-size:20pt}.dag{margin-top:8px}.dh{padding:5px 10px}.to,.tre,.fire{gap:6px;margin-top:6px}.boks,.fl{padding:6px 9px;break-inside:avoid}ul.kr>li{padding:1.5px 0}ul.kr input{width:13px;height:13px}li{margin:2px 0}dt{margin-top:3px}a{color:inherit;text-decoration:none}
+@media(max-width:700px){.lenkel ul{columns:1}.kur thead{display:none}.kur,.kur tbody,.kur tr,.kur td,.kur tbody th{display:block;width:auto!important}.kur tr{border-top:4px solid var(--lys);margin-top:10px}.kur tbody th{background:var(--soft);border:0}.kur td{border:0;padding:4px 10px}.kur td::before{content:attr(data-l)": ";color:var(--muted)}.to,.fire{grid-template-columns:minmax(0,1fr)}.bred dl{columns:1}.tit{text-align:left;margin-left:0}.kn{margin-left:0}.hopp{position:static}html{scroll-padding-top:8px}}
+@media print{@page{size:A4;margin:8mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:#fff;font-size:11.5pt;line-height:1.25}body.d2{font-size:10.6pt;line-height:1.14}.d2 .topp svg{height:26px}.d2 .topp .avd{margin-top:4px}.d2 .merk,.d2 .merk+p{display:none}.d2 .dag{margin-top:6px}.d2 dt{padding-top:2px!important}.d2 .mt{margin-top:6px}.mt{margin-top:8px}.d2 ul.kr>li{padding:0}.d2 .lenkel{margin-top:5px}.skjerm,.ki-varsel{display:none!important}.side{padding:0;max-width:none}.topp{padding:0 0 6px}.tit h1{font-size:20pt}.dag{margin-top:8px}.dh{padding:5px 10px}.to,.tre,.fire{gap:6px;margin-top:6px}.boks,.fl{padding:6px 9px;break-inside:avoid}ul.kr>li{padding:1.5px 0}ul.kr input{width:13px;height:13px}li{margin:2px 0}dt{margin-top:3px}a{color:inherit;text-decoration:none}
 .to{grid-template-columns:repeat(2,minmax(0,1fr))}.tre{grid-template-columns:repeat(3,minmax(0,1fr))}.fire{grid-template-columns:repeat(4,minmax(0,1fr))}.bred dl{columns:2}
 .d1 #mellom,.d1 #avslutning,.d2 #dag1,.d2 #forlop,.d2 #mellom{display:none}#forlop,.d1 #forlop{break-before:page}.d2 #avslutning{break-before:auto}#avslutning{break-before:page}}
 </style></head><body>
@@ -64,14 +66,14 @@ dl{margin:0}dt{font-weight:700;margin-top:7px}dd{margin:0}.bred dl{columns:2;col
 <p class="ki-varsel" role="note" style="color:#b42318;background:#fef3f2;border-left:4px solid #d92d20;border-radius:4px;padding:6px 10px;margin:12px 0 10px;font-size:14px;font-weight:600">⚠ Laget med hjelp av KI. Vurder kvaliteten og påliteligheten til innholdet før du bruker det. Kontroller ved å sjekke kildene.</p>
 <p class="merk skjerm"><b>Utkast 2. januar 2027.</b> Punkter merket [Forslag] eller [Avklares] er ikke vedtatt.</p>
 <p class="skjerm">For pasientansvarlig lege (PAL). Pasienten møter deg to ganger: på Dag 1 (utredningsdagen) og på avslutningsdagen etter MDT. Har en LIS-lege Dag 1, er overlegen som er til stede samme dag PAL. Avkryssingen er bare en huskelapp. Den lagres ikke og forsvinner når siden lukkes.</p>
-<nav class="hopp skjerm" aria-label="På siden"><a href="#dag1">Dag 1</a><a href="#forlop">Hva bestilles?</a><a href="#mellom">Mellom dagene</a><a href="#avslutning">Avslutningsdagen</a><a href="#kilder">Kilder</a></nav>
+<nav class="hopp skjerm" aria-label="På siden"><a href="#dag1">Dag 1</a><a href="#forlop">Hva bestilles?</a><a href="#mellom">Mellom dagene</a><a href="#avslutning">Avslutningsdagen</a><a href="#hurtig">Kur og resepter</a><a href="#kilder">Kilder</a></nav>
 
 <section id="dag1" class="dag"><div class="dh"><h2>Dag 1</h2><p>Legetimen er etter lunsj, når sykepleier er ferdig med sine undersøkelser.</p><span class="skjerm kn"><button type="button" data-skriv="d1">Skriv ut Dag 1</button><button type="button" data-null="dag1">Fjern kryss</button></span></div>
 <div class="to">
 <div class="boks"><h3>1. Forløpsmøtet kl. 08.00–08.30</h3><p class="liten">PAL, utredningssykepleier og pasientkoordinator</p><ul class="kr">
 <li>Se på CT og velg foreløpig <a href="#forlop">forløp 1–4</a>, eller en egen plan ved annen lungesykdom</li>
 <li>Sjekk at CT, lungefunksjon og blodprøver er gjort. Det som mangler, tas før legetimen</li>
-<li>Legg arkene for forløpet i pasientens perm</li></ul></div>
+<li>Skriv ut <a href="brosjyre/">pasientbrosjyren</a> for forløpet, med undersøkelsene krysset av, og legg den i permen</li></ul></div>
 <div class="boks"><h3>2. Før du henter pasienten</h3><ul class="kr">
 <li>Les ECOG og ernæring fra sykepleier, og Clinical Frailty Scale (CFS) hos alle over 70 år</li>
 <li>CFS 7–9 eller ECOG 3–4: vurder om full utredning vil endre behandlingen. Velg i så fall den minst belastende prøven (<a href="../#funksjon">3.2</a>)</li></ul></div>
@@ -97,7 +99,7 @@ dl{margin:0}dt{font-weight:700;margin-top:7px}dd{margin:0}.bred dl{columns:2;col
 <li>KOLS: sørg for god inhalasjonsbehandling nå</li>
 <li>Vurder aktuelle <a href="../#studier">studier</a></li></ul></div>
 <div class="boks"><h3>6. Før pasienten går</h3><ul class="kr">
-<li>Skriv undersøkelsene på bestillingslisten i permen, <b>uten dato</b>. Tidene kommer senere</li>
+<li>Stemmer <a href="brosjyre/">brosjyren</a> med planen? Rett listen over undersøkelser ved behov. <b>Ingen datoer</b>, tidene kommer senere</li>
 <li>Gå gjennom forberedelsene på arkene, og gi pasienten permen</li>
 <li>Si fra til sykepleier eller koordinator hvis planen er endret, og om pasienten trenger en oppklarende prat etter timen</li>
 <li>Skriv journalnotat med forløp, plan og hva pasienten er informert om</li>
@@ -106,10 +108,10 @@ dl{margin:0}dt{font-weight:700;margin-top:7px}dd{margin:0}.bred dl{columns:2;col
 
 <section id="forlop" class="dag"><div class="dh"><h2>Hva bestilles i hvert forløp?</h2><p>Velg ut fra CT. PET kan flytte pasienten til et annet forløp. Mer i <a href="../#u-fig">arbeidsportalen 3.0–3.8</a>.</p></div>
 <div class="fire">
-<div class="fl"><h3><span>1</span> Begrenset, lav risiko</h3><p class="krit">N0 og tumor under 3 cm</p><ul><li>PET/CT</li><li>Bronkoskopi med biopsi. CT-veiledet biopsi når bronkoskopi ikke når fram</li><li>Operabilitet: spirometri og DLCO, eventuelt arbeidstest</li></ul><p class="ark"><b>Ark i permen:</b> PET, bronkoskopi eller CT-biopsi</p><p class="liten">MR caput bare ved påvist SCLC.</p></div>
-<div class="fl"><h3><span>2</span> Begrenset, høy risiko</h3><p class="krit">N1 og/eller tumor over 3 cm</p><ul><li>PET/CT</li><li>MR caput (omdiskutert ved stadium II)</li><li>EBUS, også når PET er normal i mediastinum</li><li>Biopsi av tumor hvis EBUS ikke gir diagnose</li><li>Operabilitet</li></ul><p class="ark"><b>Ark i permen:</b> PET, MR caput, bronkoskopi, eventuelt CT-biopsi</p></div>
-<div class="fl"><h3><span>3</span> Lokalavansert</h3><p class="krit">N2–N3</p><ul><li>PET/CT</li><li>MR caput</li><li>EBUS. Gir den diagnose, trengs ikke biopsi av tumor</li><li>Operabilitet eller funksjon før kjemoradioterapi</li></ul><p class="ark"><b>Ark i permen:</b> PET, MR caput, bronkoskopi</p></div>
-<div class="fl"><h3><span>4</span> Utbredt</h3><p class="krit">Fjernmetastaser (M)</p><ul><li>MR caput</li><li>Vevsprøve fra lesjonen som gir høyest stadium: M, så N, så T</li><li>PET/CT bare ved mulig oligometastatisk sykdom</li></ul><p class="ark"><b>Ark i permen:</b> MR caput, og CT-biopsi eller bronkoskopi</p></div>
+<div class="fl"><h3><span>1</span> Begrenset, lav risiko</h3><p class="krit">N0 og tumor under 3 cm</p><ul><li>PET/CT</li><li>Bronkoskopi med biopsi. CT-veiledet biopsi når bronkoskopi ikke når fram</li><li>Operabilitet: spirometri og DLCO, eventuelt arbeidstest</li></ul><p class="ark"><b>Ark i permen:</b> PET, bronkoskopi eller CT-biopsi</p><p class="liten">MR caput bare ved påvist SCLC.</p><p class="skjerm bro"><a href="brosjyre/#lop-1">Lag brosjyre for forløp 1</a></p></div>
+<div class="fl"><h3><span>2</span> Begrenset, høy risiko</h3><p class="krit">N1 og/eller tumor over 3 cm</p><ul><li>PET/CT</li><li>MR caput (omdiskutert ved stadium II)</li><li>EBUS, også når PET er normal i mediastinum</li><li>Biopsi av tumor hvis EBUS ikke gir diagnose</li><li>Operabilitet</li></ul><p class="ark"><b>Ark i permen:</b> PET, MR caput, bronkoskopi, eventuelt CT-biopsi</p><p class="skjerm bro"><a href="brosjyre/#lop-2">Lag brosjyre for forløp 2</a></p></div>
+<div class="fl"><h3><span>3</span> Lokalavansert</h3><p class="krit">N2–N3</p><ul><li>PET/CT</li><li>MR caput</li><li>EBUS. Gir den diagnose, trengs ikke biopsi av tumor</li><li>Operabilitet eller funksjon før kjemoradioterapi</li></ul><p class="ark"><b>Ark i permen:</b> PET, MR caput, bronkoskopi</p><p class="skjerm bro"><a href="brosjyre/#lop-3">Lag brosjyre for forløp 3</a></p></div>
+<div class="fl"><h3><span>4</span> Utbredt</h3><p class="krit">Fjernmetastaser (M)</p><ul><li>MR caput</li><li>Vevsprøve fra lesjonen som gir høyest stadium: M, så N, så T</li><li>PET/CT bare ved mulig oligometastatisk sykdom</li></ul><p class="ark"><b>Ark i permen:</b> MR caput, og CT-biopsi eller bronkoskopi</p><p class="skjerm bro"><a href="brosjyre/#lop-4">Lag brosjyre for forløp 4</a></p></div>
 </div>
 <p class="merk"><b>Annen lungesykdom:</b> lag en egen plan. Ved mistanke om sarkoidose: bronkoskopi med BAL og biopsi.</p></section>
 
@@ -121,11 +123,20 @@ dl{margin:0}dt{font-weight:700;margin-top:7px}dd{margin:0}.bred dl{columns:2;col
 <li>Meld til MDT når utredningen er ferdig (<a href="../#sjekkliste">sjekkliste før MDT</a>)</li></ul></div></section>
 
 <section id="avslutning" class="dag"><div class="dh"><h2>Avslutningsdagen</h2><p>Første dag du er til stede etter MDT. Sett av én time.</p><span class="skjerm kn"><button type="button" data-skriv="d2">Skriv ut avslutningsdagen</button><button type="button" data-null="avslutning">Fjern kryss</button></span></div>
+<div class="boks bred lenkel"><h3>Huskeliste med lenker</h3><ul class="kr">
+<li><a href="#hurtig">Behandlingsvalg</a>: kur, resepter og pasientark</li>
+<li><a href="../studier/">Studieinklusjon</a>: sjekk før behandlingen bestemmes</li>
+<li><a href="https://portal.kreftregistrering.no">Kreftmelding (KREMT)</a>: lokalisasjon, histologi, klinisk TNM, diagnosedato og utredningsmetode</li>
+<li><a href="../yrkessykdom/#kartlegging">Yrkeskartlegging</a>: alle med lungekreft</li>
+<li><a href="../yrkessykdom/#henvisning">Henvisning til arbeidsmedisin</a>: ved minst ett «Ja» eller «Vet ikke»</li>
+<li><a href="../yrkessykdom/#samme-time">Meldinger om yrkessykdom</a>: <a href="../yrkessykdom/#b154b">skjema 154 B</a> og <a href="../yrkessykdom/#navmelding">melding til Nav</a></li>
+<li><a href="#tilbud">Pusterommet</a>: henvis til trening</li>
+<li><a href="#tilbud">Lærings- og mestringskurs</a>: fortell om lungekreftkurset</li></ul></div>
 <div class="to">
 <div class="boks"><h3>1. Før samtalen</h3><ul class="kr">
 <li>Les konklusjonen fra MDT</li>
 <li>Sjekk histologi, PD-L1 og molekylærsvar. Noter hva som mangler, og når det ventes</li>
-<li>Sjekk om henvisninger alt er sendt, og om en <a href="../#studier">studie</a> er aktuell</li>
+<li>Sjekk om henvisninger alt er sendt</li>
 <li>Avklar om pårørende er med, og hva pasienten vil at de skal få vite</li></ul></div>
 <div class="boks"><h3>2. Samtalen</h3><ul class="kr">
 <li>Fortell hva dere har funnet, diagnosen og stadiet, og hva det betyr. Ta pauser</li>
@@ -135,20 +146,18 @@ dl{margin:0}dt{font-weight:700;margin-top:7px}dd{margin:0}.bred dl{columns:2;col
 <li>Si hvem som følger opp etter kurativ behandling, vanligvis Lungemedisinsk avdeling</li></ul></div></div>
 <h3 class="mt">3. Plan etter resultatet</h3>
 <div class="tre">
-<div class="fl"><h3>Kurativ behandling</h3><ul class="kr"><li>Henvis til Thoraxkirurgisk avdeling eller Kreftavdelingen, slik MDT anbefaler</li><li>Før neoadjuvant behandling må EGFR, ALK og PD-L1 foreligge</li><li>Fortsett prehabiliteringen</li></ul></div>
-<div class="fl"><h3>Utbredt sykdom (stadium IV)</h3><ul class="kr"><li>Henvis til Kreftavdelingen</li><li>Legg planen ut fra driver og PD-L1. Mangler svar, si hva dere venter på og hvor lenge</li><li>Kartlegg symptomer (ESAS-r), og start <a href="../#palliasjon-tidlig">palliativ oppfølging</a> tidlig</li><li>Gi <a href="../legemiddelkort/">legemiddelkort</a> når medisinene er bestemt <span class="tag">[Forslag]</span></li></ul></div>
+<div class="fl"><h3>Kurativ behandling</h3><ul class="kr"><li>Henvis til Thoraxkirurgisk avdeling eller Kreftavdelingen, slik MDT anbefaler</li><li><a href="#neo">Neoadjuvant behandling</a>: EGFR, ALK og PD-L1 må foreligge</li><li>Fortsett prehabiliteringen</li></ul></div>
+<div class="fl"><h3>Utbredt sykdom (stadium IV)</h3><ul class="kr"><li>Henvis til Kreftavdelingen</li><li>Velg <a href="#st4">behandling</a> ut fra driver og PD-L1. Mangler svar, si hva dere venter på og hvor lenge</li><li>Kartlegg symptomer (ESAS-r), og start <a href="../#palliasjon-tidlig">palliativ oppfølging</a> tidlig</li><li>Gi <a href="../legemiddelkort/">legemiddelkort</a> når medisinene er bestemt <span class="tag">[Forslag]</span></li></ul></div>
 <div class="fl"><h3>Ikke kreft, eller uavklart</h3><ul class="kr"><li>Ikke kreft: forklar funnet, og avtal behandling eller kontroll. Se <a href="../#spn-kontroll">kontroll av noduli</a></li><li>Usikker diagnose: legg plan for ny prøve. Ikke avslutt for tidlig</li></ul></div></div>
 <div class="to">
 <div class="boks"><h3>4. Spør om dette ved lungekreft</h3><ul class="kr">
-<li><b>Yrke:</b> <a href="../yrkessykdom/#kartlegging">kartlegg eksponering</a>. Ett «Ja» eller «Vet ikke» gir henvisning til arbeidsmedisin. Få med <a href="../yrkessykdom/#samme-time">meldingen til Nav</a></li>
 <li><b>Førerkort:</b> særlig ved hjernemetastaser og sentralt virkende medisiner (<a href="../#forerkort">regler</a>)</li>
 <li><b>Barn som pårørende:</b> involver barneansvarlig</li>
 <li><b>Sykmelding,</b> Nav og frikort</li>
 <li><b>Behovssamtale:</b> avtal når pasienten får den <span class="tag">[Avklares: Dagposten eller Kreftavdelingen]</span></li></ul></div>
 <div class="boks"><h3>5. Ferdig samme dag</h3><ul class="kr">
-<li>Kreftmelding til Kreftregisteret: lokalisasjon, histologi, klinisk TNM, diagnosedato og utredningsmetode</li>
 <li>Krefthistorikk i Helseplattformen</li>
-<li>Henvisninger er sendt</li>
+<li>Henvisninger er sendt, og resepter er skrevet</li>
 <li>Epikrise til fastlegen og andre som følger pasienten, eventuelt kommunen</li>
 <li>Beslutningen er registrert i pakkeforløpet</li>
 <li>Neste time er bestilt, og pasientkoordinator vet at utredningen er avsluttet</li></ul></div>
@@ -159,10 +168,47 @@ dl{margin:0}dt{font-weight:700;margin-top:7px}dd{margin:0}.bred dl{columns:2;col
 <dt>Pasienten ønsker ikke behandling</dt><dd>Respekter valget, og planlegg lindrende oppfølging</dd></dl></div>
 </div></section>
 
+<section id="hurtig" class="dag skjerm"><div class="dh"><h2>Hurtigkobling: kur, resepter og pasientark</h2><p>Følg vedtaket fra MDT. Dosene står i kurarket og på legemiddelkortet.</p></div>
+<p class="merk"><b>Sjekk først:</b> <a href="../studier/">aktuelle studier</a>, og om EGFR, ALK og PD-L1 er klare. Kurene med tislelizumab og kjemoterapi finnes ikke i Cytodose (eksport 13. november 2026). Reseptene for dem er satt likt nærmeste kur, og må kontrolleres mot kuren som er ordinert.</p>
+<div class="boks" id="neo"><h3>Neoadjuvant behandling, operabel NSCLC stadium II–III</h3>
+<p><b>EGFR- eller ALK-positiv:</b> ikke kjemoimmunterapi. Operasjon først, deretter <a href="../#adjuvant">adjuvant behandling</a>. <b>Studie:</b> vurder TROFUSE-019 før oppstart (<a href="../#neoadjuvant">arbeidsportalen 7.2</a>).</p>
+<table class="kur"><thead><tr><th>Situasjon</th><th>Kur (åpner kurarket)</th><th>Skriv resept på</th><th>Legemiddelkort til pasienten</th></tr></thead><tbody>
+<tr><th scope="row">PD-L1 ≥ 1 %, ikke-plateepitel</th><td data-l="Kur"><a href="../medikamenter/#ark-periop-nivolumab">Nivolumab + karboplatin + pemetreksed</a>, 3 kurer</td><td data-l="Resepter"><b>Folsyre</b>, deksametason, ondansetron, metoklopramid. <b>Vitamin B12</b> settes som injeksjon</td><td data-l="Legemiddelkort"><a href="../legemiddelkort/#kur-nivolumab-pemetrexed-karboplatin">Skriv ut</a></td></tr>
+<tr><th scope="row">PD-L1 ≥ 1 %, plateepitel</th><td data-l="Kur"><a href="../medikamenter/#ark-periop-nivolumab">Nivolumab + karboplatin + gemcitabin</a>, 3 kurer</td><td data-l="Resepter">Deksametason, ondansetron, metoklopramid</td><td data-l="Legemiddelkort"><a href="../legemiddelkort/#kur-nivolumab-gemcitabin-karboplatin-dag-1">Dag 1</a> · <a href="../legemiddelkort/#kur-nivolumab-gemcitabin-karboplatin-dag-8">dag 8</a></td></tr>
+<tr><th scope="row">PD-L1 ≥ 1 %, plateepitel (alternativ)</th><td data-l="Kur"><a href="../medikamenter/#ark-periop-nivolumab">Nivolumab + karboplatin + paklitaksel</a>, 3 kurer</td><td data-l="Resepter">Deksametason, pantoprazol, cetirizin, famotidin, Akynzeo, ondansetron, metoklopramid. <span class="tag">To ulike deksametasondoser i kurdefinisjonen, se kortet</span></td><td data-l="Legemiddelkort"><a href="../legemiddelkort/#kur-nivolumab-paklitaxel-karboplatin">Skriv ut</a></td></tr>
+<tr><th scope="row">PD-L1 &lt; 1 %, ikke-plateepitel</th><td data-l="Kur"><a href="../medikamenter/#ark-periop-tislelizumab">Tislelizumab + karboplatin + pemetreksed</a>, 4 kurer</td><td data-l="Resepter"><b>Folsyre</b>, deksametason, ondansetron, metoklopramid. <b>Vitamin B12</b> settes som injeksjon</td><td data-l="Legemiddelkort"><a href="../legemiddelkort/#kur-tislelizumab-pemetrexed-karboplatin">Skriv ut</a></td></tr>
+<tr><th scope="row">PD-L1 &lt; 1 %, plateepitel</th><td data-l="Kur"><a href="../medikamenter/#ark-periop-tislelizumab">Tislelizumab + karboplatin + gemcitabin</a>, 4 kurer</td><td data-l="Resepter">Deksametason, ondansetron, metoklopramid <span class="tag">[Ut fra nivolumab-kuren, må kontrolleres]</span></td><td data-l="Legemiddelkort"><span class="tag">[Kortet finnes ikke ennå]</span></td></tr>
+</tbody></table>
+<p class="liten">Bestill samtidig: CT 2–3 uker etter siste kur, og nytt regionalt MDT. Operasjonen skal være innen 6 uker etter siste kur.</p></div>
+<div class="boks" id="st4"><h3>Stadium IV</h3>
+<p><b>Driver (EGFR, ALK, ROS1, NTRK, BRAF V600E, RET):</b> velg <a href="../biomarkorer/">målrettet behandling</a>, se tabellen i <a href="../#driver">9.1</a>. <b>Uten driver:</b> tabellen under, se <a href="../#uten-driver">9.2</a>. <b>Studier ved St. Olavs hospital:</b> SUNRAY-01 (KRAS G12C), DAREON-Lung-1 (SCLC) og VINCIT (kakeksi eller vekttap).</p>
+<table class="kur"><thead><tr><th>Situasjon</th><th>Kur (åpner kurarket)</th><th>Skriv resept på</th><th>Legemiddelkort til pasienten</th></tr></thead><tbody>
+<tr><th scope="row">Adenokarsinom, PD-L1 &lt; 1 %</th><td data-l="Kur"><a href="../medikamenter/#ark-pem-pembrolizumab">Pembrolizumab + karboplatin + pemetreksed</a></td><td data-l="Resepter"><b>Folsyre</b>, deksametason, ondansetron, metoklopramid. <b>Vitamin B12</b> settes som injeksjon</td><td data-l="Legemiddelkort"><a href="../legemiddelkort/#kur-pembrolizumab-pemetrexed-karboplatin">Skriv ut</a></td></tr>
+<tr><th scope="row">Adenokarsinom, PD-L1 1–49 %</th><td data-l="Kur"><a href="../medikamenter/#ark-pem-cemiplimab">Cemiplimab + karboplatin + pemetreksed</a></td><td data-l="Resepter"><b>Folsyre</b>, deksametason, ondansetron, metoklopramid. <b>Vitamin B12</b> settes som injeksjon</td><td data-l="Legemiddelkort"><a href="../legemiddelkort/#kur-cemiplimab-pemetrexed-karboplatin">Skriv ut</a></td></tr>
+<tr><th scope="row">Adenokarsinom, PD-L1 ≥ 50 %</th><td data-l="Kur"><a href="../medikamenter/#ark-pem-tislelizumab">Tislelizumab + karboplatin + pemetreksed</a></td><td data-l="Resepter"><b>Folsyre</b>, deksametason, ondansetron, metoklopramid. <b>Vitamin B12</b> settes som injeksjon</td><td data-l="Legemiddelkort"><a href="../legemiddelkort/#kur-tislelizumab-pemetrexed-karboplatin">Skriv ut</a></td></tr>
+<tr><th scope="row">Plateepitel</th><td data-l="Kur"><a href="../medikamenter/#ark-pakl-tislelizumab">Tislelizumab + karboplatin + paklitaksel eller nab-paklitaksel</a></td><td data-l="Resepter">Paklitaksel: deksametason, pantoprazol, cetirizin, famotidin, ondansetron, metoklopramid.<br>Nab-paklitaksel: deksametason, ondansetron, metoklopramid</td><td data-l="Legemiddelkort"><a href="../legemiddelkort/#kur-tislelizumab-paklitaxel-karboplatin">Paklitaksel</a> · <a href="../legemiddelkort/#kur-tislelizumab-nab-paklitaxel-karboplatin">nab-paklitaksel</a></td></tr>
+<tr><th scope="row">SCLC og LCNEC</th><td data-l="Kur"><a href="../medikamenter/#ark-etop-tislelizumab">Tislelizumab + karboplatin + etoposid</a></td><td data-l="Resepter">Deksametason, ondansetron, metoklopramid. Etoposid kapsler hvis kuren gis med kapsler dag 2–4</td><td data-l="Legemiddelkort"><a href="../legemiddelkort/#kur-tislelizumab-karboplatin-etoposid-iv">Drypp</a> · <a href="../legemiddelkort/#kur-tislelizumab-karboplatin-etoposid-kapsler">kapsler</a></td></tr>
+<tr><th scope="row">PD-L1 ≥ 50 % (alternativ), eller ikke egnet for platinum</th><td data-l="Kur"><a href="../medikamenter/#ark-atezolizumab">Atezolizumab alene, sprøyte</a></td><td data-l="Resepter">Ingen faste</td><td data-l="Legemiddelkort"><a href="../legemiddelkort/#kur-atezolizumab-s-c">Skriv ut</a></td></tr>
+</tbody></table></div>
+<div class="to"><div class="boks"><h3>Gjør dette for alle som skal ha kur</h3><ul class="kr">
+<li>Skriv reseptene i tabellen</li>
+<li><b>Pemetreksed:</b> start folsyre og sett første B12-sprøyte nå. Begge skal være gitt minst 5 dager før første kur. Kurdefinisjonen sier 7–14 dager for folsyre, og kortet minst en uke for B12 <span class="tag">[Avklares: én felles frist]</span></li>
+<li>Skriv ut legemiddelkortet for kuren, og gå gjennom det med pasienten</li>
+<li>Immunterapi: gå gjennom <a href="../immunterapi/#pasient">informasjonen til pasienten</a> om bivirkninger</li>
+<li>Egen brosjyre for hver kur <span class="tag">[Mangler: legemiddelkortet brukes til vi har en]</span></li>
+<li>Smerter, kvalme eller forstoppelse nå? Lag <a href="../legemiddelkort/#samlet">samlet kort</a></li></ul></div>
+<div class="boks" id="tilbud"><h3>Tilbud til pasienten</h3><ul class="kr">
+<li><b>Pusterommet</b>, trening med fysioterapeut før, under eller etter behandling. Lege henviser elektronisk til onkologi ved St. Olavs hospital. Tlf. <b class="tlf">993 59 377</b></li>
+<li><b><a href="https://www.stolav.no/avdelinger/rehabiliteringsklinikken/lerings-og-mestringssenteret-rehabiliteringsklinikken/">Lærings- og mestringssenteret</a></b> har kurs om lungekreft, og om fatigue etter kreft, for pasienter og pårørende. Tlf. <b class="tlf">72 57 13 10</b> <span class="tag">[Avklares: trengs henvisning?]</span></li>
+<li><b>Vardesenteret</b>, møteplass med samtaler og kurs. Ingen henvisning er oppgitt. Tlf. <b class="tlf">72 82 63 30</b></li></ul></div></div></section>
+
 <section id="kilder" class="dag skjerm"><div class="dh"><h2>Kilder</h2></div><div class="boks"><ul>
 <li><b>Organisering:</b> planleggingsnotat for hurtigløpet (10. desember 2025), felles prosessprotokoll (mai 2026) og sjekkliste for avslutningsdagen, versjon 1.3 (23. november 2026), Lungemedisinsk avdeling.</li>
 <li><b>Faglig innhold:</b> <a href="../">arbeidsportalen</a> kapittel 3, 4 og 6, med lenker til handlingsprogrammet. Forløp 1–4 hører til revisjonen av kapittel 6 i handlingsprogrammet, som ikke er publisert.</li>
 <li><b>Forberedelser til undersøkelsene og telefonnummer:</b> utkast til pasientbrosjyre av Madeleine Eggesvik Overdale (januar 2027).</li>
+<li><b>Kur og resepter:</b> <a href="../">arbeidsportalen</a> 7.2, 9.1 og 9.2 (handlingsprogrammet kapittel 7.3, 8.3 og 10.2, LIS-anbefaling 2026/27 revisjon 3). Reseptene er hentet fra <a href="../legemiddelkort/">legemiddelkortet</a>, som bygger på Cytodose (eksport 13. november 2026).</li>
+<li><b>Tilbud til pasienten:</b> <a href="https://kreftforeningen.no/content/uploads/2025/08/Vardesenterbrosjyre_Trondheim_2025_uten_merker.pdf">brosjyren for Vardesenteret og Pusterommet i Trondheim</a> (2025) og nettsiden til Lærings- og mestringssenteret (lest 2. januar 2027).</li>
+<li><b>Kreftmelding:</b> <a href="https://www.fhi.no/kreft/innrapportering/KREMT-Kreftregisterets-elektroniske-meldetjeneste/">om KREMT hos FHI</a>.</li>
 <li><b>Yrke:</b> <a href="../yrkessykdom/">Yrkessykdom ved lungekreft</a>. Regelen der (29. desember 2026) erstatter «henvis uansett svar» i sjekklisten.</li></ul>
 <p class="liten">Ansvarlig: Håkon Olav Leira. Ikke skriv pasientopplysninger på siden.</p></div></section>
 </main>
