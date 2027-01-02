@@ -31,7 +31,7 @@ dl{margin:0}dt{font-weight:700;margin-top:7px}dd{margin:0}.bred dl{columns:2;col
 .krit{font-weight:700;margin:0 0 4px}.ark{background:var(--soft);padding:6px 9px;margin:10px 0 0;font-size:.95rem}.liten{font-size:.9rem;color:var(--muted);margin:4px 0}.tlf{white-space:nowrap;font-size:1.1em}.tag{color:#7a4300;font-weight:700;font-size:.9em}
 .lenkel{margin-top:12px}.lenkel ul{columns:2;column-gap:32px}.lenkel li{break-inside:avoid}.lenkel li a{font-weight:700}.bro{margin:10px 0 0;font-weight:700}#hurtig>.boks{margin-top:12px}
 .kur{border-collapse:collapse;width:100%;margin-top:8px}.kur th,.kur td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}.kur thead th{background:var(--navy);color:#fff}.kur th:first-child{width:21%}.kur th:nth-child(2){width:25%}.kur th:nth-child(4){width:17%}.kur td a{font-weight:700}
-.stabel,.stabel+.stabel{display:block}details.boks,details.fl{margin-top:8px;padding:0}#hurtig>.boks,#mellom .boks,#kilder .boks,.lenkel{margin-top:8px}details.fl{border-top:1px solid var(--line);border-left:5px solid var(--lys)}
+.stabel,.stabel+.stabel{display:block}details.boks,details.fl{margin-top:8px;padding:0}#hurtig>.boks,#mellom .boks,#kilder .boks,.lenkel{margin-top:0}details.fl{border-top:1px solid var(--line);border-left:5px solid var(--lys)}
 summary{cursor:pointer;padding:11px 16px;font-size:1.15rem;line-height:1.3;font-weight:700;color:var(--navy);display:flex;gap:12px;align-items:center;list-style:none}summary::-webkit-details-marker{display:none}summary:hover{background:var(--soft)}
 summary::before{content:"";flex:none;width:9px;height:9px;border:solid var(--navy);border-width:0 3px 3px 0;transform:rotate(-45deg);transition:transform .12s}details[open]>summary::before{transform:rotate(45deg)}summary span{display:inline-block;background:var(--navy);color:#fff;border-radius:50%;width:1.55em;flex:none;text-align:center;line-height:1.55em}
 .inn{padding:0 16px 12px 37px}.perm{margin:8px 0 0}.perm a{display:block;background:var(--navy);color:#fff;font-weight:700;font-size:1.1rem;text-align:center;text-decoration:none;border-radius:6px;padding:12px 16px}.perm a:hover{background:#00246a}
@@ -146,17 +146,14 @@ summary::before{content:"";flex:none;width:9px;height:9px;border:solid var(--nav
 <li>Si hvem som følger opp etter kurativ behandling, vanligvis Lungemedisinsk avdeling</li></ul></div></details>
 <details class="fl"><summary>3. Ikke kreft</summary><div class="inn"><ul class="kr"><li>Forklar funnet, og avtal behandling eller oppfølging</li></ul></div></details>
 <details class="fl"><summary>4. SPN (lungenodul)</summary><div class="inn"><ul class="kr"><li>Avtal kontroll etter størrelse, type og risiko (<a href="../#spn-kontroll">kontrollintervaller</a>)</li></ul></div></details>
-<details class="boks lenkel" open><summary>Huskeliste ved lungekreft, med lenker</summary><div class="inn"><ul class="kr">
-<li>Behandlingsvalg med kur, resepter og pasientark: <a href="#neo">neoadjuvant</a> eller <a href="#st4">stadium IV</a></li>
+<details class="boks" open><summary>5. Påvist lungekreft: huskeliste</summary><div class="inn"><div class="lenkel"><ul class="kr"><li>Behandlingsvalg med kur, resepter og pasientark: <a href="#neo">neoadjuvant</a> eller <a href="#st4">stadium IV</a></li>
 <li><a href="../studier/">Studieinklusjon</a>: sjekk før behandlingen bestemmes</li>
 <li><b>Oppdater onkologisk historikk i Helseplattformen (HP)</b></li>
 <li><a href="https://portal.kreftregistrering.no">Kreftmelding (KREMT)</a>: lokalisasjon, histologi, klinisk TNM, diagnosedato og utredningsmetode</li>
 <li><a href="../yrkessykdom/#kartlegging">Yrkeskartlegging</a>: alle med lungekreft</li>
 <li><a href="../yrkessykdom/#henvisning">Henvisning til arbeidsmedisin</a>: ved minst ett «Ja» eller «Vet ikke»</li>
-<li><a href="../yrkessykdom/#samme-time">Meldinger om yrkessykdom</a>: <a href="../yrkessykdom/#b154b">skjema 154 B</a> og <a href="../yrkessykdom/#navmelding">melding til Nav</a></li>
-<li><a href="#tilbud">Pusterommet</a>: henvis til trening</li>
-<li><a href="#tilbud">Lærings- og mestringskurs</a>: fortell om lungekreftkurset</li></ul></div></details>
-<details class="boks"><summary>5. Påvist lungekreft</summary><div class="inn"><h4>Spør om dette</h4><ul class="kr">
+<li><a href="../yrkessykdom/#samme-time">Meldinger om yrkessykdom</a>: <a href="../yrkessykdom/#b154b">skjema 154 B</a> og <a href="../yrkessykdom/#navmelding">melding til Nav</a></li></ul></div>
+<h4>Spør om dette</h4><ul class="kr">
 <li><b>Førerkort:</b> særlig ved hjernemetastaser og sentralt virkende medisiner (<a href="../#forerkort">regler</a>)</li>
 <li><b>Barn som pårørende:</b> involver barneansvarlig</li>
 <li><b>Sykmelding,</b> Nav og frikort</li>
@@ -165,7 +162,7 @@ summary::before{content:"";flex:none;width:9px;height:9px;border:solid var(--nav
 <li><b>Pusterommet</b>, trening med fysioterapeut før, under eller etter behandling. Lege henviser elektronisk til onkologi ved St. Olavs hospital. Tlf. <b class="tlf">993 59 377</b></li>
 <li><b><a href="https://www.stolav.no/avdelinger/rehabiliteringsklinikken/lerings-og-mestringssenteret-rehabiliteringsklinikken/">Lærings- og mestringssenteret</a></b> har kurs om lungekreft, og om fatigue etter kreft, for pasienter og pårørende. Tlf. <b class="tlf">72 57 13 10</b> <span class="tag">[Avklares: trengs henvisning?]</span></li>
 <li><b>Vardesenteret</b>, møteplass med samtaler og kurs. Ingen henvisning er oppgitt. Tlf. <b class="tlf">72 82 63 30</b></li></ul></div></div></details>
-<details class="fl"><summary>6. Kirurgisk behandling</summary><div class="inn"><ul class="kr"><li>Henvis til Thoraxkirurgisk avdeling, slik MDT anbefaler</li>
+<details class="fl"><summary>6. Kirurgi og neoadjuvant behandling</summary><div class="inn"><ul class="kr"><li>Henvis til Thoraxkirurgisk avdeling, slik MDT anbefaler</li>
 <li><b>Aktuelle studier</b> (<a href="../studier/">alle</a>):<ul><li><b>TROFUSE-019:</b> resektabel stadium II–IIIB uten EGFR. Henvis før neoadjuvant behandling (Ahus, Drammen, Gjøvik, OUS)</li><li><b>SUNRAY-02:</b> KRAS G12C, reseksert stadium II–IIIB (Arendal, Haukeland, Drammen, Gjøvik, OUS)</li><li><b>ADIL:</b> neoadjuvant durvalumab og kjemoterapi. Planlagt også ved St. Olavs hospital, ikke åpnet per 3. november 2026</li></ul></li>
 <li>Skal pasienten ha neoadjuvant behandling først? EGFR, ALK og PD-L1 må foreligge<span class="skjerm">, se tabellen under</span></li><li>Fortsett prehabiliteringen</li></ul>
 <details class="boks skjerm" id="neo"><summary>Neoadjuvant behandling, operabel NSCLC stadium II–III</summary><div class="inn">
@@ -194,7 +191,7 @@ summary::before{content:"";flex:none;width:9px;height:9px;border:solid var(--nav
 <dt>Pasienten ønsker ikke behandling</dt><dd>Respekter valget, og planlegg lindrende oppfølging</dd></dl></div></details></section>
 
 <section id="hurtig" class="dag skjerm"><div class="dh"><h2>Hurtigkobling: kur, resepter og pasientark</h2><p>Følg vedtaket fra MDT. Dosene står i kurarket og på legemiddelkortet.</p><span class="skjerm kn"><button type="button" data-apne="hurtig">Åpne alle</button></span></div>
-<p class="merk"><b>Neoadjuvant behandling</b> ligger under <a href="#neo">punkt 6, Kirurgisk behandling</a>. <b>Sjekk først:</b> <a href="../studier/">aktuelle studier</a>, og om EGFR, ALK og PD-L1 er klare. Kurene med tislelizumab og kjemoterapi finnes ikke i Cytodose (eksport 13. november 2026). Reseptene for dem er satt likt nærmeste kur, og må kontrolleres mot kuren som er ordinert.</p>
+<p class="merk"><b>Neoadjuvant behandling</b> ligger under <a href="#neo">punkt 6, Kirurgi og neoadjuvant behandling</a>. <b>Sjekk først:</b> <a href="../studier/">aktuelle studier</a>, og om EGFR, ALK og PD-L1 er klare. Kurene med tislelizumab og kjemoterapi finnes ikke i Cytodose (eksport 13. november 2026). Reseptene for dem er satt likt nærmeste kur, og må kontrolleres mot kuren som er ordinert.</p>
 <details class="boks" id="st4"><summary>Stadium IV</summary><div class="inn">
 <p><b>Driver (EGFR, ALK, ROS1, NTRK, BRAF V600E, RET):</b> velg <a href="../biomarkorer/">målrettet behandling</a>, se tabellen i <a href="../#driver">9.1</a>. <b>Uten driver:</b> tabellen under, se <a href="../#uten-driver">9.2</a>. <b>Studier ved St. Olavs hospital:</b> SUNRAY-01 (KRAS G12C), DAREON-Lung-1 (SCLC) og VINCIT (kakeksi eller vekttap).</p>
 <table class="kur"><thead><tr><th>Situasjon</th><th>Kur (åpner kurarket)</th><th>Skriv resept på</th><th>Legemiddelkort til pasienten</th></tr></thead><tbody>
