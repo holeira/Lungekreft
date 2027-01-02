@@ -41,7 +41,7 @@ h4{margin:12px 0 0;color:var(--navy);font-size:1.05rem}.st th:first-child{width:
 @media print{@page{size:A4;margin:8mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:#fff;font-size:11.5pt;line-height:1.25}body.d2{font-size:10.6pt;line-height:1.14}.d2 .topp svg{height:26px}.d2 .topp .avd{margin-top:4px}.d2 .merk,.d2 .merk+p{display:none}.d2 .dag{margin-top:6px}.d2 dt{padding-top:2px!important}.d2 .mt{margin-top:6px}.mt{margin-top:8px}.d2 ul.kr>li{padding:0}.d2 .lenkel{margin-top:5px}.skjerm,.ki-varsel{display:none!important}.side{padding:0;max-width:none}.topp{padding:0 0 6px}.tit h1{font-size:20pt}.dag{margin-top:8px}.dh{padding:5px 10px}.to,.tre,.fire{gap:6px;margin-top:6px}.boks,.fl{padding:6px 9px;break-inside:avoid}ul.kr>li{padding:1.5px 0}ul.kr input{width:13px;height:13px}li{margin:2px 0}dt{margin-top:3px}a{color:inherit;text-decoration:none}
 .to{grid-template-columns:repeat(2,minmax(0,1fr))}.tre{grid-template-columns:repeat(3,minmax(0,1fr))}.fire{grid-template-columns:repeat(4,minmax(0,1fr))}.bred dl{columns:2}
 .d1 #mellom,.d1 #avslutning,.d2 #dag1,.d2 #forlop,.d2 #mellom{display:none}#forlop,.d1 #forlop{break-before:page}.d2 #avslutning{break-before:auto}#avslutning{break-before:page}}
-@media print{summary{padding:0 0 2px;font-size:12.5pt}summary::before{display:none}details.boks,details.fl{padding:5px 9px;margin:0 0 6px;break-inside:avoid}.inn{padding:0}.stabel{columns:2;column-gap:8px;margin-top:6px}.stabel>.boks{display:block}.lenkel{margin:6px 0}.stud{display:none}.mt{break-after:avoid}#forlop .stabel{columns:2}.naar dl{columns:2}.naar dt{break-after:avoid}.d2 details.boks,.d2 details.fl{padding:3px 9px;margin-bottom:4px}.d2 .stabel{margin-top:4px}.d2 summary{font-size:12pt}}</style></head><body>
+@media print{summary{padding:0 0 2px;font-size:12.5pt}summary::before{display:none}details.boks,details.fl{padding:5px 9px;margin:0 0 6px;break-inside:avoid}.inn{padding:0}.stabel{columns:2;column-gap:8px;margin-top:6px}.stabel>.boks{display:block}.lenkel{margin:6px 0}.stud{display:none}.mt{break-after:avoid}#forlop .stabel{columns:2}.naar dl{columns:2}.naar dt{break-after:avoid}.d2 details.boks,.d2 details.fl{padding:3px 9px;margin-bottom:4px}.d2 .stabel{margin-top:4px}.d2 summary{font-size:12pt}.stabel .lenkel{margin:0 0 4px}.stabel .lenkel ul{columns:1}}</style></head><body>
 <div class="skjerm"><nav class="gn" aria-label="Fagressurser"><style>
 .gn{background:#0f2535;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1}
 .gn ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1180px;display:flex;flex-wrap:wrap;align-items:stretch;gap:0}
@@ -132,16 +132,6 @@ h4{margin:12px 0 0;color:var(--navy);font-size:1.05rem}.st th:first-child{width:
 <li>Meld til MDT når utredningen er ferdig (<a href="../#sjekkliste">sjekkliste før MDT</a>)</li></ul></div></details></section>
 
 <section id="avslutning" class="dag"><div class="dh"><h2>Avslutningsdagen</h2><p>Første dag du er til stede etter MDT. Sett av én time.</p><span class="skjerm kn"><button type="button" data-apne="avslutning">Åpne alle</button><button type="button" data-skriv="d2">Skriv ut avslutningsdagen</button><button type="button" data-null="avslutning">Fjern kryss</button></span></div>
-<details class="boks lenkel" open><summary>Huskeliste med lenker</summary><div class="inn"><ul class="kr">
-<li><a href="#hurtig">Behandlingsvalg</a>: kur, resepter og pasientark</li>
-<li><a href="../studier/">Studieinklusjon</a>: sjekk før behandlingen bestemmes</li>
-<li><b>Oppdater onkologisk historikk i Helseplattformen (HP)</b></li>
-<li><a href="https://portal.kreftregistrering.no">Kreftmelding (KREMT)</a>: lokalisasjon, histologi, klinisk TNM, diagnosedato og utredningsmetode</li>
-<li><a href="../yrkessykdom/#kartlegging">Yrkeskartlegging</a>: alle med lungekreft</li>
-<li><a href="../yrkessykdom/#henvisning">Henvisning til arbeidsmedisin</a>: ved minst ett «Ja» eller «Vet ikke»</li>
-<li><a href="../yrkessykdom/#samme-time">Meldinger om yrkessykdom</a>: <a href="../yrkessykdom/#b154b">skjema 154 B</a> og <a href="../yrkessykdom/#navmelding">melding til Nav</a></li>
-<li><a href="#tilbud">Pusterommet</a>: henvis til trening</li>
-<li><a href="#tilbud">Lærings- og mestringskurs</a>: fortell om lungekreftkurset</li></ul></div></details>
 <div class="stabel">
 <details class="boks"><summary>1. Før samtalen</summary><div class="inn"><ul class="kr">
 <li>Les konklusjonen fra MDT</li>
@@ -153,21 +143,28 @@ h4{margin:12px 0 0;color:var(--navy);font-size:1.05rem}.st th:first-child{width:
 <li>Spør hva pasienten har forstått, og hva som er viktig for pasienten</li>
 <li>Forklar behandlingen som anbefales</li>
 <li><b>Gi ett klart neste steg:</b> hvem pasienten skal til, omtrent når, og hvem som kan kontaktes i mellomtiden</li>
-<li>Si hvem som følger opp etter kurativ behandling, vanligvis Lungemedisinsk avdeling</li></ul></div></details></div>
-<h3 class="mt">3. Plan etter resultatet</h3>
-<div class="stabel">
-<details class="fl"><summary>Ikke kreft</summary><div class="inn"><ul class="kr"><li>Forklar funnet, og avtal behandling eller oppfølging</li></ul></div></details>
-<details class="fl"><summary>SPN (lungenodul)</summary><div class="inn"><ul class="kr"><li>Avtal kontroll etter størrelse, type og risiko (<a href="../#spn-kontroll">kontrollintervaller</a>)</li></ul></div></details>
-<details class="fl"><summary>Kurativ behandling</summary><div class="inn"><ul class="kr"><li>Henvis til Thoraxkirurgisk avdeling eller Kreftavdelingen, slik MDT anbefaler</li><li><a href="#neo">Neoadjuvant behandling</a>: EGFR, ALK og PD-L1 må foreligge</li><li>Fortsett prehabiliteringen</li></ul></div></details>
-<details class="fl"><summary>Utbredt sykdom (stadium IV)</summary><div class="inn"><ul class="kr"><li>Velg <a href="#st4">behandling</a> ut fra driver og PD-L1. Mangler svar, si hva dere venter på og hvor lenge</li><li>Kartlegg symptomer (ESAS-r), og start <a href="../#palliasjon-tidlig">palliativ oppfølging</a> tidlig</li><li>Gi <a href="../legemiddelkort/">legemiddelkort</a> når medisinene er bestemt <span class="tag">[Forslag]</span></li></ul></div></details>
-</div>
-<div class="stabel">
-<details class="boks"><summary>4. Spør om dette ved lungekreft</summary><div class="inn"><ul class="kr">
+<li>Si hvem som følger opp etter kurativ behandling, vanligvis Lungemedisinsk avdeling</li></ul></div></details>
+<details class="fl"><summary>3. Ikke kreft</summary><div class="inn"><ul class="kr"><li>Forklar funnet, og avtal behandling eller oppfølging</li></ul></div></details>
+<details class="fl"><summary>4. SPN (lungenodul)</summary><div class="inn"><ul class="kr"><li>Avtal kontroll etter størrelse, type og risiko (<a href="../#spn-kontroll">kontrollintervaller</a>)</li></ul></div></details>
+<details class="boks lenkel" open><summary>Huskeliste ved lungekreft, med lenker</summary><div class="inn"><ul class="kr">
+<li><a href="#hurtig">Behandlingsvalg</a>: kur, resepter og pasientark</li>
+<li><a href="../studier/">Studieinklusjon</a>: sjekk før behandlingen bestemmes</li>
+<li><b>Oppdater onkologisk historikk i Helseplattformen (HP)</b></li>
+<li><a href="https://portal.kreftregistrering.no">Kreftmelding (KREMT)</a>: lokalisasjon, histologi, klinisk TNM, diagnosedato og utredningsmetode</li>
+<li><a href="../yrkessykdom/#kartlegging">Yrkeskartlegging</a>: alle med lungekreft</li>
+<li><a href="../yrkessykdom/#henvisning">Henvisning til arbeidsmedisin</a>: ved minst ett «Ja» eller «Vet ikke»</li>
+<li><a href="../yrkessykdom/#samme-time">Meldinger om yrkessykdom</a>: <a href="../yrkessykdom/#b154b">skjema 154 B</a> og <a href="../yrkessykdom/#navmelding">melding til Nav</a></li>
+<li><a href="#tilbud">Pusterommet</a>: henvis til trening</li>
+<li><a href="#tilbud">Lærings- og mestringskurs</a>: fortell om lungekreftkurset</li></ul></div></details>
+<details class="fl"><summary>5. Kirurgisk behandling</summary><div class="inn"><ul class="kr"><li>Henvis til Thoraxkirurgisk avdeling, slik MDT anbefaler</li><li>Skal pasienten ha <a href="#neo">neoadjuvant behandling</a> først? EGFR, ALK og PD-L1 må foreligge</li><li>Fortsett prehabiliteringen</li></ul></div></details>
+<details class="fl"><summary>6. Strålebehandling</summary><div class="inn"><ul class="kr"><li>Henvis til Kreftavdelingen, slik MDT anbefaler: <a href="../#beh-lok">stereotaktisk strålebehandling</a> ved stadium I når kirurgi ikke er aktuelt, eller <a href="../#beh-lav">kjemoradioterapi</a> ved lokalavansert sykdom</li><li>NSCLC før kjemoradioterapi: EGFR, ALK og PD-L1 må foreligge</li><li>SCLC, begrenset sykdom: vurder studien DAHRTS før oppstart</li><li>Fortsett prehabiliteringen</li></ul></div></details>
+<details class="fl"><summary>7. Utbredt sykdom (stadium IV)</summary><div class="inn"><ul class="kr"><li>Velg <a href="#st4">behandling</a> ut fra driver og PD-L1. Mangler svar, si hva dere venter på og hvor lenge</li><li>Kartlegg symptomer (ESAS-r), og start <a href="../#palliasjon-tidlig">palliativ oppfølging</a> tidlig</li><li>Gi <a href="../legemiddelkort/">legemiddelkort</a> når medisinene er bestemt <span class="tag">[Forslag]</span></li></ul></div></details>
+<details class="boks"><summary>8. Spør om dette ved lungekreft</summary><div class="inn"><ul class="kr">
 <li><b>Førerkort:</b> særlig ved hjernemetastaser og sentralt virkende medisiner (<a href="../#forerkort">regler</a>)</li>
 <li><b>Barn som pårørende:</b> involver barneansvarlig</li>
 <li><b>Sykmelding,</b> Nav og frikort</li>
 <li><b>Behovssamtale:</b> avtal når pasienten får den på Dagposten</li></ul></div></details>
-<details class="boks"><summary>5. Ferdig samme dag</summary><div class="inn"><ul class="kr">
+<details class="boks"><summary>9. Ferdig samme dag</summary><div class="inn"><ul class="kr">
 <li>Henvisninger er sendt, og resepter er skrevet</li>
 <li>Epikrise til fastlegen og andre som følger pasienten, eventuelt kommunen</li>
 <li>Beslutningen er registrert i pakkeforløpet</li>
